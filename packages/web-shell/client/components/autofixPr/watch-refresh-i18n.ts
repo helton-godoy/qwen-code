@@ -46,6 +46,7 @@ export const watchRefresh: Record<WebShellLanguage, typeof en> = {
     retrying: 'Tentando novamente…',
     refreshAria: 'Atualizar lista de watch',
     statusLoading: 'Carregando lista de watch…',
+    statusPreparing: 'Preparando dados do relógio…',
     statusNeverSynced: 'Ainda não sincronizado',
     statusSynced: 'Listar sincronizados {time}',
     statusFailedWithLastSync:

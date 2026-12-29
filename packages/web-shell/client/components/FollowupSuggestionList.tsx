@@ -38,6 +38,12 @@ const labels: Record<
     collapse: 'Show fewer suggestions',
     dismissAll: 'Dismiss all suggestions',
   },
+  'pt-BR': {
+    expand: (count) =>
+      `Mostrar ${count} mais sugestões${count === 1 ? '' : 's'}`,
+    collapse: 'Mostrar menos sugestões',
+    dismissAll: 'Rejeitar todas as sugestões',
+  },
   'zh-CN': {
     expand: (count) => `展开其余 ${count} 条建议`,
     collapse: '收起建议',

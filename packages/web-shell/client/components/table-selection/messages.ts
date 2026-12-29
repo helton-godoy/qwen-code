@@ -22,6 +22,22 @@ export const selectionMessages = {
     blocked: 'Switch to a message draft to add table data.',
     keys: 'Use arrow keys to select cells. Hold Shift to extend the selection.',
   },
+  'pt-BR': {
+    reference: 'Resultado de referência',
+    snapshot: 'Instantâneo limitado',
+    blank: 'Em branco',
+    copyStats: 'Copiar estatísticas',
+    subset: 'Seleção filtrada',
+    previewOnly: 'Apenas pré-visualização',
+    limit: 'Seleção muito grande para estatísticas',
+    add: 'Adicionar ao chat',
+    filtered: 'Adicione linhas filtradas ao chat',
+    preview: 'Pré-visualizar',
+    omitted: 'Alguns dados omitidos',
+    blocked:
+      'Mude para um rascunho de mensagem para adicionar dados da tabela.',
+    keys: 'Use as teclas de direção para selecionar células. Segure Shift para estender a seleção.',
+  },
   'zh-CN': {
     reference: '引用结果',
     snapshot: '有限快照',

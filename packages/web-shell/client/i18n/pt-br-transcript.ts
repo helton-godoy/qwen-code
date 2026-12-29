@@ -952,4 +952,42 @@ export const PT_BR_TRANSCRIPT: Messages = {
   'error.loopDetected.repeatedToolFailure':
     'A mesma ferramenta continuou falhando pelo mesmo motivo após um lembrete, então este turno foi interrompido. A sessão continua aberta — verifique os erros acima ou tente outra abordagem.',
   'userMessage.sendFailed': 'Não foi possível enviar.',
+
+  'turnOutputs.sourceChanged': 'Fonte modificada desde a publicação',
+  'turnOutputs.sourceMissing': 'Arquivo de origem ausente',
+  'turnOutputs.sourceUnavailable': 'Arquivo de origem indisponível',
+  'turnOutputs.downloadCurrentSource': 'Baixar fonte atual',
+  'turnOutputs.downloadSourceChanged': (v) =>
+    `Baixar ${v?.name ?? ''} (arquivo do espaço de trabalho modificado desde a publicação)`,
+  'turnOutputs.downloadSourceMissing': (v) =>
+    v?.path
+      ? `Arquivo de origem não encontrado no espaço de trabalho: ${v.path}`
+      : 'Arquivo de origem não encontrado no espaço de trabalho',
+  'mcp.source.bundled': 'Incorporado',
+  'mcp.status.standby': 'De espera',
+  'stats.unavailable': 'O uso não está disponível para esta sessão.',
+  'reasoning.effort': 'Esforço',
+  'reasoning.effort.none': 'Desativado',
+  'reasoning.effort.default': 'Ativado',
+  'reasoning.effort.low': 'Baixo',
+  'reasoning.effort.medium': 'Médio',
+  'reasoning.effort.high': 'Alto',
+  'reasoning.effort.xhigh': 'Extra Alto',
+  'reasoning.effort.max': 'Máximo',
+  'timelineDivider.model': (v) => `Modelo · ${v?.to ?? ''}`,
+  'timelineDivider.modelTransition': (v) =>
+    `Modelo · ${v?.from ?? ''} → ${v?.to ?? ''}`,
+  'timelineDivider.modelPending': (v) => `Alternando modelo · ${v?.to ?? ''}…`,
+  'timelineDivider.modelPendingTransition': (v) =>
+    `Alternando modelo · ${v?.from ?? ''} → ${v?.to ?? ''}…`,
+  'timelineDivider.thinkingEffort': (v) => `Pensando Esforço · ${v?.to ?? ''}`,
+  'timelineDivider.thinkingEffortTransition': (v) =>
+    `Pensando Esforço · ${v?.from ?? ''} → ${v?.to ?? ''}`,
+  'timelineDivider.thinkingEffortPending': (v) =>
+    `Atualizando Esforço de Pensamento · ${v?.to ?? ''}…`,
+  'timelineDivider.thinkingEffortPendingTransition': (v) =>
+    `Atualizando Esforço de Pensamento · ${v?.from ?? ''} → ${v?.to ?? ''}…`,
+  'tasks.starting': 'Iniciando',
+  'localFiles.device': 'No dispositivo',
+  'localFiles.workspace': 'Espaço de trabalho',
 };

@@ -30,6 +30,29 @@ export const quickActionMessages = {
       'Are there possible outliers? Explain the evidence and limitations.',
     ],
   },
+  'pt-BR': {
+    title: 'Redija uma pergunta sobre esta amostra',
+    limits:
+      'As sugestões usam até 100 linhas × 20 colunas. Apenas as primeiras 5 linhas das colunas indicadas estão anexadas.',
+    scope: 'Use apenas a prévia anexada',
+    missing: [
+      'Em branco',
+      'Quais valores estão faltando e como isso pode afetar a análise?',
+    ],
+    trend: ['Tendência', 'Como a medida muda ao longo do tempo?'],
+    rank: [
+      'Classificação',
+      'Como as categorias se classificam pela medida? Informe a agregação usada.',
+    ],
+    share: [
+      'Participação',
+      'Se a medida for aditiva, qual participação cada categoria representa?',
+    ],
+    outliers: [
+      'Outliers',
+      'Existem possíveis outliers? Explique as evidências e as limitações.',
+    ],
+  },
   'zh-CN': {
     title: '基于样本起草问题',
     limits: '推荐最多依据前 100 行 × 20 列，仅引用所示列的前 5 行。',

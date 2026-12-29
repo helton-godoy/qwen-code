@@ -17,6 +17,16 @@ export const profileMessages = {
     numeric: 'Plottable numbers (of nonblank)',
     notApplicable: 'No nonblank values',
   },
+  'pt-BR': {
+    title: 'Estatísticas da coluna e qualidade',
+    column: 'Coluna',
+    sample: 'Amostra',
+    blank: 'Em branco',
+    distinct: 'Distintos (não em branco)',
+    repeats: 'Repete após o primeiro',
+    numeric: 'Números plotáveis (não em branco)',
+    notApplicable: 'Sem valores não em branco',
+  },
   'zh-CN': {
     title: '列统计与数据质量',
     column: '统计列',
@@ -79,6 +89,16 @@ export const overviewMessages = {
     empty: 'All blank',
     mixed: 'Mixed',
     hint: 'Mixed columns contain both plottable numbers and other nonblank values.',
+  },
+  'pt-BR': {
+    dimensions: 'linhas × colunas',
+    missing: 'Em branco',
+    types: 'Colunas por valores não em branco',
+    numbers: 'Apenas números plotáveis',
+    other: 'Apenas outros valores',
+    empty: 'Todos em branco',
+    mixed: 'Misto',
+    hint: 'Colunas mistas contêm tanto números plotáveis quanto outros valores não em branco.',
   },
   'zh-CN': {
     dimensions: '行 × 列',

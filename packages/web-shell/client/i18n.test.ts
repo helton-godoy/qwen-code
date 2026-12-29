@@ -1115,6 +1115,7 @@ describe('web-shell ru locale', () => {
       'zh-TW',
       'ru',
       'ar',
+      'pt-BR',
       'ja',
     ] as const);
     expect(languageLabel('ru')).toBe('Русский [ru]');
@@ -1128,8 +1129,10 @@ describe('web-shell ru locale', () => {
     const en = getTranslator('en');
     for (const language of WEB_SHELL_LANGUAGES) {
       const t = getTranslator(language);
-      expect(t('language.invalid')).toContain('en, zh-CN, zh-TW, ru, ar, ja');
-      expect(t('language.usage')).toContain('en|zh-CN|zh-TW|ru|ar|ja');
+      for (const availableLanguage of WEB_SHELL_LANGUAGES) {
+        expect(t('language.invalid')).toContain(availableLanguage);
+        expect(t('language.usage')).toContain(availableLanguage);
+      }
       expect(t('language.usage')).toContain('[--project|--global]');
       if (language !== 'en') {
         // The EN copy derives from the same list, so containment alone is
@@ -2063,6 +2066,7 @@ describe('PR failing-checks label parity', () => {
         'zh-TW': ['檢查失敗', '檢查失敗（2）'],
         ru: ['Проверки не проходят', 'Проверки не проходят (2)'],
         ar: ['الفحوصات فاشلة', 'الفحوصات فاشلة (2)'],
+        'pt-BR': ['Verificações falhando', 'Verificações falhando (2)'],
         ja: ['チェック失敗', 'チェック失敗 (2)'],
       } as const;
       const [label, countLabel] = expected[language];

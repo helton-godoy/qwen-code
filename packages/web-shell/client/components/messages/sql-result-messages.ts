@@ -12,6 +12,16 @@ const en = {
 
 export const sqlResultMessages: Record<WebShellLanguage, typeof en> = {
   en,
+  'pt-BR': {
+    wrap: 'Envolver linhas',
+    explain: 'Rascunhar pedido de explicação',
+    modify: 'Rascunhar pedido de alteração',
+    explainPrompt: 'Explique o seguinte SQL sem executá-lo:',
+    modifyPrompt:
+      'Sugira alterações no seguinte SQL sem executá-lo. Pergunte-me primeiro o que alterar:',
+    blocked:
+      'Alterne para um rascunho de mensagem para redigir uma solicitação de SQL.',
+  },
   'zh-CN': {
     wrap: '自动换行',
     explain: '起草解释请求',

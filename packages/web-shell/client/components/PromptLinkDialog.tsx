@@ -81,6 +81,17 @@ const COPY: Record<WebShellLanguage, PromptLinkCopy> = {
     cancel: 'Cancelar',
     close: 'Fechar',
     invalid: 'Prompt, comando inválido ou com mais de 8.000 caracteres.',
+    loading: 'Carregando link de prompt compartilhado…',
+    sharedBy: 'Compartilhado por',
+    actorLocal: 'Sessão local',
+    actorBearer: 'Sessão de token',
+    errorNotFound: 'Este link compartilhado de prompt não foi encontrado.',
+    errorRevoked:
+      'Este link compartilhado de prompt foi revogado pelo seu criador.',
+    errorExpired: 'Este link compartilhado de prompt expirou.',
+    errorExhausted: 'Este link compartilhado de prompt já foi usado.',
+    errorUnavailable:
+      'Não foi possível carregar este link compartilhado de prompt.',
   },
   'zh-CN': {
     title: '检查链接提示词',

@@ -65,8 +65,19 @@ export const statusMessages = {
     git: 'Ver conflitos locais',
     failed: 'Ver subtarefas falhas',
     draft: 'Inserir rascunho: resumir resultados',
+    integration: 'Inserir rascunho: verificar integração',
+    analyze: 'Inserir rascunho: analisar subtarefas falhas',
+    retry: 'Inserir rascunho: repetir subtarefas falhas',
     prompt:
       'Resuma as subtarefas concluídas e sinalize quaisquer problemas pendentes.',
+    integrationPrompt:
+      'Verifique como essas subtarefas concluídas se integram: confira as saídas reais e o estado atual do repositório sem presumir que já existam commits ou alterações; identifique conflitos, trabalho duplicado, verificações ausentes e dúvidas em aberto, e informe o que ainda precisa ser feito. Não modifique arquivos nem tente novamente por enquanto.',
+    analyzePrompt:
+      'Algumas subtarefas falharam enquanto outras concluíram. Leia apenas: examine as falhas reais e o estado atual das subtarefas falhas sem assumir que existem commits ou alterações, explique as causas prováveis e diga quais são seguras para repetir. Não modifique arquivos nem repita ainda.',
+    retryPrompt:
+      'Repita apenas as subtarefas falhas listadas abaixo após confirmar a causa de cada falha e o estado atual. Não assuma que as tentativas anteriores criaram commits ou alterações, e não execute novamente as subtarefas concluídas.',
+    completedList: 'Tarefas concluídas:',
+    failedList: 'Tarefas falhas:',
   },
   'zh-CN': {
     title: '来自会话状态',

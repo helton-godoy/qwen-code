@@ -21,6 +21,27 @@ const en = {
 
 export const editorMessages: Record<WebShellLanguage, typeof en> = {
   en,
+  'pt-BR': {
+    save: 'Salvar',
+    saving: 'Salvando…',
+    dirty: 'Não salvo',
+    undo: 'Desfazer',
+    redo: 'Refazer',
+    readFailed: 'Não foi possível ler o arquivo completo. Tente novamente.',
+    invalid: 'Somente arquivos de texto em UTF-8 válido podem ser editados.',
+    tooLarge: 'O arquivo excede o limite de edição de 256 KiB.',
+    mixed:
+      'Arquivos com terminações de linha mistas não podem ser editados aqui.',
+    saveFailed:
+      'Não foi possível confirmar o salvamento. Seu rascunho continua aqui.',
+    conflict:
+      'O arquivo foi alterado em outro lugar. Copie suas alterações antes de recarregar.',
+    reload: 'Recarregar',
+    discard: 'Descartar alterações',
+    closePrompt: 'Descartar alterações não salvas e fechar?',
+    reloadPrompt: 'Descartar seu rascunho e recarregar o arquivo?',
+    warning: 'Você não pode desfazer esta ação.',
+  },
   'zh-CN': {
     save: '保存',
     saving: '保存中…',

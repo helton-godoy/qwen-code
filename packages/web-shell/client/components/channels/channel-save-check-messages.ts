@@ -21,6 +21,19 @@ const en = {
 
 export const saveCheckMessages = {
   en,
+  'pt-BR': {
+    saved: 'Salvo.',
+    start: 'Inicie este canal no cartão quando estiver pronto.',
+    refresh: 'Recarregue para verificar o status em tempo de execução.',
+    inspect: 'Verifique as configurações do canal e os logs.',
+    message:
+      'Envie uma nova mensagem da plataforma para verificar o recebimento.',
+    destination:
+      'Verifique o destino após o próximo envio. Nem todas as plataformas registram envios.',
+    received: 'Nova mensagem aceita desde que as configurações foram salvas.',
+    sent: 'Envio bem-sucedido registrado desde que as configurações foram salvas.',
+    unavailable: 'Registros de atividade indisponíveis.',
+  },
   'zh-CN': {
     saved: '已保存',
     start: '准备好后，请在下方卡片中启动该渠道。',

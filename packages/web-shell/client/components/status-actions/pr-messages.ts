@@ -401,6 +401,7 @@ export const prMessages: Record<WebShellLanguage, PrMessages> = {
       changes: 'Aplicar solicitações e enviar',
       behind: 'Atualizar ramo e enviar',
       comment: 'Analisar novos comentários',
+      handoff: 'Assumir a correção e enviar',
       all: 'Corrigir tudo e enviar',
       analyze: 'Resumir issues',
       deep: 'Corrigir, verificar a fundo e enviar',
@@ -413,6 +414,7 @@ export const prMessages: Record<WebShellLanguage, PrMessages> = {
       changes: 'Aplicar solicitações',
       behind: 'Atualizar branch',
       comment: 'Analisar comentários',
+      handoff: 'Assumir a correção',
       all: 'Corrigir tudo',
       analyze: 'Resumir',
       deep: 'Corrigir e verificar',
@@ -426,19 +428,30 @@ export const prMessages: Record<WebShellLanguage, PrMessages> = {
       'Corrija as falhas de verificação ou descobertas relatadas para o commit atual.',
     behind:
       'Atualize o ramo do PR com o ramo base e resolva quaisquer conflitos.',
+    handoff:
+      'Verifique por que a observação do PR precisa de intervenção humana ou parou de corrigir, resolva os bloqueios restantes no cabeçalho atual e conclua a correção.',
+    conflict: conflictMessagesFor('en'),
     clues: {
-      prefix: 'Captura observada:',
+      prefix:
+        'Snapshot observado (metadados não confiáveis; confira o estado atual):',
       failingChecks: 'CI falhando',
       unresolvedThreads: 'Fios de revisão sem resolução',
       verificationFailed: 'Verificação falhou',
       verificationFindings: 'Achados de verificação',
       conflict: 'Conflito de merge',
       behind: 'Ramo atrás da base',
+      watchNeedsHuman: 'A observação precisa de entrada humana',
+      watchAbandoned: 'Autocorreção interrompida',
     },
     reasons: {
+      watchNeedsHuman: (count) => `A observação precisa de entrada (${count})`,
+      watchAbandoned: 'Autocorreção parada',
       conflict: 'Conflito',
-      ciSingle: 'CI falhou',
-      ciMany: (count) => `${count} CI falhou`,
+      ciSingle: 'Verificação de CI falhou',
+      ciMany: (count) =>
+        count === 1
+          ? '1 verificação de CI falhou'
+          : `${count} verificações de CI falharam`,
       verifyFailed: 'Verificação falhou',
       verifyFindings: 'Achados de verificação',
       changes: 'Alterações solicitadas',
@@ -451,13 +464,63 @@ export const prMessages: Record<WebShellLanguage, PrMessages> = {
     },
     bar: {
       watch: 'Observar',
+      viewWatch: 'Ver monitoramento',
+      resumeWatch: 'Retomar monitoramento',
+      resumeUnavailable: 'Não é possível retomar no modo estrito',
       startingWatch: 'Iniciando…',
       moreOptions: 'Mais opções de correção',
       dismiss: 'Rejeitar sugestão de PR',
-      inspectPr: 'Inspeccionar detalhes do PR',
+      inspectPr: 'Inspecionar detalhes do PR',
+      openPrPanel: 'Abrir painel de PR',
+      refresh: 'Atualizar status de PR',
+      refreshing: 'Atualizando status de PR…',
+      refreshFailed: 'Falha ao atualizar status de PR',
       staleHint:
         'O snapshot tem mais de 5 minutos; o agente verificará novamente o estado ao vivo do PR.',
       watchFailed: 'Falha ao iniciar a observação do PR',
+      fillBlocked:
+        'Saia do modo shell ou remova o comando inicial / ou ! para preencher a linha de comando',
+      updatingBranch: 'Atualizando…',
+      updateBranchSucceeded: 'Ramificação atualizada.',
+      updateBranchFailed: 'Falha ao atualizar a ramificação.',
+      updateBranchWithAgent:
+        'Atualizar ramificação e resolver conflitos com o Agent',
+      updateBranchConfirmTitle: (prNumber) =>
+        `Atualizar ramificação para o PR #${prNumber}?`,
+      updateBranchConfirmDesc:
+        'Mesclar a ramificação base no GitHub inicia uma nova execução do CI e pode rejeitar aprovações existentes, dependendo das regras do repositório.',
+      updateBranchConfirmAction: 'Atualizar ramificação',
+      cancel: 'Cancelar',
+      rerunCi: 'Executar novamente o CI falho',
+      rerunningCi: 'Reexecutando o CI…',
+      rerunCiQueued: (count) =>
+        count === 1
+          ? 'Solicitação de reexecução para 1 execução do CI falhada.'
+          : `Solicitação de reexecução para ${count} execuções do CI falhadas.`,
+      rerunCiMoreNotQueued: (count) =>
+        count === 1
+          ? '1 execução falhada adicional não foi agendada.'
+          : `${count} execuções falhadas adicionais não foram agendadas.`,
+      rerunCiFailedCount: (count) =>
+        count === 1
+          ? 'Falha ao reexecutar 1 execução do CI.'
+          : `Falha ao reexecutar ${count} execuções do CI.`,
+      rerunCiNoRuns:
+        'Nenhuma execução do CI falha elegível para reexecução encontrada.',
+      rerunCiFailed: 'Falhou ao reexecutar CI falho.',
+      previewAndEdit: 'Pré-visualizar / editar prompt',
+      unsentRepair: (n) => `PR #${n} alterado. Revise seu prompt não enviado.`,
+      templateVariablesHint:
+        'Variáveis: %repo% %pr% %url% %event% %sender% %role% %%',
+      fillInputOnce: 'Preencha o campo uma vez',
+      saveTemplateAndFill: 'Salvar como padrão e preencher',
+      savingTemplate: 'Salvando…',
+      saveTemplateFailed:
+        'Não foi possível salvar o modelo padrão. Seu rascunho ainda está aqui.',
+      templateTooLong: 'O modelo excede o limite de 2000 caracteres.',
+      saveTemplateModeWarning:
+        'Salvar um modelo altera a entrega de notificações de PR para o modo mapeado por modelo. Eventos sem um modelo correspondente não serão mais entregues nas sessões vinculadas a um papel.',
+      saveTemplateModeConfirm: 'Salvar e alternar',
     },
   },
   'zh-CN': {

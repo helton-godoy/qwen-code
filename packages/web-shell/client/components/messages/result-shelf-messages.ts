@@ -24,6 +24,29 @@ const en = {
 };
 export const shelfMessages: Record<WebShellLanguage, typeof en> = {
   en,
+  'pt-BR': {
+    title: 'Resultados da sessão',
+    history: 'Histórico de análises',
+    unavailable: 'Mensagem original indisponível',
+    empty: 'Nenhum resultado',
+    pin: 'Fixar',
+    unpin: 'Desfixar',
+    rename: 'Renomear',
+    jump: 'Ir para o resultado',
+    truncated: 'Truncado',
+    compare: 'Selecione dois resultados',
+    key: 'Tecla de junção',
+    skip: 'Ignorar',
+    map: 'Mapear campos de A para B',
+    scope: 'Linhas exibidas apenas · valores e tipos exatos',
+    matched: 'Chaves correspondentes',
+    equal: 'Igual nos campos mapeados',
+    changed: 'Alterado',
+    only: 'Apenas aqui',
+    missing: 'Chaves vazias ignoradas',
+    ambiguous:
+      'Linhas ignoradas quando uma chave se repete em qualquer um dos lados',
+  },
   'zh-CN': {
     title: '会话结果',
     history: '分析历程',

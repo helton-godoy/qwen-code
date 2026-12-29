@@ -20,6 +20,14 @@ const labels = {
     'Local preview',
     'Download HTML',
   ],
+  'pt-BR': [
+    'Relatório de análise',
+    'Amostra da tabela',
+    'Instantâneo do gráfico',
+    'Conclusão',
+    'Pré-visualização local',
+    'Baixar HTML',
+  ],
   'zh-CN': [
     '分析报告',
     '表格样本',
@@ -164,6 +172,7 @@ export function useAnalysisReport({
                   ja: '利用不可',
                   ru: 'Недоступно',
                   ar: 'غير متاح',
+                  'pt-BR': 'Indisponível',
                 }[language]
               }
             </span>

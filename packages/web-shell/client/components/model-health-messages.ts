@@ -163,6 +163,9 @@ const PT_BR_MESSAGES: ModelHealthMessages = {
     'Alternar a ordenação dos modelos entre padrão e saúde/velocidade',
   sourceProviderDetail: 'Origem: provedor do modelo',
   sourceLocalDetail: 'Origem: observação local dos últimos 15 minutos',
+  baselineOnlyDetail:
+    'Referência histórica (24 h) · Sem tráfego ativo nos últimos 15 min',
+  baselineShort: '24 h',
   localFaultOverrideDetail: 'Falha local detectada neste daemon',
   statusHealthy: 'Saudável',
   statusDegraded: 'Degradado',
@@ -171,10 +174,16 @@ const PT_BR_MESSAGES: ModelHealthMessages = {
   tokPerSec: (v) => `${v} tok/s`,
   secondsShort: (s) => `${s}s`,
   ttftLabel: (s) => `TTFT P50: ${s}s`,
+  ttftP50P95Label: (p50, p95) => `TTFT P50: ${p50}s / P95: ${p95}s`,
+  ttftP95OnlyLabel: (p95) => `TTFT P95: ${p95}s`,
   genSpeedLabel: (tps) => `Geração: ${tps} tok/s`,
   errorRateLabel: (errors, requests, pct) =>
     `Erros: ${errors}/${requests} (${pct}%)`,
   errorRatePctOnly: (pct) => `Taxa de erros: ${pct}%`,
+  retryRateLabel: (retries, requests, pct) =>
+    `Novas tentativas: ${retries}/${requests} (${pct}%)`,
+  retryRatePctOnly: (pct) => `Taxa de novas tentativas: ${pct}%`,
+  cacheReadRateLabel: (pct) => `Leituras do cache: ${pct}%`,
   errorCountShort: (count) => `err×${count}`,
   errorPctShort: (pct) => `err ${pct}%`,
   activeSessionsShort: (count) => `${count} ativas`,

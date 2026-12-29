@@ -229,6 +229,7 @@ const COPY: Record<WebShellLanguage, DaemonResourceCopy> = {
     memoryAlertHigh: (pct) => `Memória alta (${pct}%)`,
     memoryAlertCritical: (pct) => `Memória crítica (${pct}%)`,
     elevatedStripLabel: (summary) => `Recursos apertados · ${summary}`,
+    pressureLabel: (level) => `Recursos ${level}`,
     loadTooltip: (r) =>
       `Admissão de carga: ${formatLoadMeta(r)} — abra os gráficos de Métricas`,
     memoryTooltip: (r) => {

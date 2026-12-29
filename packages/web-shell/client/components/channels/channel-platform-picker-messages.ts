@@ -25,6 +25,22 @@ const en = {
 
 export const pickerMessages = {
   en,
+  'pt-BR': {
+    search: 'Buscar plataformas ou conexões',
+    clear: 'Limpar busca',
+    empty: 'Nenhuma plataforma correspondente',
+    communication: 'Mensagens e e-mail',
+    repositories: 'Repositórios de código',
+    integrations: 'Webhooks',
+    dingtalk:
+      'Ative o modo Stream e prepare o Client ID e o Client Secret do app.',
+    feishu:
+      'Ative o bot, as permissões de mensagem e uma assinatura de eventos de mensagem por Long Connection. Prepare o App ID e o App Secret.',
+    wecom: 'Use o ID do Bot e o Segredo do Bot de um bot em modo de API.',
+    webhook:
+      'Copie a URL do webhook do grupo e, se a assinatura estiver habilitada, o segredo de assinatura.',
+    push: 'Copie a URL do webhook Message Push de um grupo interno.',
+  },
   'zh-CN': {
     search: '搜索平台或连接方式',
     clear: '清除搜索',

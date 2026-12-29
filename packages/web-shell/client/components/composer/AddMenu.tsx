@@ -161,6 +161,10 @@ const PROMPT_LINK_MENU_COPY: Record<
     label: 'Prompt links',
     description: 'Share a tracked draft link or check usage',
   },
+  'pt-BR': {
+    label: 'Links de prompt',
+    description: 'Cole um link de rascunho rastreado ou verifique o uso',
+  },
   'zh-CN': {
     label: '提示词链接',
     description: '生成可追踪分享链接或查看使用状态',

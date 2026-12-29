@@ -34,6 +34,18 @@ const ja: typeof en = {
 
 export const watchReliability: Record<WebShellLanguage, typeof en> = {
   en,
+  'pt-BR': {
+    tasksLoadFailed:
+      'Não foi possível carregar as tarefas agendadas de {count} espaços de trabalho; o vínculo com a sessão e os controles de verificação podem estar incompletos. Atualize para tentar novamente.',
+    ownerUnknown:
+      'Não foi possível verificar a associação da tarefa agendada à sessão. Atualize antes de interromper ou retomar o monitoramento.',
+    ownerPending:
+      'Verificando as tarefas agendadas para confirmar a associação à sessão antes de habilitar as ações de monitoramento.',
+    unavailable:
+      'O monitoramento de PR está temporariamente indisponível; não foi possível ler o status do Git do espaço de trabalho.',
+    unavailableNotGit:
+      'O monitoramento de PR está indisponível porque o espaço de trabalho atual não é um repositório Git.',
+  },
   'zh-CN': {
     tasksLoadFailed:
       '有 {count} 个工作区的定时任务读取失败，会话归属与 Verify 控制可能不完整，请刷新重试。',

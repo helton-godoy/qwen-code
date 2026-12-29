@@ -45,6 +45,44 @@ const en = {
 };
 export const usageAnalysisMessages = {
   en,
+  'pt-BR': {
+    title: 'Estimativas',
+    forecast: 'Previsão',
+    tokensUnit: 'Tokens',
+    cost: 'Estimativa de custo',
+    cache: 'Economia de cache',
+    custom: 'Análise personalizada',
+    edit: 'Editar pergunta',
+    days: 'Dias (1–365)',
+    growth: 'Variação em relação à média (%)',
+    average: 'Média diária · últimos 7 dias completos',
+    noHistory: 'São necessários 7 dias completos de uso.',
+    prices:
+      'Período selecionado · insira preços ponderados por milhão de tokens em uma única moeda. Não é uma fatura.',
+    input: 'Entrada sem cache',
+    cached: 'Entrada em cache',
+    output: 'Saída',
+    target: 'Leitura de cache-alvo (%)',
+    extra: 'Custo adicional',
+    enterPrices: 'Insira todos os preços unitários para calcular.',
+    invalid: 'Verifique os números e os intervalos permitidos.',
+    team: 'Crescimento da equipe',
+    teamPrompt:
+      'Modele o impacto de alterar o tamanho da equipe e o uso por pessoa no total deste período. Deixe-me inserir o número atual e futuro de colaboradores e ajuste o uso por pessoa.',
+    budget: 'Compromissos de orçamento',
+    budgetPrompt:
+      'Compare dois orçamentos enquanto ajusto a carga de trabalho, a taxa de cache e os preços dos tokens. Deixe-me informar os orçamentos e os preços.',
+    disclosure:
+      'Gerar envia sua pergunta e os totais de todos os projetos deste período ao modelo configurado. As estimativas não são uma fatura.',
+    question: 'Perguntar sobre este período',
+    submit: 'Gerar',
+    busy: 'Analisando…',
+    failed:
+      'Nenhuma análise disponível. Verifique o modelo configurado e o acesso à UI Gerada.',
+    stale: 'Atualizar o uso para analisar os totais mais recentes.',
+    clockSkew:
+      'O carimbo de data/hora do uso está à frente do relógio deste dispositivo. Sincronize o horário do sistema ou atualize o daemon e, em seguida, atualize.',
+  },
   'zh-CN': {
     title: '用量测算',
     forecast: '用量预测',

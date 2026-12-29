@@ -20,6 +20,7 @@ const LANGUAGES: readonly PrConflictPromptLanguage[] = [
   'zh-TW',
   'ru',
   'ar',
+  'pt-BR',
   'ja',
 ];
 
@@ -54,7 +55,7 @@ function writeAndCommit(dir: string, file: string, message: string): void {
 }
 
 describe('buildPrConflictResolutionPrompt', () => {
-  it('renders structured conflict context, shallow-clone recovery, and guardrails in all 6 locales', () => {
+  it('renders structured conflict context, shallow-clone recovery, and guardrails in all 7 locales', () => {
     for (const language of LANGUAGES) {
       const prompt = buildPrConflictResolutionPrompt(
         {

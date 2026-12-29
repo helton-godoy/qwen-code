@@ -57,6 +57,18 @@ export const usageDashboardMessages: Record<
     nextDay: 'Próximo dia',
     history: 'Uso diário',
     cache: 'Cache',
+    stageHistory: 'Lendo o histórico de uso…',
+    stageLedgers: 'Lendo registros de uso…',
+    stageDiscovering: 'Descobrindo arquivos de sessão…',
+    stageScanning: 'Varrendo transcrições de sessão…',
+    stageAggregating: 'Agregando estatísticas de uso…',
+    scannedOfTotal: (scanned, total, percent) =>
+      `${scanned.toLocaleString()} / ${total.toLocaleString()} sessões (${percent}%)`,
+    scannedCount: (scanned) => `${scanned.toLocaleString()} sessões varridas`,
+    cachedFiles: (cached) => `${cached.toLocaleString()} em cache`,
+    skippedFiles: (skipped) => `${skipped.toLocaleString()} puladas`,
+    workspacesProgress: (completed, total) =>
+      `Espaços de trabalho ${completed}/${total}`,
   },
   'zh-CN': {
     yesterday: '昨日',

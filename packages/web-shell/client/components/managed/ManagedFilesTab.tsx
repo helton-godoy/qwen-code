@@ -41,6 +41,8 @@ export function ManagedFilesTab({
       ja: '保存を確認できませんでした。下書きは保持されています。',
       ar: 'تعذّر تأكيد الحفظ. لا تزال مسودتك هنا.',
       ru: 'Сохранение не подтверждено. Черновик не потерян.',
+      'pt-BR':
+        'Não foi possível confirmar o salvamento. Seu rascunho continua aqui.',
     }[language],
   };
   const messagesRef = useRef(messages);

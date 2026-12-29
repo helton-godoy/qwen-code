@@ -10,7 +10,8 @@ export type PrConflictPromptLanguage =
   | 'zh-TW'
   | 'ru'
   | 'ar'
-  | 'ja';
+  | 'ja'
+  | 'pt-BR';
 
 export interface PrConflictPromptInput {
   readonly number?: number;
@@ -442,6 +443,48 @@ const LOCALES: Record<PrConflictPromptLanguage, ConflictPromptLocaleCopy> = {
       '3. حلّ كل التعارضات وراجع الرموز المحذوفة أو المعاد تسميتها في هذا الطلب للتأكد من عدم وجود مراجع جديدة لها في التغييرات القادمة من الفرع الأساسي.',
       '4. شغّل البناء وفحص الأنواع واختبارات الوحدة المتأثرة قبل التثبيت والدفع إلى الفرع المصدر.',
       '5. بعد الدفع، أعد قراءة `mergeable` و `mergeStateStatus` للتأكد من زوال التعارضات. لا تدمج طلب السحب تلقائياً.',
+    ],
+  },
+  'pt-BR': {
+    defaultPrRef: 'o pull request',
+    defaultBaseRefLabel: 'branch base',
+    title: (prRef) => `Resolva os conflitos de merge de ${prRef}.`,
+    branchContext: ({ headRef, baseRef, behindCount }) => {
+      const parts: string[] = [];
+      if (headRef) parts.push(`head: ${headRef}`);
+      if (baseRef) parts.push(`base: ${baseRef}`);
+      if (behindCount !== undefined) {
+        parts.push(
+          behindCount === 1
+            ? '1 commit atrás da branch base'
+            : `${behindCount} commits atrás da branch base`,
+        );
+      }
+      return parts.length ? `Contexto da branch: ${parts.join(', ')}.` : '';
+    },
+    preflightFiles: (files, extraCount, truncated) => {
+      const suffix =
+        extraCount > 0
+          ? ` (+${extraCount} mais)`
+          : truncated
+            ? ' (truncado)'
+            : '';
+      return `Arquivos em conflito na verificação preliminar (snapshot local; confirme novamente durante o merge): ${files.join(', ')}${suffix}.`;
+    },
+    shallowRecovery: ({ fetchCommand, mergeBaseRef, partialCloneFilter }) => {
+      const filterNote = partialCloneFilter
+        ? ` (filtro de clone parcial: ${partialCloneFilter})`
+        : '';
+      return `Clone raso detectado sem ancestral comum${filterNote}: aprofunde o histórico com segurança usando \`${fetchCommand}\` (repita ou aumente a profundidade conforme necessário até que \`git merge-base ${mergeBaseRef} HEAD\` seja executado com sucesso) antes do merge. Nunca use \`git merge --allow-unrelated-histories\`. Antes de executar, substitua \`<remote>\`/\`<base-branch>\`/\`<head-remote>\`/\`<head-branch>\`/\`<base-ref>\` pelos nomes reais do remoto e das branches.`;
+    },
+    verifyBaseRef: (baseBranch) =>
+      `Confira o repositório de destino do PR e o Git remote correspondente${baseBranch ? ` (branch base: ${baseBranch})` : ''} antes de executar o fetch ou o merge.`,
+    guardrails: (baseRefLabel) => [
+      `1. Busque a versão mais recente da ${baseRefLabel} e faça merge dela na branch do PR (confira primeiro o estado atual da branch).`,
+      '2. Depois de iniciar o merge, liste os conflitos não resolvidos com `git diff --name-only --diff-filter=U`; não execute um `git status` completo (merges grandes podem lotar o contexto).',
+      '3. Resolva cada conflito com cuidado e verifique se alterações da base introduziram novas referências a símbolos removidos ou renomeados por este PR.',
+      '4. Execute o build, a verificação de tipos e os testes unitários afetados antes de fazer commit e push para a branch do PR.',
+      '5. Após o push, consulte novamente `mergeable` e `mergeStateStatus` do PR para confirmar que os conflitos foram resolvidos. Não faça merge automático do PR.',
     ],
   },
   ja: {

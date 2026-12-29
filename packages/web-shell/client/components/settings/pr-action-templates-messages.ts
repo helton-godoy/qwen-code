@@ -50,6 +50,28 @@ export const prActionTemplatesMessages: Record<
       'Adding the first template switches PR watch delivery to template-mapped mode. Events without a matching template will no longer be delivered to role-bound sessions.',
     modeSwitchConfirm: 'Add and switch',
   },
+  'pt-BR': {
+    empty:
+      'Ainda não há modelos personalizados. Os prompts integrados estão ativos.',
+    addTemplate: 'Adicionar modelo',
+    keyLabel: 'Evento / chave de papel',
+    templateLabel: 'Modelo de prompt',
+    templatePlaceholder:
+      'Ex.: Inspecionar %repo% #%pr% e verificar antes de empurrar.',
+    variablesHint: 'Variáveis: %repo% %pr% %url% %event% %sender% %role% %%',
+    save: 'Salvar',
+    saving: 'Salvando…',
+    cancel: 'Cancelar',
+    remove: 'Remover',
+    confirmRemove: 'Confirmar remoção',
+    emptyError: 'O modelo de prompt não pode estar vazio.',
+    tooLongError: 'O modelo de prompt não pode exceder 2000 caracteres.',
+    invalidKeyError: 'Evento de PR ou chave de papel não reconhecidos.',
+    allKeysConfigured: 'Todas as chaves suportadas já estão configuradas.',
+    modeSwitchWarning:
+      'Adicionar o primeiro modelo altera a entrega de watch de PR para o modo mapeado por modelo. Eventos sem um modelo correspondente deixarão de ser entregues às sessões vinculadas a um papel.',
+    modeSwitchConfirm: 'Adicionar e alternar',
+  },
   'zh-CN': {
     empty: '暂未配置自定义模板，当前使用内置默认提示词。',
     addTemplate: '新增模板',

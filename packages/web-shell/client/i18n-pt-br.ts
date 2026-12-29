@@ -267,6 +267,8 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
     `${v?.count ?? 0} ${v?.count === 1 ? 'citação' : 'citações'}`,
   'daemon.connection.paused':
     'Não foi possível acessar o serviço. A atualização automática foi pausada enquanto se reconecta.',
+  'daemon.connection.offline':
+    'Você está atualmente desconectado. A conexão será restaurada automaticamente assim que você voltar online.',
   'daemon.connection.authRequired':
     'A autenticação do serviço falhou. Verifique suas credenciais; a atualização automática foi pausada.',
   'daemon.connection.unavailable': 'Não foi possível acessar o serviço.',
@@ -310,6 +312,8 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'managed.more': 'Carregar mais',
   'managed.titleSearch': 'Buscar títulos de sessões',
   'managed.titleSearchPlaceholder': 'Filtrar pelo título…',
+  'managed.searchTruncated':
+    'Exibindo as correspondências principais. Refine sua busca para ver mais.',
   'managed.prompt': 'Enviar mensagem ao agente gerenciado',
   'managed.queue.title': 'Mensagens em fila',
   'managed.queue.paused': 'Suspensa',
@@ -424,6 +428,11 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'managed.result.emptyStream': 'Saída vazia (0 bytes)',
   'managed.result.close': 'Fechar saída',
   'managed.result.refresh': 'Atualizar saída',
+  'managed.result.catalog.itemId': 'ID do item',
+  'managed.result.catalog.turnId': 'ID de turno',
+  'managed.result.catalog.reasonCode': 'Código de motivo',
+  'managed.result.catalog.stdoutArtifact': 'artefato stdout',
+  'managed.result.catalog.noStdoutArtifact': 'Nenhum artefato stdout',
   'managed.phase.created': 'Criado',
   'managed.creationSkillsFromSettings':
     'As Habilidades ativadas na página Habilidades são adicionadas a novas sessões Gerenciadas. As sessões existentes mantêm suas Habilidades originais.',
@@ -478,7 +487,7 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'managed.permissionRules.description':
     'As regras pertencem a esta conversa. Edite quando estiver ocioso. Negar tem prioridade, e o Pedido explícito sempre exige sua aprovação, inclusive no YOLO.',
   'managed.permissionRules.syntax':
-    'Uma regra por linha: Leitura, Bash (git status*), WebFetch (domínio:exemplo.com) ou mcp__server__tool. Regras de caminho não são suportadas. Até 32 por lista e 64 no total.',
+    'Uma regra por linha: Read, Bash(git status*), WebFetch(domain:example.com) ou mcp__server__tool. Regras de caminho não são suportadas. Até 64 em Allow, 32 cada em Ask e Deny, e 64 no total.',
   'managed.permissionRules.allow': 'Permitir',
   'managed.permissionRules.ask': 'Perguntar sempre',
   'managed.permissionRules.deny': 'Negar',
@@ -701,6 +710,79 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'branchSelect.retry': 'Tentar novamente',
   'branchSelect.local': 'local',
   'gitDiff.title': 'Alterações',
+  'managed.gitChanges.title': 'Alterações da sessão',
+  'managed.gitIndex': 'Estagiar e enviar',
+  'managed.gitRefs': 'Ramos e remotos',
+  'managed.gitIndex.commitAria': 'Enviar alterações',
+  'managed.gitIndex.changes': 'Alterações',
+  'managed.gitIndex.updating': 'Atualizando alterações…',
+  'managed.gitIndex.verifyFailed':
+    'Não foi possível verificar as alterações. Recarregue para verificar o estado atual.',
+  'managed.gitRetry': 'Tentar novamente',
+  'managed.gitIndex.empty': 'Sem alterações.',
+  'managed.gitIndex.stage': 'Stage',
+  'managed.gitIndex.unstage': 'Desfazer stage',
+  'managed.gitIndex.allStaged': 'Todas as alterações no stage',
+  'managed.gitIndex.previewRequired':
+    'Commit indisponível: a prévia completa do texto é obrigatória.',
+  'managed.gitIndex.authorName': 'Nome do autor e do committer',
+  'managed.gitIndex.email': 'E-mail para este commit',
+  'managed.gitIndex.message': 'Mensagem do commit',
+  'managed.gitIndex.confirm':
+    'Confirmo todas as alterações no stage e esta identidade de uso único.',
+  'managed.gitIndex.commitButton': 'Fazer commit das alterações no stage',
+  'managed.gitRefs.branches': 'Branches',
+  'managed.gitRefs.updating': 'Atualizando…',
+  'managed.gitRefs.verifyFailed':
+    'Não foi possível verificar o estado do repositório. Atualize antes de continuar.',
+  'managed.gitRefs.noAttachedHead':
+    'Alterações de ramos indisponíveis sem um HEAD anexado.',
+  'managed.gitRefs.ahead': 'À frente',
+  'managed.gitRefs.behind': 'Atrás',
+  'managed.gitRefs.noUpstream': 'Sem upstream',
+  'managed.gitRefs.current': 'Atual',
+  'managed.gitRefs.inUse': 'Em uso',
+  'managed.gitRefs.switch': 'Alternar',
+  'managed.gitRefs.switchTo': 'Alternar para',
+  'managed.gitRefs.createBranch': 'Criar branch',
+  'managed.gitRefs.newBranchAria': 'Nova branch',
+  'managed.gitRefs.branchNamePlaceholder': 'Nome da branch',
+  'managed.gitRefs.remotes': 'Remotos',
+  'managed.gitRefs.noRemotes': 'Nenhum remoto',
+  'managed.gitRefs.removeRemote': 'Remover remoto',
+  'managed.gitRefs.urlHidden': 'URL oculta',
+  'managed.gitRefs.remoteName': 'Nome do remoto',
+  'managed.gitRefs.remoteNamePlaceholder': 'Nome do novo ou existente remoto',
+  'managed.gitRefs.githubUrl': 'URL do GitHub',
+  'managed.gitRefs.updateRemote': 'Atualizar remoto',
+  'managed.gitRefs.addRemote': 'Adicionar remoto',
+  'managed.gitCancel': 'Cancelar',
+  'managed.gitConfirm': 'Confirmar',
+  'managed.gitIndex.nameHelp':
+    '1 a 128 caracteres; sem espaços nas bordas, pontos, aspas, vírgulas, dois-pontos, ponto e vírgula ou barras invertidas, e sem colchetes angulares ou caracteres de controle/bidi.',
+  'managed.gitIndex.emailHelp':
+    'E-mail válido de até 254 caracteres, sem nome de exibição ou espaços.',
+  'managed.gitIndex.messageConfirmHelp':
+    'Digite uma mensagem não vazia (até 8192 caracteres) e marque a caixa de confirmação para fazer o commit.',
+  'managed.gitRefs.nameUnsupported':
+    'Este nome está fora da gramática da API Git gerenciada e não pode ser alterado aqui.',
+  'managed.gitRevoked':
+    'O servidor rejeitou permissão para um desses controles de escrita. Os controles não permitidos estão ocultos; os rascunhos e o estado de retry são mantidos.',
+  'managed.gitRecheck': 'Verificar permissão novamente',
+  'managed.gitRefs.urlHelp':
+    'Use uma URL HTTPS do GitHub como https://github.com/owner/repo (sem credenciais, query ou fragmento).',
+  'managed.gitChanges.download': 'Baixar alteração',
+  'managed.gitChanges.preparing': 'Preparando alteração…',
+  'managed.gitChanges.summary': (v) =>
+    `Alterações desde ${v?.base} · ${v?.count} ${v?.count === 1 ? 'arquivo' : 'arquivos'}`,
+  'managed.gitChanges.empty': 'Sem alterações',
+  'managed.gitChanges.tooLarge':
+    'O resultado é muito grande. Reduza as alterações e atualize.',
+  'managed.gitChanges.binary': 'Patch indisponível para alterações binárias.',
+  'managed.gitChanges.error':
+    'Alterações de sessão indisponíveis. Atualize para tentar novamente.',
+  'managed.gitChanges.exportError':
+    'Patch indisponível. Atualize para tentar novamente.',
   'gitDiff.summary': (v) =>
     `${v?.count ?? 0} arquivos · +${v?.added ?? 0} −${v?.removed ?? 0}`,
   'gitDiff.loading': 'Carregando alterações…',
@@ -738,7 +820,7 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'gitMode.worktreeBaseRefLabel': 'Referência base',
   'gitMode.worktreeBaseRefPlaceholder': 'origin/main',
   'gitMode.worktreeHint':
-    'Opcional — base vazia usa o HEAD atual; branch vazia permanece detached',
+    'Deixe a base em branco para selecioná-la automaticamente, ou digite HEAD para o commit atual. Deixe o ramo em branco para uma verificação desvinculada.',
   'gitMode.confirmWorktree': 'Criar espaço de trabalho',
   'gitMode.resetToCurrent': 'Redefinir para a branch atual',
   'gitLog.title': 'Histórico',
@@ -765,7 +847,6 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
     'O Git não está disponível para este espaço de trabalho',
   'gitWorktrees.empty': 'Nenhuma worktree',
   'gitWorktrees.noMatches': 'Nenhuma worktree corresponde à busca',
-  'gitWorktrees.filter': 'Filtrar por caminho ou branch',
   'gitWorktrees.newSession': 'Nova sessão na worktree…',
   'gitWorktrees.main': 'main',
   'gitWorktrees.current': 'este espaço de trabalho',
@@ -1267,6 +1348,24 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'approval.explanationThinking': 'Pensando…',
   'approval.explanationFailed': 'Falha ao explicar',
   'approval.reExplain': 'Explicar novamente',
+  'approval.autoMode.external_read':
+    'Leituras fora do espaço de trabalho exigem aprovação manual no modo AUTO.',
+  'approval.autoMode.external_write':
+    'Escritas fora do espaço de trabalho exigem aprovação manual no modo AUTO.',
+  'approval.autoMode.external_directory':
+    'Comandos fora do espaço de trabalho exigem aprovação manual no modo AUTO.',
+  'approval.autoMode.safety_check':
+    'Reescrever um commit exige aprovação manual no modo AUTO.',
+  'approval.autoMode.classifier_blocked_retry':
+    'O modo AUTO bloqueou anteriormente esta ação exata. Revise-a manualmente.',
+  'approval.autoMode.consecutive_block': (vars) =>
+    `O modo AUTO atingiu o limite de negativas consecutivas nesta ação${vars?.['detail'] ?? ''}. Revise-a manualmente.`,
+  'approval.autoMode.total_denial': (vars) =>
+    `O modo AUTO atingiu o limite de negativas da sessão${vars?.['detail'] ?? ''}. Revise-a manualmente.`,
+  'approval.autoMode.consecutive_unavailable':
+    'O modo AUTO não conseguiu classificar ações consecutivas. Revise esta ação manualmente.',
+  'approval.autoMode.classifier_unavailable': (vars) =>
+    `O Modo AUTO não conseguiu classificar esta ação${vars?.['detail'] ?? ''}. Revise-a manualmente. Recomenda-se alternar para o Modo Padrão se você quiser continuar sem o classificador.`,
   'approval.option.allowOnce': 'Sim, permitir uma vez',
   'approval.option.approvalScopes': 'Opções de aprovação',
   'approval.option.allowOnceAndSwitchToDefault':
@@ -1275,6 +1374,10 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'approval.option.rejectOnce': 'Recusar',
   'approval.option.allowAllEdits': 'Permitir todas as edições',
   'approval.option.allowAlwaysProject': 'Sempre permitir neste projeto',
+  'approval.option.sessionWorkspace':
+    'Permitir este espaço de trabalho para esta sessão',
+  'approval.option.sessionDirectory':
+    'Permitir este diretório para esta sessão',
   'approval.option.allowAlwaysUser': 'Sempre permitir para este usuário',
   'approval.option.allowAlwaysServer': 'Sempre permitir para este servidor',
   'approval.option.allowAlwaysTool': 'Sempre permita esta ferramenta',
@@ -1377,6 +1480,11 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'composer.dropChoice.reference': 'Anexar à mensagem',
   'composer.dropChoice.moreFiles': (v) => `e ${v?.count ?? 0} mais arquivos`,
   'composerAdd.trigger': 'Adicionar à mensagem',
+  'artifact.openWith': 'Abrir com',
+  'artifact.openFolder': 'Abrir pasta contendo',
+  'artifact.saveAs': 'Salvar como…',
+  'artifact.videoDecodeFailed':
+    'Este navegador não conseguiu reproduzir o vídeo.',
   'composerMobile.expand': 'Expandir editor',
   'composerMobile.tapOrHold': 'Digite ou segure para falar',
   'composerMobile.advancedMode': 'Alternar para modo avançado',
@@ -1508,6 +1616,11 @@ Comandos comuns: /usage   /upgrade   /model   /status   /logout`,
   'restartRecovery.inFlight': 'Processo interrompido',
   'restartRecovery.daemonShutdown': 'Daemon reiniciado',
   'restartRecovery.interrupted': 'Interrompido',
+  'restartRecovery.workspaceRemoved': 'Espaço de trabalho removido',
+  'restartRecovery.trustReconfigured':
+    'Configurações de confiança do espaço de trabalho alteradas',
+  'restartRecovery.circuitBroken':
+    'Automação de continuação pausada após várias falhas. Revise antes de continuar ou descartar.',
   'restartRecovery.cancellationNeedsConversation':
     'Abra a conversa para confirmar este cancelamento.',
   'restartRecovery.notContinuable':
@@ -2061,7 +2174,7 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'daemon.usage.loading': 'Carregando uso…',
   'daemon.usage.failed': 'Falha ao carregar uso',
   'daemon.usage.cellTokens': (v) =>
-    `${v?.date ?? ''} · Tokens: ${v?.tokens ?? '0'} · Cache: ${v?.cache ?? 0}%`,
+    `${v?.date ?? ''} · Tokens: ${v?.tokens ?? '0'} · Cache: ${v?.cache == null ? '—' : `${v.cache}%`}`,
   'daemon.usage.rangeWordToday': 'Hoje',
   'daemon.usage.rangeWordWeek': '7 dias',
   'daemon.usage.rangeWordMonth': '30 dias',
@@ -2354,6 +2467,58 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'scheduledTasks.never': 'Nunca executar',
   'scheduledTasks.repeats': 'Repetições',
   'scheduledTasks.runsOnce': 'Executa uma vez',
+  'scheduledTasks.list.search': 'Nome, prompt, espaço de trabalho ou #PR',
+  'scheduledTasks.list.filters': 'Filtros',
+  'scheduledTasks.list.clear': 'Limpar filtros',
+  'scheduledTasks.list.empty': 'Nenhuma tarefa correspondente',
+  'scheduledTasks.list.all': 'Todos',
+  'scheduledTasks.list.enabled': 'Ativado',
+  'scheduledTasks.list.paused': 'Pausado',
+  'scheduledTasks.list.attention': 'Precisa de atenção',
+  'scheduledTasks.list.mode': 'Modo de sessão',
+  'scheduledTasks.list.feature': 'Recurso',
+  'scheduledTasks.list.gate': 'Portão',
+  'scheduledTasks.list.webhook': 'Webhook',
+  'scheduledTasks.list.watch': 'Monitoramento de PR',
+  'scheduledTasks.list.created': 'Mais recentes primeiro',
+  'scheduledTasks.list.next': 'Próxima execução',
+  'scheduledTasks.list.recent': 'Última ativação',
+  'scheduledTasks.list.first': 'Precisa de atenção primeiro',
+  'scheduledTasks.more': 'Mais ações de tarefa',
+  'scheduledTasks.triggered': 'Acionado',
+  'scheduledTasks.noTrigger': 'Nenhum gatilho registrado',
+  'scheduledTasks.dispatchFailed': 'Envio falhou · sem sessão',
+  'scheduledTasks.fallback': 'Retornou para sessão da tarefa',
+  'scheduledTasks.quiet': 'Gate silencioso · nenhum prompt enviado',
+  'scheduledTasks.delivered': 'Gate entregue',
+  'scheduledTasks.runDiag.withheld':
+    'Pulado. Verifique as pré-condições da tarefa.',
+  'scheduledTasks.runDiag.gateFailed':
+    'Falha no portão — verifique o comando do portão e suas dependências.',
+  'scheduledTasks.runDiag.gateBlocked':
+    'Portão bloqueado — verifique a confiança do espaço de trabalho e as permissões do comando.',
+  'scheduledTasks.runKind.catchUp': 'Recuperação (atrasado)',
+  'scheduledTasks.runKind.manual': 'Manual',
+  'scheduledTasks.runKind.withheld': 'Pulado',
+  'scheduledTasks.runKind.gateFailed': 'Porteira falhou',
+  'scheduledTasks.runKind.gateBlocked': 'Porteira bloqueada',
+  'scheduledTasks.runKind.sessionDispatchFailed':
+    'Nova sessão falhou, não foi enviada. Verifique o modelo e o grupo antes de tentar novamente.',
+  'scheduledTasks.runKind.sessionDispatchFallback':
+    'Nova sessão falhou. Recorreu à sessão da tarefa. Verifique-a antes de tentar novamente.',
+  'scheduledTasks.summary': 'Resumo da configuração',
+  'scheduledTasks.advanced': 'Configurações avançadas',
+  'scheduledTasks.sessionModel': 'Use o modelo da sessão',
+  'scheduledTasks.oneShotSchedule': (v) =>
+    `Executa uma vez na próxima correspondência (${v?.schedule})`,
+  'scheduledTasks.previousCheck': (v) => `Verificação anterior · ${v?.result}`,
+  'scheduledTasks.confirmOneShot': (v) =>
+    `Executar “${v?.name}” agora? Isso usa sua única execução. Não será executado no horário agendado.`,
+  'scheduledTasks.nextRunLocal': (v) =>
+    `Próxima execução: ${v?.when} (horário local do navegador)`,
+  'scheduledTasks.dailyTriggers': (v) =>
+    `${v?.count} gatilhos agendados por dia (24 horas).`,
+  'scheduledTasks.gateTip': 'O gate pode pular execuções quando nada muda.',
   'scheduledTasks.lastFired': (v) => `Última execução: ${v?.when ?? ''}`,
   'scheduledTasks.lastChecked': (v) =>
     `Verificado pela última vez: ${v?.when ?? ''}`,
@@ -2395,13 +2560,6 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'scheduledTasks.viewHistoryEmpty': 'Ver conversa',
   'scheduledTasks.viewHistoryHint':
     'Abra a sessão da tarefa para ver suas execuções',
-  'scheduledTasks.runKind.catchUp': 'atrasado',
-  'scheduledTasks.runKind.manual': 'manual',
-  'scheduledTasks.runKind.withheld': 'pulado',
-  'scheduledTasks.runKind.sessionDispatchFailed':
-    'nova sessão falhou, nada foi executado',
-  'scheduledTasks.runKind.sessionDispatchFallback':
-    'nova sessão falhou, executado na sessão da tarefa',
   'scheduledTasks.openRunSession': 'Abrir esta sessão de execução',
   'scheduledTasks.runContext.title': 'Execução de tarefa agendada',
   'scheduledTasks.runContext.taskId': 'ID da tarefa',
@@ -2413,7 +2571,6 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'scheduledTasks.error.oneShotConsumedButFailed':
     'A tarefa foi excluída, mas o aviso não pôde ser entregue — ela nunca foi executada. Crie novamente para tentar de novo.',
   'scheduledTasks.dueNow': 'Vence agora',
-  'scheduledTasks.nextRunTooltip': (v) => `Próxima execução: ${v?.when ?? ''}`,
   'scheduledTasks.dur.d': 'd',
   'scheduledTasks.dur.h': 'h',
   'scheduledTasks.dur.m': 'm',
@@ -2542,6 +2699,7 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'prLinks.state.paused': 'Suspenso',
   'prLinks.state.closed': 'Fechado',
   'prLinks.state.merged': 'Fundido',
+  'prLinks.state.disabled': 'Desativado',
   'autofixPrWatches.rowKind': 'Correção automática',
   'autofixPrWatches.empty':
     'Ainda não há monitor /autofix-pr. Execute /autofix-pr <PR> em uma sessão para iniciar um.',
@@ -2653,8 +2811,6 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'scheduledTasks.gate.lastBlocked': 'bloqueado',
   'scheduledTasks.gate.status': (v) =>
     `silencioso ×${v?.quiet ?? 0} · último entregue ${v?.delivered ?? 'nunca'} · ${v?.failures ?? 0} ${v?.failures === 1 ? 'falha' : 'falhas'}`,
-  'scheduledTasks.runKind.gateFailed': 'gate falhou',
-  'scheduledTasks.runKind.gateBlocked': 'gate bloqueado',
   'turnOutputs.filesEdited': (v) => `Editados ${v?.count ?? 0} arquivos`,
   'turnOutputs.imagePreview': 'Prévia de Imagem',
   'turnOutputs.viewChanges': 'Ver alterações',
@@ -2769,6 +2925,33 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'webPreview.stopCapture': 'Parar captura',
   'webPreview.stopCaptureHint':
     'Revogar a sessão da ponte de inspeção e retornar à pré-visualização direta',
+  'artifact.selectionPromptPlaceholder': 'Pergunte ao Qwen sobre esta seleção…',
+  'artifact.selectionPromptLabel': 'Instrução para o texto selecionado',
+  'artifact.selectionMenuLabel': 'Ações de seleção',
+  'artifact.selectionAddToChat': 'Adicionar ao chat',
+  'artifact.selectionAddNote': 'Salvar anotação',
+  'artifact.selectionAddNoteHint':
+    'Digite uma anotação primeiro para salvá-la para revisão em lote',
+  'artifact.selectionNotesCountOne': '1 anotação',
+  'artifact.selectionNotesCount': (v) => `${v?.count ?? 0} anotações`,
+  'artifact.selectionNotesShow': 'Mostrar anotações',
+  'artifact.selectionNotesHide': 'Esconder anotações',
+  'artifact.selectionNotesInsertAll': 'Inserir tudo no chat',
+  'artifact.selectionNotesClearAll': 'Limpar tudo',
+  'artifact.selectionNoteOutdated': 'Desatualizado',
+  'artifact.selectionNoteOutdatedTitle': 'Este trecho mudou no documento',
+  'artifact.selectionNoteLocate': 'Ir para o trecho',
+  'artifact.selectionNoteInsert': 'Inserir no chat',
+  'artifact.selectionNoteEdit': 'Editar anotação',
+  'artifact.selectionNoteSave': 'Salvar',
+  'artifact.selectionNoteCancel': 'Cancelar',
+  'artifact.selectionNoteDelete': 'Remover anotação',
+  'artifact.selectionActionRemove': 'Remover isto',
+  'artifact.selectionActionRemovePrefix': 'Remover isto: ',
+  'artifact.selectionActionGoDeeper': 'Ir mais fundo',
+  'artifact.selectionActionGoDeeperPrefix': 'Ir mais fundo em isto: ',
+  'artifact.selectionActionRephrase': 'Reescrever',
+  'artifact.selectionActionRephrasePrefix': 'Reescrever isto: ',
   'terminal.title': 'Terminal',
   'terminal.open': 'Abrir um terminal',
   'terminal.notice.exited': (v) =>
@@ -2779,6 +2962,8 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'terminal.notice.lost': 'Este terminal não está mais disponível.',
   'terminal.notice.protocolMismatch':
     'O protocolo do terminal foi alterado; reinicie o daemon e recarregue esta página.',
+  'localFiles.device': 'No dispositivo',
+  'localFiles.workspace': 'Espaço de trabalho',
   'localFiles.title': 'Arquivos locais',
   'localFiles.trigger': 'Arquivos locais',
   'localFiles.hint':
@@ -2788,6 +2973,38 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'localFiles.disconnect': 'Desconectar',
   'localFiles.openInNewTab': 'Abrir em uma nova aba',
   'localFiles.directory': 'Pasta',
+  'localFiles.browser.title': 'Navegar em arquivos locais',
+  'localFiles.browser.description':
+    'Navegar em arquivos no diretório local conectado.',
+  'localFiles.browser.search': 'Buscar arquivos',
+  'localFiles.browser.close': 'Fechar navegador de arquivos',
+  'localFiles.browser.copyPath': 'Copiar caminho',
+  'localFiles.browser.pathCopied': 'Caminho copiado',
+  'localFiles.browser.pathCopyFailed': 'Não foi possível copiar o caminho',
+  'localFiles.browser.reference': 'Referência',
+  'localFiles.staleReference':
+    'Uma referência para um arquivo local não está mais conectada. Remova-a e selecione o arquivo novamente.',
+  'localFiles.browser.selectFile':
+    'Selecione um arquivo para visualizar seu conteúdo.',
+  'localFiles.browser.loading': 'Carregando…',
+  'localFiles.browser.empty': 'Nenhum arquivo encontrado.',
+  'localFiles.browser.noMatches': 'Nenhum arquivo correspondente encontrado.',
+  'localFiles.browser.retry': 'Tentar novamente',
+  'localFiles.browser.emptyDirectory': 'Pasta vazia',
+  'localFiles.browser.truncated':
+    'Alguns itens estão ocultos porque esta pasta está truncada.',
+  'localFiles.browser.previewLoading': 'Carregando arquivo…',
+  'localFiles.browser.previewTruncated':
+    'Pré-visualização truncada; o arquivo tem mais conteúdo.',
+  'localFiles.browser.emptyFile': '(arquivo vazio)',
+  'localFiles.browser.lines': (v) =>
+    `${v?.count ?? 0} ${Number(v?.count ?? 0) === 1 ? 'linha' : 'linhas'}`,
+  'localFiles.browser.expand': 'Expandir',
+  'localFiles.browser.collapse': 'Recolher',
+  'localFiles.examples': 'Inserir uma pergunta',
+  'localFiles.analyze': 'Explicar a estrutura do diretório local conectado.',
+  'localFiles.search': 'Buscar no diretório local conectado por: ',
+  'localFiles.readme': 'Criar um README para o diretório local conectado.',
   'localFiles.tools': (v) => `${v?.count ?? 0} ferramentas`,
   'localFiles.status.idle': 'Não conectado',
   'localFiles.status.connecting': 'Conectando…',
@@ -2845,6 +3062,7 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'files.reference': 'Referência',
   'files.title': 'Arquivos',
   'files.newFile': 'Novo arquivo',
+  'files.edit': 'Editar arquivo',
   'files.newFolder': 'Nova pasta',
   'files.deleteMenu': 'Excluir',
   'files.deleteFolderTitle': 'Excluir pasta?',
@@ -2865,7 +3083,8 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'files.toggleTree': 'Alternar árvore de arquivos',
   'files.closePreview': 'Fechar pré-visualização de arquivo',
   'files.emptyDirectory': 'Pasta vazia',
-  'files.truncated': 'Somente as primeiras 2.000 entradas são exibidas',
+  'files.incompleteDirectory': 'A listagem da pasta está incompleta',
+  'files.loadMore': 'Carregar mais',
   'files.loadFailed': 'Não foi possível carregar o explorador de arquivos',
   'files.previewFailed': 'Falha ao pré-visualizar o arquivo',
   'files.previewAttachmentFailed': 'Falha ao pré-visualizar anexo',
@@ -2962,6 +3181,16 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
     v?.path
       ? `Arquivo não encontrado no espaço de trabalho · ${v.path}`
       : 'Arquivo não encontrado no espaço de trabalho',
+  'turnOutputs.sourceChanged': 'Fonte modificada desde a publicação',
+  'turnOutputs.sourceMissing': 'Arquivo de origem ausente',
+  'turnOutputs.sourceUnavailable': 'Arquivo de origem indisponível',
+  'turnOutputs.downloadCurrentSource': 'Baixar fonte atual',
+  'turnOutputs.downloadSourceChanged': (v) =>
+    `Baixar ${v?.name ?? ''} (arquivo do espaço de trabalho modificado desde a publicação)`,
+  'turnOutputs.downloadSourceMissing': (v) =>
+    v?.path
+      ? `Arquivo de origem não encontrado no espaço de trabalho: ${v.path}`
+      : 'Arquivo de origem não encontrado no espaço de trabalho',
   'sidebar.label': 'Barra lateral do espaço de trabalho',
   'sidebar.home': 'Início',
   'sidebar.channelSettings': 'Configurações',
@@ -3347,6 +3576,38 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
     `Excluir "${v?.['name'] ?? ''}"? Isso não pode ser desfeito.`,
   'sidebar.deleteConfirmWorktreeHint':
     'Worktrees gerenciadas são removidas automaticamente quando limpas; worktrees com alterações ainda não incluídas em um commit permanecem no disco.',
+  'sidebar.deleteConfirmIncludeChildren': (v) => {
+    const n = Number(v?.count ?? 0);
+    const count = `${n}${v?.atLeast ? '+' : ''}`;
+    const noun = n === 1 && !v?.atLeast ? 'sub-session' : 'sub-sessions';
+    return `Também excluir ${count} ${noun}`;
+  },
+  'sidebar.bulkDeleteConfirmIncludeChildren': (v) => {
+    const n = Number(v?.count ?? 0);
+    const count = `${n}${v?.atLeast ? '+' : ''}`;
+    const noun = n === 1 && !v?.atLeast ? 'sub-session' : 'sub-sessions';
+    return `Também excluir ${count} não selecionado ${noun}`;
+  },
+  'sidebar.deleteConfirmIncludeChildrenUnknown':
+    'Também excluir sub-sessões (descoberta incompleta)',
+  'sidebar.deleteConfirmActiveChildrenWarning': (v) => {
+    const n = Number(v?.count ?? 0);
+    const count = `${n}${v?.atLeast ? '+' : ''}`;
+    const single = n === 1 && !v?.atLeast;
+    return `${count} ${single ? 'sub-sessão é' : 'sub-sessões são'} ainda ativo. Excluir esta sessão permite que ${single ? 'elas' : 'elas'} continue rodando, mas os resultados não poderão ser devolvidos.`;
+  },
+  'sidebar.deleteConfirmProtectedChildrenSkipped': (v) => {
+    const n = Number(v?.count ?? 0);
+    const count = `${n}${v?.atLeast ? '+' : ''}`;
+    const noun = n === 1 && !v?.atLeast ? 'sub-session' : 'sub-sessions';
+    return `${count} ativo ou protegido, ${noun} será pulado.`;
+  },
+  'sidebar.deleteConfirmIncludesCurrentChildHint':
+    'Inclui a sessão atualmente aberta nesta aba, que será fechada após a exclusão.',
+  'sidebar.deleteChildrenSkippedNotice': (v) => {
+    const n = Number(v?.count ?? 0);
+    return `Sessão pai excluída; pulados ${n} ativo ou protegido ${n === 1 ? 'sub-sessão' : 'sub-sessões'}.`;
+  },
   'sidebar.clients': (v) => `${v?.count ?? 0} cliente(s)`,
   'sidebar.running': 'Em execução',
   'retryStatus.compact': (v) => {
@@ -3393,6 +3654,11 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
       : `${v?.count ?? 0} sessões selecionadas e seus históricos de conversa serão permanentemente excluídos. Isso não pode ser desfeito.`,
   'sidebar.bulkDeleteIncludesCurrent':
     'Inclui a conversa atual, que será fechada após a exclusão.',
+  'sidebar.deleteUnavailable': 'Não é possível excluir',
+  'sidebar.deleteSkipped': 'Pulado',
+  'sidebar.deleteNotDirect': 'Não selecionado para exclusão direta',
+  'sidebar.deleteCascadeNote':
+    'Subsessões neste grupo ainda podem ser excluídas junto com o pai se estiverem inativas na confirmação.',
   'sidebar.bulkDeleteSkippedNote': (v) =>
     v?.count === 1
       ? '1 sessão selecionada está em execução ou não pode ser excluída e será pulada.'
@@ -3402,6 +3668,30 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'sidebar.moveToWorkspace': 'Mover para o espaço de trabalho…',
   'sidebar.moveToWorkspaceHint':
     'A conversa continua no espaço de trabalho escolhido e executa suas ferramentas lá. Ela deixa os grupos deste espaço de trabalho.',
+  'sidebar.moveToWorkspaceWorktreeHint':
+    'As sessões da worktree movem seu ramo e alterações locais quando ambos os espaços de trabalho compartilham o mesmo repositório Git; entre repositórios diferentes, apenas a conversa é movida e qualquer worktree de origem suja permanece intacta.',
+  'sidebar.moveToWorkspaceSearchPlaceholder': 'Filtrar espaços de trabalho…',
+  'sidebar.moveToWorkspaceNoMatches':
+    'Nenhum espaço de trabalho correspondente encontrado.',
+  'sidebar.moveToWorkspaceBulkTitle': (v) =>
+    v?.count === 1
+      ? 'Mover 1 sessão para o espaço de trabalho…'
+      : `Mover ${v?.count ?? 0} sessões para o espaço de trabalho…`,
+  'sidebar.moveToWorkspaceBulkSkippedNote': (v) =>
+    v?.count === 1
+      ? '1 sessão selecionada está em execução ou não pode ser movida e será pulada.'
+      : `${v?.count ?? 0} sessões selecionadas estão em execução ou não podem ser movidas e serão puladas.`,
+  'sidebar.moveToWorkspaceBulkPartialFailed': (v) =>
+    `Moveram ${v?.moved ?? 0} sessão(ões); ${v?.failed ?? 0} não pôde(m) ser movida(s).`,
+  'sidebar.moveToWorkspacePreservedWorktree': (v) =>
+    `A árvore de trabalho de origem foi mantida em ${v?.path ?? ''}.`,
+  'sidebar.moveToWorkspaceMigratedPreservedWorktree': (v) =>
+    `Moveram o ramo e as alterações locais para a nova árvore de trabalho; a árvore de trabalho de origem foi mantida em ${v?.path ?? ''}.`,
+  'sidebar.bulkMove': 'Mover',
+  'sessionsOverview.bulkMoveHint': (v) =>
+    v?.count === 1
+      ? 'Mover 1 sessão selecionada para outro espaço de trabalho'
+      : `Mover ${v?.count ?? 0} sessão(ões) selecionada(s) para outro espaço de trabalho`,
   'sidebar.moveToWorkspaceFailed': 'Não foi possível mover a sessão',
   'sidebar.moveRunningDisabled': 'Espere a sessão terminar antes de movê-la',
   'sidebar.groupFilter': 'Grupo de sessões',
@@ -3480,6 +3770,9 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'queue.insertCommandDisabled':
     'Comandos não podem ser inseridos no meio da rodada',
   'queue.sendNow': 'Enviar agora',
+  'queue.sendingNow': 'Enviando...',
+  'queue.sendNowPending':
+    'Enviado agora conforme solicitado — aguardando a etapa atual antes de entregar.',
   'queue.sendAll': 'Enviar todos agora',
   'queue.thisTurn': 'Esta vez',
   'queue.midTurnCount': (v) => `${v?.count} aguardando nesta vez`,
@@ -4271,6 +4564,7 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'mcp.restartEntries': (v) =>
     `Reiniciado ${v?.restarted ?? 0}/${v?.total ?? 0} ${v?.['name'] ?? ''} entradas${v?.failedReasons ? ` (falha: ${v.failedReasons})` : ''}`,
   'mcp.source': 'Fonte',
+  'mcp.source.bundled': 'Incorporado',
   'mcp.source.extension': 'Extensão',
   'mcp.source.project': 'Projeto MCP (.mcp.json)',
   'mcp.source.workspace': 'Configurações do Espaço de Trabalho',
@@ -4283,6 +4577,7 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'mcp.status.needsApproval': 'Precisa de aprovação',
   'mcp.status.rejected': 'Rejeitado',
   'mcp.status.connected': 'conectado',
+  'mcp.status.standby': 'De espera',
   'mcp.status.connecting': 'conectando',
   'mcp.status.disconnected': 'desconectado',
   'mcp.status.disconnectedTitle': 'Desconectado',
@@ -4374,6 +4669,27 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'goals.notYetEvaluated': 'ainda não avaliado',
   'goals.openSessionHint': 'Abra a sessão desta meta.',
   'goals.viewAll': 'Ver todas as metas.',
+  'goals.filterAll': 'Todos',
+  'goals.filterActive': 'Em andamento',
+  'goals.attention': 'Precisa de atenção',
+  'goals.search': 'Buscar metas ou sessões',
+  'goals.allWorkspaces': 'Todos os espaços de trabalho',
+  'goals.sort': 'Ordenar metas',
+  'goals.newest': 'Mais recentes primeiro',
+  'goals.budgetSort': 'Maior uso de orçamento',
+  'goals.reset': 'Limpar filtros',
+  'goals.noMatches': 'Nenhum objetivo corresponde a esses filtros.',
+  'goals.confirmClear':
+    'Excluir este objetivo? Isso interrompe a continuação autônoma e mantém a conversa.',
+  'goals.confirmRenew':
+    'Retomar autoriza outra janela de orçamento para execução autônoma.',
+  'goals.renew': 'Autorizar e retomar',
+  'goals.details': 'Detalhes do objetivo',
+  'goals.blockedHint':
+    'Abra a sessão para resolver o bloqueio antes de retomar.',
+  'goals.limitedHint':
+    'Verifique a sessão para identificar a causa antes de tentar novamente.',
+  'goals.error.goalChanged': 'A meta mudou. Revise-a e tente novamente.',
   'goals.budget.turns': 'Voltas.',
   'goals.budget.tokens': 'Tokens.',
   'goals.budget.time': 'Tempo ativo.',
@@ -4468,7 +4784,26 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'plan.toggle.on': 'Planejar',
   'plan.toggle.off': (v) =>
     `Planejamento; execute com ${v?.mode} após aprovação. Clique para sair do planejamento.`,
+  'toolName.exit_plan_mode': 'Confirmar execução do plano',
   'approval.option.executePlan': (v) => `Aprovar e executar · ${v?.mode}`,
+  'approval.option.executeHere': (v) => `Executar nesta sessão · ${v?.mode}`,
+  'approval.option.executeHereShort': 'Executar nesta sessão',
+  'approval.planSubSessionFailed':
+    'Não foi possível confirmar o lançamento da sub-sessão. Verifique o resultado da ferramenta antes de tentar novamente.',
+  'approval.option.executeInSubSession': (v) =>
+    `Executar em nova sub-sessão (apenas plano) · ${v?.mode}`,
+  'approval.option.executeInSubSessionShort': 'Executar em nova subsessão',
+  'approval.plan.hereDescription':
+    'Manter o contexto de planejamento e sair do modo Plan aqui',
+  'approval.plan.subSessionDescription':
+    'Apenas planejar; deixa esta sessão no modo Plan',
+  'approval.plan.chooseDestination': 'Escolher o alvo de execução',
+  'approval.plan.chooseMode': 'Modo de aprovação de execução',
+  'approval.plan.chooseModel': 'Modelo e esforço de raciocínio',
+  'approval.plan.switchedToSubSession':
+    'Alterado para uma nova subsessão para manter o modelo desta sessão inalterado.',
+  'approval.plan.resetModel': 'Redefinir',
+  'approval.plan.noReasoning': 'Não suportado',
   'mode.label.plan': 'Planejamento',
   'mode.label.default': 'Solicitar aprovação',
   'mode.label.auto-edit': 'Editar automaticamente',
@@ -4533,11 +4868,16 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
     'Os modelos não estão disponíveis; o padrão do daemon será usado.',
   'model.none': 'Nenhum modelo disponível',
   'model.select': 'Selecionar modelo',
+  'model.manage': 'Gerenciar modelos',
   'model.favorites': 'Favoritos',
   'model.recent': 'Usados recentemente',
   'model.pin': 'Adicionar aos favoritos',
   'model.unpin': 'Remover dos favoritos',
   'model.section': 'Modelo',
+  'model.alias': 'Aliado local',
+  'model.samples': 'Amostras insuficientes',
+  'model.success': 'Sucesso',
+  'model.ttft': (v) => `TTFT médio ${v?.['ms']} ms`,
   'model.search': 'Buscar modelos',
   'reasoning.options': 'Opções',
   'reasoning.thinking': 'Raciocínio',
@@ -4557,6 +4897,15 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'auth.purpose.chat': 'Conversa',
   'auth.purpose.chatHint':
     'Use este provedor para conversas. O modelo atual é mantido quando está incluído nas configurações.',
+  'auth.purpose.video': 'Geração de vídeo',
+  'auth.purpose.videoHint':
+    'Escolha a API de vídeo implementada por este endpoint HTTPS.',
+  'auth.videoProtocol': 'Protocolo de vídeo',
+  'auth.videoBaseUrl.dashscope-video':
+    'Use a URL base da API (por exemplo, https://example.com/api/v1). o caminho de síntese de vídeo é adicionado automaticamente.',
+  'auth.videoBaseUrl.openai-videos':
+    'Use a URL base da API (por exemplo, https://example.com/v1), sem /videos.',
+  'model.setVideo': 'Definir Modelo de Vídeo',
   'auth.purpose.image': 'Geração de imagem',
   'auth.purpose.voice': 'Transcrição de voz',
   'auth.purpose.realtime': 'Voz ao vivo',
@@ -4781,6 +5130,7 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'stats.toolTime': 'Tempo da Ferramenta',
   'stats.total': 'Total',
   'stats.totalReviewed': 'Sugestões Revisadas no Total:',
+  'stats.unavailable': 'O uso não está disponível para esta sessão.',
   'contextUsage.refresh': 'Atualizar',
   'contextUsage.remaining': 'Restante',
   'contextUsage.advanced': 'Avançado · uso por categoria',
@@ -4818,10 +5168,23 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'contextUsage.compressUnavailable':
     'Exige uma sessão inativa e conectada com permissão para comprimir o contexto.',
   'contextCompression.result': (v) =>
-    `Contexto comprimido ${v?.from ?? ''} → ${v?.to ?? ''}`,
+    `Contexto compactado · ${v?.from ?? ''} → ${v?.to ?? ''} tokens`,
   'contextCompression.instructionsTruncated': (v) =>
     `As instruções de compressão foram truncadas para ${v?.max ?? ''} caracteres.`,
   'contextCompression.noop': 'Nenhuma compressão necessária.',
+  'timelineDivider.model': (v) => `Modelo · ${v?.to ?? ''}`,
+  'timelineDivider.modelTransition': (v) =>
+    `Modelo · ${v?.from ?? ''} → ${v?.to ?? ''}`,
+  'timelineDivider.modelPending': (v) => `Alternando modelo · ${v?.to ?? ''}…`,
+  'timelineDivider.modelPendingTransition': (v) =>
+    `Alternando modelo · ${v?.from ?? ''} → ${v?.to ?? ''}…`,
+  'timelineDivider.thinkingEffort': (v) => `Pensando Esforço · ${v?.to ?? ''}`,
+  'timelineDivider.thinkingEffortTransition': (v) =>
+    `Pensando Esforço · ${v?.from ?? ''} → ${v?.to ?? ''}`,
+  'timelineDivider.thinkingEffortPending': (v) =>
+    `Atualizando Esforço de Pensamento · ${v?.to ?? ''}…`,
+  'timelineDivider.thinkingEffortPendingTransition': (v) =>
+    `Atualizando Esforço de Pensamento · ${v?.from ?? ''} → ${v?.to ?? ''}…`,
   'contextUsage.retry': 'Tentar novamente',
   'contextUsage.loadError': 'Falha ao carregar o uso do contexto.',
   'contextUsage.previousReading':
@@ -5072,6 +5435,58 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'channelEvents.filterChannel': 'Canal',
   'channelEvents.allChannels': 'Todos os canais',
   'channelEvents.filterType': 'Tipo',
+  'channelEvents.filterResult': 'Resultado',
+  'channelEvents.result.all': 'Todos os resultados',
+  'channelEvents.result.failed': 'Falhou',
+  'channelEvents.result.filtered': 'Filtrado',
+  'channelEvents.result.pending': 'Pendente',
+  'channelEvents.result.success': 'Concluído',
+  'channelEvents.window': (v) =>
+    `Os filtros de resultado se aplicam apenas aos eventos carregados (até ${v?.limit ?? 0}).`,
+  'channelEvents.noMatch':
+    'Nenhum resultado correspondente nos eventos carregados.',
+  'channelEvents.truncatedEmpty': 'Nenhum evento nesta janela carregada.',
+  'channelEvents.hint.sender':
+    'Compare o ID do remetente com a lista de remetentes permitidos do canal.',
+  'channelEvents.hint.groupSender':
+    'Compare o ID do remetente com a lista de permitidos do grupo ou do repositório.',
+  'channelEvents.hint.senderPolicy':
+    'Verifique a política de remetentes e a lista de permitidos do canal.',
+  'channelEvents.hint.group':
+    'Verifique se o grupo está na lista de permitidos do canal.',
+  'channelEvents.hint.policy':
+    'Verifique as políticas de grupo e de mensagens diretas do canal.',
+  'channelEvents.hint.bindings':
+    'Verifique as vinculações de PR do daemon, o acesso às sessões e as credenciais dos trabalhadores.',
+  'channelEvents.hint.pairing':
+    'Revise o pedido de pareamento nas configurações do espaço de trabalho.',
+  'channelEvents.hint.pairingPolicy':
+    'Verifique a política de pareamento de grupos do canal; aprove o grupo nas configurações do espaço de trabalho ou mencione o bot para iniciar o pareamento.',
+  'channelEvents.hint.preflight':
+    'Verifique a lista de remetidos do canal, a política de grupos e as rotas de mensagem.',
+  'channelEvents.hint.mention': 'Mencione o bot para acionar uma resposta.',
+  'channelEvents.hint.boundWatch':
+    'Certifique-se de que a sessão de revisão/verificação vinculada mantém uma observação ativa neste PR.',
+  'channelEvents.hint.boundTargets':
+    'Verifique as sessões vinculadas, os papéis, os modelos de ação, as observações ativas e as exclusões de autor deste PR.',
+  'channelEvents.hint.commentWatch':
+    'Se uma sessão vinculada autorou este comentário, esta exclusão é esperada; caso contrário, verifique as sessões vinculadas e as configurações de observação de comentários do PR.',
+  'channelEvents.hint.route':
+    'Verifique as rotas de mensagem configuradas no canal.',
+  'channelEvents.hint.github':
+    'Verifique os limites da API do GitHub, as permissões do repositório e os arquivos de estado local do canal.',
+  'channelEvents.hint.localState':
+    'Verifique o espaço em disco do daemon e os arquivos de estado local do canal.',
+  'channelEvents.hint.deadLetter':
+    'Verifique a sessão vinculada, os erros recentes de entrega e o log de carta morta do canal.',
+  'channelEvents.hint.budget':
+    'Espere o limite da API do GitHub resetar e, em seguida, verifique a próxima tentativa.',
+  'channelEvents.hint.cursorAgedOut':
+    'Faça uma varredura mais frequente neste repositório ou reduza sua fila para que os eventos sejam processados antes que o cursor expire.',
+  'channelEvents.hint.repoFailed':
+    'Verifique o acesso, a configuração e os detalhes de erro do repositório.',
+  'channelEvents.hint.ambiguous':
+    'Verifique o destino da resposta antes de tentar novamente.',
   'channelEvents.typeAll': 'Todos',
   'channelEvents.type.inbound': 'Entrada',
   'channelEvents.type.outbound': 'Saída',
@@ -5084,6 +5499,8 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'channelEvents.outcome.posting': 'Publicando',
   'channelEvents.outcome.failed': 'Falhou',
   'channelEvents.outcome.failed_ambiguous': 'Falhou (pode ter enviado)',
+  'channelEvents.outcome.repo_failed': 'Varredura do repositório falhou',
+  'channelEvents.outcome.cursor_aged_out': 'Cursor expirado',
   'channelEvents.outcome.ok': 'OK',
   'channelEvents.outcome.degraded': 'Degradado',
   'channelEvents.outcome.recovered': 'Recuperado',
@@ -5112,6 +5529,8 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
     `orçamento restante ${v?.remaining ?? 0}, reserva ${v?.reserve ?? 0}`,
   'channelEvents.openTarget': (v) => `Abrir ${v?.target ?? ''} no GitHub`,
   'channelEvents.openSession': 'Abrir sessão',
+  'channelEvents.copySenderId': 'Copiar ID do remetente',
+  'channelEvents.senderIdCopied': 'ID do remetente copiado',
   'trajectory.title': 'Trajetória',
   'trajectory.description': 'Ver tempo e tokens',
   'trajectory.turn': (v) => `Turno ${v?.index ?? 0}`,
@@ -5258,37 +5677,6 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'stream.tokens': (v) => `${v?.count ?? 0} token`,
   'stream.tokensEstimate':
     'Tokens de saída estimados, derivados dos caracteres transmitidos; inclui argumentos de ferramentas e uso de subagentes.',
-  'waitingGame.title': 'Relaxa',
-  'waitingGame.activityTitle': 'Atividade de perguntas e respostas',
-  'waitingGame.usageTitle': 'Uso de tokens',
-  'waitingGame.openActivity': 'Atividade de tarefas',
-  'waitingGame.startGame': 'Inicie um jogo aleatório',
-  'waitingGame.backToHeatmap': 'Voltar para a atividade',
-  'waitingGame.heatmap': 'Atividade',
-  'waitingGame.tokens': 'Uso',
-  'waitingGame.heatmapTooltip': (v) =>
-    `${v?.time ?? ''} · ${v?.count ?? 0} Perguntas e respostas`,
-  'waitingGame.jumpToMessage': 'Clique para localizar',
-  'waitingGame.tokenTotal': 'Tokens totais',
-  'waitingGame.tokenInput': 'Entrada',
-  'waitingGame.tokenOutput': 'Saída',
-  'waitingGame.tokenCached': 'Em cache',
-  'waitingGame.tokenContext': 'Contexto',
-  'waitingGame.tokenEmpty': 'Ainda não há dados de token',
-  'waitingGame.snakeControls': 'Setas / WASD movem · Espaço pausa · Esc fecha',
-  'waitingGame.collapse': 'Reduzir',
-  'waitingGame.region': 'Minijogo de espera',
-  'waitingGame.score': (v) => `Pontos ${v?.score ?? 0}`,
-  'waitingGame.best': (v) => `Melhor ${v?.score ?? 0}`,
-  'waitingGame.controls':
-    '↑↓ mover · → acelerar · ← girar · Espaço pausa/retomar · apagar uma coluna +50',
-  'waitingGame.paused': 'Parado',
-  'waitingGame.pausedHint': 'Pressione Espaço para retomar',
-  'waitingGame.gameOver': 'Jogo terminado',
-  'waitingGame.restart': 'Jogar novamente',
-  'waitingGame.cleared': (v) => `Limpo ${v?.count ?? 0} · +${v?.score ?? 0}`,
-  'waitingGame.mute': 'Desativar som do jogo',
-  'waitingGame.unmute': 'Ativar som do jogo',
   'theme.current': (v) => `atual: ${v?.theme ?? ''}`,
   'theme.auto': 'Automático',
   'theme.dark': 'Escuro',
@@ -5465,6 +5853,9 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'sources.attachmentsLoadFailed': (v) =>
     `Falha ao carregar os arquivos enviados: ${v?.error ?? 'Erro desconhecido'}`,
   'sources.openOriginal': 'Abrir original',
+  'sources.openSession': 'Abrir sessão',
+  'sources.displayOnly': 'Exibir apenas',
+  'sources.details': 'Detalhes da fonte',
   'sources.unavailable':
     'Esta referência não está mais disponível neste espaço de trabalho.',
   'environment.attachments': 'Anexos',
@@ -5529,6 +5920,18 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   },
   'timeline.filterBookmarks': 'Mostrar apenas as voltas marcadas',
   'timeline.showAllTurns': 'Mostrar todas as voltas',
+  'replyQuote.action': 'Citar',
+  'replyQuote.jumpToSource': (v) =>
+    v?.preview
+      ? `Ir para a resposta citada: ${v.preview}`
+      : 'Ir para a resposta citada',
+  'replyQuote.remove': 'Remover citação',
+  'replyQuote.limitReached': (v) =>
+    `Até ${v?.max ?? 10} citações por mensagem.`,
+  'replyQuote.promptTooLong': (v) =>
+    `Mensagem com aspas está muito longa (${v?.current ?? ''}/${v?.max ?? ''} caracteres). Remova uma aspa ou encurte sua mensagem.`,
+  'replyQuote.sourceUnavailable':
+    'A mensagem citada não está no transcrito carregado.',
   'userMessage.editSubmit': 'Enviar',
   'userMessage.editSending': 'Enviando…',
   'userMessage.editBusy': 'Espere a volta atual terminar antes de editar.',
@@ -5573,6 +5976,21 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
     `Tempo esgotado aguardando sua resposta; solicitação interrompida após ${v?.duration ?? '0s'}`,
   'message.renderError': 'Esta mensagem não pôde ser exibida.',
   'tasks.title': 'Tarefas de segundo plano',
+  'tasks.video': 'Vídeo',
+  'tasks.lastFrame': 'Último quadro',
+  'tasks.submitting': 'Enviando',
+  'tasks.submission_unknown': 'Rastreamento inativo · Verifique o provedor',
+  'tasks.queued': 'Fila de espera',
+  'tasks.downloading': 'Baixando',
+  'tasks.partial': 'Parcial',
+  'tasks.download_failed': 'Falha ao baixar',
+  'tasks.publishing': 'Registrando arquivos',
+  'tasks.unavailable': 'Indisponível',
+  'tasks.pending': 'Pendente',
+  'tasks.saved': 'Salvo',
+  'tasks.registered': 'Registrado',
+  'tasks.retryDownloadFailed': 'Não foi possível repetir a baixa.',
+  'tasks.retryDownload': 'Reenviar download',
   'tasks.empty': 'Nenhuma tarefa em execução no momento',
   'tasks.refreshStale':
     'O status da tarefa pode estar desatualizado; reconectando...',
@@ -5586,8 +6004,10 @@ Escreva a explicação como um arquivo HTML autossuficiente em um único arquivo
   'tasks.failed': 'Falhou',
   'tasks.cancelled': 'Parado',
   'tasks.paused': 'Pausado',
+  'tasks.starting': 'Iniciando',
   'tasks.kind.shell': 'Concha',
   'tasks.kind.monitor': 'Monitoramento',
+  'tasks.kind.mcpEvents': 'Eventos MCP',
   'tasks.kind.workflow': 'Fluxo de trabalho',
   'workflow.graph.waiting': 'Aguardando o primeiro agente ser atribuído…',
   'workflow.graph.notRecorded':
@@ -5835,6 +6255,59 @@ ${v?.facts ?? ''}`,
       ? `Executando ${v?.count ?? 0} ferramentas: ${v?.name ?? 'ferramenta'}`
       : `Executando ${v?.name ?? 'ferramenta'}`,
   'toolGroup.runningPrefix': 'Executando',
+  'toolSummary.explicitFailed': (v) => `${v?.action ?? 'Ação'} falhou`,
+  'toolSummary.explicitCancelled': (v) => `Cancelado ${v?.action ?? 'ação'}`,
+  'toolSummary.mcp.running': (v) => `Chamando ${v?.tool ?? 'ferramenta'}`,
+  'toolSummary.mcp.completed': (v) => `Executado ${v?.tool ?? 'ferramenta'}`,
+  'toolSummary.mcp.failed': (v) => `Falhou ${v?.tool ?? 'ferramenta'}`,
+  'toolSummary.mcp.cancelled': (v) => `Cancelado ${v?.tool ?? 'ferramenta'}`,
+  'toolSummary.browser.open.running': (v) =>
+    v?.target ? `Abrindo ${v.target}` : 'Página inicial',
+  'toolSummary.browser.open.completed': (v) =>
+    v?.target ? `Abrido ${v.target}` : 'Página aberta',
+  'toolSummary.browser.open.failed': (v) =>
+    v?.target ? `Falha ao abrir ${v.target}` : 'Falha ao abrir a página',
+  'toolSummary.browser.open.cancelled': (v) =>
+    v?.target
+      ? `Abertura de ${v.target} cancelada`
+      : 'Abertura da página cancelada',
+  'toolSummary.browser.script.running': 'Executando script da página',
+  'toolSummary.browser.script.completed': 'Executou script de página',
+  'toolSummary.browser.script.failed': 'Falhou ao executar script de página',
+  'toolSummary.browser.script.cancelled': 'Script de página cancelado',
+  'toolSummary.browser.click.running': 'Clicando em elemento da página',
+  'toolSummary.browser.click.completed': 'Clicou em elemento da página',
+  'toolSummary.browser.click.failed': 'Falhou ao clicar em elemento da página',
+  'toolSummary.browser.click.cancelled':
+    'Cancelou clique em elemento da página',
+  'toolSummary.browser.fill.running': 'Preenchendo formulário',
+  'toolSummary.browser.fill.completed': 'Formulário preenchido',
+  'toolSummary.browser.fill.failed': 'Falha ao preencher formulário',
+  'toolSummary.browser.fill.cancelled': 'Preenchimento do formulário cancelado',
+  'toolSummary.browser.screenshot.running': 'Capturando captura de tela',
+  'toolSummary.browser.screenshot.completed': 'Captura de tela realizada',
+  'toolSummary.browser.screenshot.failed': 'Falha ao capturar tela',
+  'toolSummary.browser.screenshot.cancelled': 'Captura de tela cancelada',
+  'toolSummary.browser.snapshot.running': 'Capturando snapshot da página',
+  'toolSummary.browser.snapshot.completed': 'Captura de página concluída',
+  'toolSummary.browser.snapshot.failed': 'Falha ao capturar a página',
+  'toolSummary.browser.snapshot.cancelled': 'Captura de página cancelada',
+  'toolSummary.browser.wait.running': 'Aguardando página',
+  'toolSummary.browser.wait.completed': 'Aguardou pela página',
+  'toolSummary.browser.wait.failed': 'Falha ao aguardar pela página',
+  'toolSummary.browser.wait.cancelled': 'Aguardar pela página cancelado',
+  'toolSummary.browser.close.running': 'Fechando página',
+  'toolSummary.browser.close.completed': 'Página fechada',
+  'toolSummary.browser.close.failed': 'Falha ao fechar a página',
+  'toolSummary.browser.close.cancelled': 'Fechamento da página cancelado',
+  'toolSummary.browser.listPages.running': 'Listando páginas abertas',
+  'toolSummary.browser.listPages.completed': 'Páginas abertas listadas',
+  'toolSummary.browser.listPages.failed': 'Falha ao listar páginas abertas',
+  'toolSummary.browser.listPages.cancelled': 'Listagem de páginas cancelada',
+  'toolSummary.browser.selectPage.running': 'Alternando para a página',
+  'toolSummary.browser.selectPage.completed': 'Página alterada',
+  'toolSummary.browser.selectPage.failed': 'Falha ao alterar a página',
+  'toolSummary.browser.selectPage.cancelled': 'Alteração de página cancelada',
   'thinking.expand': 'Expandir pensamento',
   'thinking.collapse': 'Colapsar pensamento',
   'thinking.running': (v) => `Pensamento${v?.duration ? ` ${v.duration}` : ''}`,
@@ -5856,6 +6329,9 @@ ${v?.facts ?? ''}`,
     'Envie uma mensagem para iniciar uma sessão e acompanhar seu status aqui.',
   'changeOverview.emptyUncommitted':
     'Após editar um arquivo no espaço de trabalho, atualize para ver as alterações não salvas.',
+  'changes.scopeTurn': 'Vez',
+  'changes.unifiedDescription':
+    'Visualize as diferenças de vez, alterações ainda não incluídas em um commit e PRs.',
   'sessionsOverview.loadFailed': 'Falha ao carregar as sessões',
   'sessionsOverview.loading': 'Carregando sessões…',
   'sessionsOverview.noData': 'Nenhuma sessão correspondente',
@@ -6030,6 +6506,15 @@ ${v?.facts ?? ''}`,
     `Configurar ${v?.platform ?? 'Canal'}`,
   'channels.status.stopped': 'Parado',
   'channels.status.starting': 'Iniciando',
+  'channels.health.all': 'Todos',
+  'channels.health.filter': 'Filtre pelo status de execução',
+  'channels.health.inbound': 'Último recebido',
+  'channels.health.outbound': 'Enviado por último',
+  'channels.health.poll': 'Puxado por último',
+  'channels.health.none':
+    'Nenhum registro de envio/recebimento ou polling correspondente',
+  'channels.health.noneTruncated':
+    'Nenhum registro de envio/recebimento ou polling correspondente na janela recente de logs',
   'channels.status.connected': 'Conectado',
   'channels.status.partial': 'Parcialmente conectado',
   'channels.status.error': 'Erro',
@@ -6060,14 +6545,15 @@ ${v?.facts ?? ''}`,
   'channels.action.start': 'Iniciar',
   'channels.action.stop': 'Parar',
   'channels.action.restart': 'Reiniciar',
+  'channels.action.restartNamed': (v) => `Reiniciar ${v?.name ?? 'Canal'}`,
+  'channels.action.startWithServeNamed': (v) =>
+    `Conectar quando o Qwen Code iniciar: ${v?.name ?? 'Canal'}`,
   'channels.action.retry': 'Reenviar',
   'channels.action.edit': 'Editar',
   'channels.action.editNamed': (v) => `Editar ${v?.name ?? 'Canal'}`,
   'channels.action.moreNamed': (v) => `Mais ações para ${v?.name ?? 'Canal'}`,
   'channels.action.delete': 'Excluir',
   'channels.action.deleteNamed': (v) => `Excluir ${v?.name ?? 'Canal'}`,
-  'channels.action.startWithServeNamed': (v) =>
-    `Iniciar ${v?.['name'] ?? ''} com serve`,
   'channels.delete.title': (v) => `Excluir ${v?.name ?? 'Canal'}?`,
   'channels.delete.description':
     'O canal será parado e removido deste espaço de trabalho. Esta ação não pode ser desfeita.',
@@ -6089,6 +6575,9 @@ ${v?.facts ?? ''}`,
   'channels.editor.section.access': 'Controle de acesso',
   'channels.editor.section.access.description':
     'Configure o acesso a mensagens diretas e em grupos separadamente.',
+  'channels.editor.draftPreview': 'Prévia do rascunho',
+  'channels.editor.draftPreview.incompatibleWithNamedTasks':
+    'conflita com tarefas nomeadas',
   'channels.editor.section.advanced': 'Configurações avançadas',
   'channels.editor.section.advanced.description':
     'Ajustes raramente alterados de sintonia para conexão, roteamento e comportamento de sessão.',
@@ -6579,6 +7068,10 @@ ${v?.facts ?? ''}`,
     `Este canal armazena uma entrada de grupo que não é um objeto: ${v?.repositories ?? ''}. O daemon recusa qualquer salvamento enquanto ela estiver lá, e o formulário não possui uma linha para ela. Corrija ou remova essa entrada em settings.json e recarregue o canal.`,
   'channels.editor.validation.invalidOption':
     'Remova valores que não estejam na lista permitida.',
+  'channels.editor.validation.requiresUserScope':
+    'Escolha "Pelo usuário" para isolamento de conversa ou desative "Tarefas nomeadas".',
+  'channels.editor.validation.requiresBoundDeliveryForActions':
+    'Ative "Entregar para Sessões Vinculadas" ou remova os modelos de ação.',
   'channels.editor.validation.requiresBoundDeliveryForWatchGate':
     'Ative "Enviar para Sessões Vinculadas" para exigir uma watch ativa.',
   'channels.editor.validation.repoFilterRequired':
@@ -6707,7 +7200,7 @@ ${v?.facts ?? ''}`,
     'A síntese de fala não está disponível neste navegador.',
   'readAloud.settings.temporary':
     'Esta preferência se aplica apenas a esta sessão.',
-  'mcpApp.generatedUi.reset': 'Reabrir e reiniciar',
+  'mcpApp.generatedUi.reset': 'Redefinir visualização',
   'mcpApp.generatedUi.reopen': 'Reabrir visualização interativa',
   'mcpApp.generatedUi.openElsewhere': 'Já aberto em outro lugar.',
   'mcpApp.generatedUi.reopenNotice':
@@ -6731,6 +7224,10 @@ ${v?.facts ?? ''}`,
     `Download iniciado: ${name}`,
   'mcpApp.generatedUi.effect.refused': 'Não foi copiado nem baixado.',
   'mcpApp.generatedUi.effect.copy': 'Copiar',
+  'mcpApp.generatedUi.modelUnavailable':
+    'O serviço de modelo está indisponível. Tente novamente mais tarde.',
+  'mcpApp.generatedUi.previousResult':
+    'O serviço de modelo está indisponível. Exibindo o resultado anterior.',
   'mcpApp.generatedUi.unavailable':
     'As visualizações interativas estão desativadas para esta sessão, então apenas o resumo é exibido.',
   'mcpApp.generatedUi.replaced':
@@ -6739,6 +7236,7 @@ ${v?.facts ?? ''}`,
   'mcpApp.generatedUi.title': 'Visualização interativa',
   'mcpApp.generatedUi.contextTag': ({ title } = {}) =>
     `Valores da visualização interativa: ${title}`,
+  'mcpApp.generatedUi.sentFrom': ({ title } = {}) => `Enviado por: ${title}`,
   'mcpApp.generatedUi.loading': 'Carregando a visualização interativa…',
   'mcpApp.loading': 'Carregando o App MCP…',
   'toolName.mcp__generated-ui__generated_ui_show': 'Visualização interativa',
@@ -6797,6 +7295,8 @@ ${v?.facts ?? ''}`,
     'O microfone precisa de um contexto seguro — abra o Web Shell via localhost/127.0.0.1 ou https.',
   'voice.error.sampleRate': (v) =>
     `A taxa de áudio do navegador ${v?.actual} Hz não é a necessária ${v?.required} Hz.`,
+  'voice.error.captureInterrupted':
+    'Gravação interrompida. Verifique seu microfone e tente novamente.',
   'voice.error.startTimeout': 'A captura de voz expirou ao iniciar.',
   'voice.error.bufferLimit':
     'O limite do buffer de captura de voz foi atingido ao iniciar.',
@@ -6824,6 +7324,16 @@ ${v?.facts ?? ''}`,
     'O runtime do espaço de trabalho foi reconfigurado',
   'voice.closeReason.voiceError': 'A transcrição de voz falhou',
   'voice.closeReason.unknown': 'Motivo desconhecido',
+  'composerAdd.shell.label': 'Executar comando',
+  'composerAdd.shell.exitLabel': 'Sair do modo shell',
+  'composerAdd.shell.description': 'Executar um comando de shell diretamente',
+  'composerAdd.shell.chipLabel': 'Shell',
+  'composerAdd.shell.exitHint': 'Esc / Backspace para sair',
+  'composerAdd.shell.cwd': (v) => `Diretório de trabalho: ${v?.cwd ?? ''}`,
+  'composerShell.attachmentsUnsupported':
+    'Remova anexos antes de executar um comando de shell.',
+  'composerShell.busy':
+    'Espere a resposta atual terminar antes de executar um comando de shell.',
   'live.feed.unsupported': 'Apenas capturas de tela sob demanda',
   'live.feed.idle': 'Tela pronta para sua chamada',
   'live.feed.starting': 'Conectando a tela ao vivo…',
@@ -6879,6 +7389,20 @@ ${v?.facts ?? ''}`,
   'live.browser.closed.refused':
     'A Voz ao Vivo está desativada, ou este espaço de trabalho não é confiável.',
   'live.browser.closed.microphone': 'Não foi possível abrir o microfone.',
+  'live.browser.mic.blocked':
+    'Microfone bloqueado. Permita o acesso ao microfone para este site nas configurações do seu navegador e no dispositivo, e tente novamente.',
+  'live.browser.mic.missing':
+    'Nenhum microfone compatível encontrado. Conecte ou selecione um microfone e tente novamente.',
+  'live.browser.mic.busy':
+    'O microfone pode estar ocupado. Feche outros aplicativos ou abas que o estejam usando e tente novamente.',
+  'live.browser.mic.insecure':
+    'O acesso ao microfone exige uma página segura. Acesse o Web Shell via HTTPS ou, no mesmo dispositivo, via localhost ou 127.0.0.1.',
+  'live.browser.mic.unsupported':
+    'Este navegador não suporta captura de áudio. Atualize-o ou tente outro navegador.',
+  'live.browser.mic.sampleRate': (v) =>
+    `A taxa de amostragem de áudio do navegador é ${v?.actual} Hz. O Live Voice requer ${v?.required} Hz. Tente outro navegador ou dispositivo de áudio.`,
+  'live.browser.mic.audioInit':
+    'Não foi possível iniciar o áudio. Verifique seus dispositivos de áudio e tente novamente.',
   'live.browser.closed.lost': 'A conexão da Voz ao Vivo foi perdida.',
   'settings.liveShortcut.capture': 'Atalho de atalho',
   'settings.liveShortcut.clear': 'Limpar',
@@ -6951,6 +7475,8 @@ ${v?.facts ?? ''}`,
   'settings.liveSetup.undoRemoveKey': 'Desfazer remoção',
   'settings.liveSetup.cancel': 'Cancelar',
   'settings.liveSetup.confirm': 'Ativar e instalar',
+  'live.providerConfig':
+    'Verifique o modelo e a chave de API nas Configurações do espaço de trabalho antes de iniciar uma chamada.',
   'live.refresh': 'Atualizar status',
   'live.startOrResume': 'Iniciar ou retomar',
   'live.newConversation': 'Nova conversa',
@@ -6981,6 +7507,11 @@ ${v?.facts ?? ''}`,
   'live.requirementState.denied': 'Não permitido',
   'live.requirementState.unavailable': 'Indisponível',
   'live.requirementState.checking': 'Verificando',
+  'collab.codex.scope': 'Somente esta mensagem · Pode ler arquivos do projeto',
+  'collab.codex.unavailable':
+    'Codex indisponível · Instale ou atualize a CLI local',
+  'collab.codex.invalid':
+    'Selecione o @codex primeiro, depois insira texto simples nesta sessão.',
   'agents.description':
     'Gerencie definições reutilizáveis de agentes para tarefas, Times de Agentes e colaboração com @ no chat.',
   'collab.elapsed.seconds': (v) => `${v?.count ?? 0} segundos`,
@@ -7176,6 +7707,8 @@ ${v?.facts ?? ''}`,
   'collab.mention.newAgent': 'Novo agente…',
   'collab.mention.noAttachments':
     'Anexos ainda não podem ser enviados a um agente. Envie texto para começar.',
+  'collab.mention.rosterUnavailable':
+    'Não foi possível carregar a lista de agentes. Tente novamente.',
   'collab.agentStatus.idle': 'Inativo',
   'collab.agentStatus.working': 'Trabalhando',
   'collab.agentStatus.offline': 'Runtime fora do ar',
@@ -7238,13 +7771,14 @@ ${v?.facts ?? ''}`,
     'Este link de join usa HTTP simples. Marque “Permitir HTTP simples” se esta rede for confiável, ou use um link HTTPS.',
   'collab.runtime.joinCli': 'Ou a partir de um terminal neste computador:',
   'appearance.title': 'Aparência',
-  'appearance.shared': 'Modo de cor padrão',
-  'appearance.sharedHint': 'Usado pelo CLI e por navegadores sem modo local.',
+  'appearance.shared': 'Modo de cor da CLI',
+  'appearance.sharedHint':
+    'Aplica-se ao terminal. Este navegador usa seu próprio modo de cor.',
   'appearance.mode': 'Modo de cor',
   'appearance.system': 'Seguir sistema',
   'appearance.light': 'Claro',
   'appearance.dark': 'Escuro',
-  'appearance.inherited': 'Usando o padrão compartilhado',
+  'appearance.inherited': 'Seguindo o sistema',
   'appearance.current': 'Modo atual',
   'appearance.theme': 'Tema',
   'appearance.themeHint':
@@ -7274,9 +7808,12 @@ ${v?.facts ?? ''}`,
   'appearance.sans': 'Sistema',
   'appearance.serif': 'Seriada',
   'appearance.mono': 'Monoespaçada',
+  'appearance.mobileBrandName': 'Exibir o nome da marca no aplicativo',
+  'appearance.mobileBrandNameHint':
+    'Exibir o nome ao lado do logotipo da barra lateral.',
   'appearance.advanced': 'Avançada',
   'appearance.reset': 'Restaurar tema atual',
-  'appearance.inherit': 'Usar modo de cor padrão',
+  'appearance.inherit': 'Restaurar para o modo do sistema',
   'appearance.care':
     'O modo de cuidado sobrescreve cores personalizadas para melhor contraste.',
   'settings.invalidBrandName': 'Use no máximo 80 caracteres.',
@@ -7309,6 +7846,9 @@ ${v?.facts ?? ''}`,
   'settings.label.experimental.generatedUi': 'Interface gerada',
   'settings.description.experimental.generatedUi':
     'Moque visualizações interativas da Interface Gerada embutida em sessões locais compatíveis, como o Web Shell. Ativado por padrão. Desativá-lo afeta todas as sessões em execução de uma vez; uma sessão iniciada com ele desativado deve ser recriada para ativá-lo.',
+  'settings.label.experimental.goalStages': 'Etapas de objetivo',
+  'settings.description.experimental.goalStages':
+    'Habilitar rastreamento de etapas com escopo de sessão persistente (task_create/task_update/task_list) para Objetivos de longa duração e exibir o progresso das etapas, resumos, entregáveis e controles de continuidade no painel Workflow do Web Shell. Desativado por padrão; coexiste com experimental.sessionWorkflow. Aplica-se imediatamente às novas sessões do Web Shell; sessões em execução e a CLI precisam reiniciar.',
   'settings.description.general.showSessionRecap':
     'Mostrar automaticamente um resumo expansivo de duas linhas com "onde você parou" acima do compositor ao retornar de um período afastado. Desativado por padrão. Use /recap para acionar manualmente, independentemente dessa configuração.',
   'settings.models.editWindow': 'Limite de janelas do provedor',
@@ -7341,12 +7881,16 @@ ${v?.facts ?? ''}`,
     'Deixe em branco para inferir o limite a partir do ID do modelo. Sessões existentes precisam reiniciar para usar o novo limite.',
   'settings.models.windowSaved':
     'Salvo. Reinicie as sessões existentes para aplicar.',
+  'settings.models.externalChangeNotice':
+    'Esta configuração foi atualizada em outro local. Suas edições foram mantidas — revise antes de salvar.',
   'settings.models.saved': 'Salvo',
   'model.setCompaction': 'Definir modelo de compactação',
   'settings.label.advisorModel': 'Modelo de conselheiro',
   'settings.label.fastModel': 'Modelo rápido',
   'settings.label.modelFallbacks': 'Alternativas de Modelo',
   'settings.option.serve.newSessionModel.default': 'Model padrão',
+  'settings.option.serve.newSessionModel.last-used': 'Último utilizado',
+  'settings.option.serve.newSessionModel.inherit': 'Sessão atual',
   'settings.option.serve.subSessionModel.default': 'Model padrão',
   'settings.option.serve.subSessionModel.inherit': 'Model atual do canal',
   'settings.option.serve.newSessionModel.unavailable':
@@ -7355,13 +7899,65 @@ ${v?.facts ?? ''}`,
     'Canal indisponível — selecione outro',
   'settings.label.serve.newSessionModel': 'Modelo da nova sessão',
   'settings.description.serve.newSessionModel':
-    'Para novas threads do espaço de trabalho do Web Shell sem um modelo explícito. Sessões existentes permanecem inalteradas.',
+    'Para novas threads do Web Shell sem um modelo explícito. As sessões existentes permanecem inalteradas.',
   'settings.label.serve.subSessionModel': 'Modelo da sub-sessão',
   'settings.description.serve.subSessionModel':
     'Escolha um canal fixo ou herde o modelo pai confirmado. Seleções explícitas têm prioridade.',
+  'settings.label.serve.newSessionEffort':
+    'Esforço de raciocínio da nova sessão',
+  'settings.description.serve.newSessionEffort':
+    'Para novas threads do Web Shell sem um esforço explícito. Níveis não suportados são limitados ao modelo de destino.',
+  'settings.option.serve.newSessionEffort.default': 'Padrão do modelo',
+  'settings.option.serve.newSessionEffort.last-used': 'Último utilizado',
+  'settings.option.serve.newSessionEffort.inherit': 'Sessão atual',
+  'settings.option.serve.newSessionEffort.lowest':
+    'Menor (desativado se suportado)',
+  'settings.option.serve.newSessionEffort.balanced': 'Equilibrado',
+  'settings.option.serve.newSessionEffort.highest': 'Maior suportado',
+  'settings.option.serve.newSessionEffort.none': 'Desativado',
+  'settings.option.serve.newSessionEffort.low': 'Baixo',
+  'settings.option.serve.newSessionEffort.medium': 'Médio',
+  'settings.option.serve.newSessionEffort.high': 'Alto',
+  'settings.option.serve.newSessionEffort.xhigh': 'Extra alto',
+  'settings.option.serve.newSessionEffort.max': 'Máximo',
+  'settings.label.serve.subSessionEffort': 'Esforço de raciocínio da subsessão',
+  'settings.description.serve.subSessionEffort':
+    'Esforço de raciocínio padrão para sub-sessões delegadas. Níveis não suportados são limitados ao modelo de destino.',
+  'settings.option.serve.subSessionEffort.default': 'Padrão (herda do local)',
+  'settings.option.serve.subSessionEffort.model-default': 'Padrão do modelo',
+  'settings.option.serve.subSessionEffort.inherit': 'Esforço atual do pai',
+  'settings.option.serve.subSessionEffort.lowest':
+    'Menor (desativado se suportado)',
+  'settings.option.serve.subSessionEffort.balanced': 'Equilibrado',
+  'settings.option.serve.subSessionEffort.highest': 'Maior suportado',
+  'settings.option.serve.subSessionEffort.none': 'Desativado',
+  'settings.option.serve.subSessionEffort.low': 'Baixo',
+  'settings.option.serve.subSessionEffort.medium': 'Médio',
+  'settings.option.serve.subSessionEffort.high': 'Alto',
+  'settings.option.serve.subSessionEffort.xhigh': 'Extra Alto',
+  'settings.option.serve.subSessionEffort.max': 'Máximo',
   'settings.label.compactionModel': 'Modelo de compactação',
+  'settings.label.videoModel': 'Modelo de vídeo',
+  'settings.description.videoModel':
+    'Escolha um modelo de geração de vídeo configurado com seu próprio protocolo e chave de API.',
   'settings.label.imageModel': 'Modelo de imagem',
   'settings.label.voiceModel': 'Modelo de voz',
+  'settings.label.general.voice.enabled': 'Ditacao de voz',
+  'settings.description.general.voice.enabled':
+    'Use HTTPS ou localhost. Permita acesso ao microfone quando você ditar pela primeira vez no prompt.',
+  'settings.dictation.chooseModel':
+    'Escolha um Modelo de Voz antes de ativar a ditado.',
+  'settings.dictation.realtime': 'Em tempo real',
+  'settings.dictation.batch': 'Após a gravação',
+  'settings.label.general.voice.mode': 'Controles de voz',
+  'settings.description.general.voice.mode':
+    'Segure e solte, ou toque uma vez para iniciar e outra para parar.',
+  'settings.option.general.voice.mode.hold': 'Segure para falar',
+  'settings.option.general.voice.mode.tap': 'Toque para alternar',
+  'settings.label.general.voice.language': 'Idioma de ditado',
+  'settings.description.general.voice.language':
+    'Insira um código de idioma (ex.: en ou zh). Deixe em branco para detecção automática.',
+  'settings.dictation.auto': 'Automático',
   'settings.description.advisorModel':
     'Modelo usado para revisar o progresso recente da conversa. Deixe vazio para usar o modelo principal.',
   'settings.description.compactionModel':
@@ -7486,6 +8082,7 @@ ${v?.facts ?? ''}`,
   'settings.models.title': 'Modelos',
   'settings.models.sessionDefaults': 'Padrões de sessão',
   'settings.models.auxiliary': 'Modelos auxiliares',
+  'settings.models.media': 'Multimídia',
   'settings.models.advanced': 'Configurações avançadas',
   'settings.models.refresh': 'Atualizar',
   'settings.models.refreshModels': 'Atualizar modelos',
@@ -7525,11 +8122,25 @@ ${v?.facts ?? ''}`,
     `Deixe em branco para herdar. Limite de ${v?.tokens ?? ''} tokens.`,
   'settings.models.credentialEnv': 'Nome da variável de ambiente',
   'settings.models.add': '+ Adicionar Modelo',
+  'settings.models.addRole': (v) => `Adicionar ${v?.role ?? ''}`,
+  'settings.models.saveAndUse': 'Salvar e usar',
+  'settings.models.chooseSaved':
+    'Salvo. Selecione um modelo na lista para usá-lo.',
   'settings.models.addDisabled':
     'A adição de modelos está desativada pelo host.',
   'settings.models.providerConfiguration': 'Configuração do provedor',
   'settings.models.providerWarningsTitle': 'Avisos de configuração do provedor',
   'settings.models.editConfiguration': 'Editar configuração',
+  'settings.models.modelId': 'ID do modelo',
+  'settings.models.modelIdRequired': 'O ID do modelo não pode estar vazio.',
+  'settings.models.modelIdTooLong':
+    'O ID do modelo não pode exceder 256 caracteres.',
+  'settings.models.invalidModelId':
+    'O ID do modelo não pode conter caracteres de controle.',
+  'settings.models.modelIdNotBare':
+    'O ID do modelo deve ser um identificador simples (sem vírgula, palavra reservada ou prefixo de provedor).',
+  'settings.models.modelIdSubscriptionLocked':
+    'O ID do modelo não pode ser alterado para modelos de assinatura Qwen.',
   'settings.models.displayName': 'Nome de exibição',
   'settings.models.wireApi': 'Conectar API',
   'settings.models.wireApi.chatCompletions': 'Completions de chat',
@@ -7549,6 +8160,11 @@ ${v?.facts ?? ''}`,
   'settings.models.scope': 'Escopo',
   'settings.models.invalidBaseUrl':
     'Insira uma URL http(s) sem credenciais, parâmetros de consulta ou fragmentos.',
+  'settings.models.envKeyTooLong':
+    'Os nomes de variáveis de ambiente não podem exceder 128 caracteres.',
+  'settings.models.savedReference': 'Mantenha a referência salva da chave',
+  'settings.models.workspaceEndpoint':
+    'Este ponto de extremidade do espaço de trabalho precisa de um ID de espaço de trabalho antes da região.',
   'settings.models.invalidEnvKey':
     'Use um nome de variável de ambiente que comece com uma letra ou sublinhado (A-Z, 0-9, _).',
   'settings.models.invalidVoiceWireApi':
@@ -7621,6 +8237,43 @@ ${v?.facts ?? ''}`,
     'Limpar Worktrees de Sessões Arquivadas',
   'settings.description.worktree.cleanArchived':
     'Quando true e worktree.maxRetained for 0, as varreduras de retenção ainda removem worktrees de sessão arquivadas elegíveis. Worktrees de sessão fixadas, vinculadas a cron e sessões que possuem um PR de revisão aberto permanecem protegidas. As worktrees de sessões ativas permanecem intactas enquanto worktree.maxRetained for 0. Não tem efeito quando worktree.maxRetained for maior que 0, onde as worktrees arquivadas já são recuperadas.',
+  'settings.label.serve.sessionPrWatch.actions':
+    'Modelos de prompt para ação de PR',
+  'settings.description.serve.sessionPrWatch.actions':
+    'Modelos de prompt personalizados indexados pelo evento de PR e por um papel opcional. Compartilhados pela entrega automática de PR e pela barra de sugestões de PR do compositor; aplicados imediatamente sem reiniciar. Escopo apenas do usuário.',
+  'settings.markdownSelectionActions.title': 'Ações de seleção de Markdown',
+  'settings.markdownSelectionActions.description':
+    'Personalize os botões de ação rápida exibidos ao selecionar texto em pré-visualizações de Markdown.',
+  'settings.markdownSelectionActions.labelPlaceholder':
+    'Rótulo do botão (ex.: Simplificar)',
+  'settings.markdownSelectionActions.prefixPlaceholder':
+    'Prefixo de prompt (ex.: Simplifique este: )',
+  'settings.markdownSelectionActions.add': 'Adicionar ação',
+  'settings.markdownSelectionActions.moveUp': 'Mover para cima',
+  'settings.markdownSelectionActions.moveDown': 'Mover para baixo',
+  'settings.markdownSelectionActions.remove': 'Remover ação',
+  'settings.markdownSelectionActions.reset': 'Restaurar para o padrão',
+  'settings.markdownSelectionActions.empty':
+    'Nenhuma ação rápida configurada. A entrada de seleção continua disponível.',
+  'codexDiagnostics.title': 'Codex CLI',
+  'codexDiagnostics.description':
+    'Verifique a conexão local sem enviar uma solicitação de modelo.',
+  'codexDiagnostics.checking': 'Verificando versão e conta…',
+  'codexDiagnostics.test': 'Testar conexão',
+  'codexDiagnostics.missing':
+    'Codex CLI não encontrado. Verifique o PATH ou QWEN_AGENT_CODEX_PATH.',
+  'codexDiagnostics.outdated': (v) =>
+    `Atualize o Codex CLI para pelo menos ${v?.minimum ?? ''}`,
+  'codexDiagnostics.versionFailed':
+    'Não foi possível executar codex --version. Verifique as permissões do executável.',
+  'codexDiagnostics.failed':
+    'Não foi possível se conectar ao servidor da aplicação Codex. Verifique a CLI e tente novamente.',
+  'codexDiagnostics.signedIn': 'Conectado · Autenticado',
+  'codexDiagnostics.signedOut':
+    'Conectado · Não autenticado. Execute codex login em um terminal local.',
+  'codexDiagnostics.unknown': 'Conectado · Status da conta desconhecido',
+  'codexDiagnostics.unavailable':
+    'Teste indisponível. Verifique as permissões do espaço de trabalho e tente novamente.',
   'managed.tasks.title': 'Tarefas da sessão',
   'managed.tasks.activeChildren': (v) => `Agentes filhos ativos: ${v?.count}`,
   'managed.tasks.awaitingApproval': 'Aguardando aprovação',
@@ -7775,6 +8428,35 @@ ${v?.facts ?? ''}`,
     'A máquina ainda não confirmou este registro. Ela conclui, ou libera o diretório, sozinha assim que responder; se ficar bloqueada, precisa de revisão do administrador. Você pode limpar esta minuta do navegador para registrar outro diretório.',
   'managed.remoteWorkspaceUnconfirmed':
     'A confirmação do registro não foi concluída. Continue confirmando o pedido salvo.',
+  'managed.githubPrs.credential.title': 'Credenciais HTTPS do Git',
+  'managed.githubPrs.credential.description':
+    'O token HTTPS do GitHub deste espaço de trabalho também é usado para PRs do GitHub. Limpar removê-lo apenas o token do espaço de trabalho e deixa as credenciais de fallback intactas.',
+  'managed.githubPrs.credential.checking': 'Verificando credenciais…',
+  'managed.githubPrs.credential.sourceWorkspace':
+    'Token GitHub do espaço de trabalho',
+  'managed.githubPrs.credential.sourceChannel':
+    'Fallback: token do Canal GitHub',
+  'managed.githubPrs.credential.sourceLocalGh':
+    'Fallback: login no gh CLI no host',
+  'managed.githubPrs.credential.sourceNone': 'Nenhum token GitHub configurado',
+  'managed.githubPrs.credential.loadFailed':
+    'Falha ao carregar credenciais do GitHub',
+  'managed.githubPrs.credential.saveFailed':
+    'Falha ao salvar o token do GitHub',
+  'managed.githubPrs.credential.clearFailed':
+    'Falha ao limpar o token do GitHub',
+  'managed.githubPrs.credential.retry': 'Tentar novamente',
+  'managed.githubPrs.credential.clear': 'Limpar token',
+  'managed.githubPrs.credential.hide': 'Ocultar',
+  'managed.githubPrs.credential.update': 'Atualizar token',
+  'managed.githubPrs.credential.configure': 'Configurar token',
+  'managed.githubPrs.credential.tokenPlaceholder':
+    'Token Pessoal do GitHub (ghp_... / github_pat_...)',
+  'managed.githubPrs.credential.hostPlaceholder': 'Host opcional (github.com)',
+  'managed.githubPrs.credential.tokenAria': 'Token do GitHub',
+  'managed.githubPrs.credential.hostAria': 'Host do GitHub',
+  'managed.githubPrs.credential.saving': 'Salvando…',
+  'managed.githubPrs.credential.save': 'Salvar',
   'managed.artifactLibrary.title': 'Biblioteca de artefatos',
   'managed.artifactLibrary.description':
     'Artefatos produzidos nas sessões deste espaço de trabalho, mais recentes primeiro.',
@@ -8001,6 +8683,8 @@ ${v?.facts ?? ''}`,
   'managed.install.editMcp': 'Editar configuração da conexão',
   'managed.install.files': 'Arquivos do pacote',
   'managed.install.truncated': 'A lista de arquivos foi truncada.',
+  'managed.install.workflowsNotRun':
+    'Este pacote contém fluxos de trabalho. O Agente Gerenciado não os executa. Seus outros componentes não são afetados.',
   'managed.install.review': 'Revisar pacote',
   'managed.install.reviewed':
     'Seleção atual carregada. Confirme a instalação original novamente para aplicar o pacote salvo.',
@@ -8280,8 +8964,9 @@ ${v?.facts ?? ''}`,
     'Atualização do monitoramento falhou; o status pode estar desatualizado',
   'sidebar.sessionPrStateDraft': 'Rascunho',
   'sidebar.sessionPrConflict': 'Conflito de fusão',
-  'sidebar.sessionPrCiFailed': 'CI falhando',
-  'sidebar.sessionPrCiFailedCount': (v) => `CI falhando (${v?.['count'] ?? 0})`,
+  'sidebar.sessionPrCiFailed': 'Verificações falhando',
+  'sidebar.sessionPrCiFailedCount': (v) =>
+    `Verificações falhando (${v?.['count'] ?? 0})`,
   'sidebar.sessionPrCiFailedMore': (v) => `+${v?.['count'] ?? 0} mais`,
   'sidebar.sessionPrCiPending': 'Verificações pendentes',
   'sidebar.sessionPrRefresh': 'Atualizar',
@@ -8291,9 +8976,6 @@ ${v?.facts ?? ''}`,
     `Atualizando PR #${v?.['number'] ?? ''}`,
   'sidebar.sessionPrRefreshFailed':
     'Falha ao atualizar. Exibindo a captura anterior.',
-  'sidebar.sessionPrActionsMenu': 'Ações do PR',
-  'sidebar.sessionPrActionsMenuFor': (v) =>
-    `Ações para o PR #${v?.['number'] ?? ''}`,
   'sidebar.sessionPrUpdateBranch': 'Atualizar ramo',
   'sidebar.sessionPrUpdatingBranch': 'Atualizando…',
   'sidebar.sessionPrUpdateBranchFor': (v) =>
@@ -8308,7 +8990,6 @@ ${v?.facts ?? ''}`,
     'Mesclar o ramal base no GitHub inicia uma nova execução do CI e pode rejeitar aprovações existentes, dependendo das regras do repositório.',
   'sidebar.sessionPrUpdateBranchConfirmAction': 'Atualizar ramal',
   'sidebar.sessionPrDismissReview': 'Rejeitar revisão…',
-  'sidebar.sessionPrDismissReviewMenu': 'Rejeitar alterações solicitadas…',
   'sidebar.sessionPrDismissReviewTitle': (v) =>
     `Rejeitar alterações solicitadas no PR #${v?.['number'] ?? ''}`,
   'sidebar.sessionPrDismissReviewDesc':
@@ -8375,6 +9056,10 @@ ${v?.facts ?? ''}`,
     'Este pull request tem conflitos de mesclagem que devem ser resolvidos antes de mesclar.',
   'sidebar.sessionPrMergeBlockedHint':
     'As regras ou verificações de mesclagem ainda não foram atendidas. A mesclagem direta pode ser rejeitada pelo GitHub; considere habilitar a mesclagem automática em vez disso.',
+  'sidebar.sessionPrMergeUnstableHint':
+    'As regras de merge obrigatórias foram atendidas, mas algumas verificações não obrigatórias ainda estão em execução ou falharam. O merge automático não está disponível neste estado — faça o merge agora ou aguarde que essas verificações terminem.',
+  'sidebar.sessionPrMergeUnstableQueueHint':
+    'As regras de merge obrigatórias foram atendidas, mas algumas verificações não obrigatórias ainda estão em execução ou falharam. Ative o merge automático para adicionar este pull request à fila de merge do ramo base.',
   'sidebar.sessionPrMergeHeadLabel': (v) => `Cabeçalho ${v?.['sha'] ?? ''}`,
   'sidebar.sessionPrMergeCommitTitleLabel': 'Título do commit (opcional)',
   'sidebar.sessionPrMergeCommitTitlePlaceholder':
@@ -8419,8 +9104,10 @@ ${v?.facts ?? ''}`,
   'sidebar.sessionPrMergeBlocked': 'Bloqueado pelas regras de mesclagem',
   'sidebar.sessionPrApproved': 'Aprovado',
   'sidebar.sessionPrApprovedCount': (v) => `Aprovado (${v?.['count'] ?? 0})`,
-  'sidebar.sessionPrApprovedMore': (v) => `+${v?.['count'] ?? 0} mais`,
+  'sidebar.sessionPrMore': (v) => `+${v?.['count'] ?? 0} mais`,
   'sidebar.sessionPrChangesRequested': 'Alterações solicitadas',
+  'sidebar.sessionPrChangesRequestedCount': (v) =>
+    `Alterações solicitadas (${v?.['count'] ?? 0})`,
   'sidebar.sessionPrReviewRequired': 'Revisão necessária',
   'sidebar.sessionPrNewComment': 'Novo comentário',
   'sidebar.sessionPrNewCommentAt': (v) =>
@@ -8470,6 +9157,118 @@ ${v?.facts ?? ''}`,
   'sidebar.sessionPrOtherHeading': 'Outros PRs',
   'sidebar.sessionPrCompletedCount': (v) =>
     `PRs mesclados / fechados (${v?.['count'] ?? 0})`,
+  'prDiscussion.inspect': 'Ver discussão',
+  'prDiscussion.inspectAriaLabel': (v) =>
+    `Ver discussão para o PR #${v?.number ?? ''}`,
+  'prDiscussion.inspectHint': (v) =>
+    `Ver relatório de verificação, revisões não resolvidas e comentários para o PR #${v?.number ?? ''}`,
+  'prDiscussion.title': (v) => `Discussão do PR #${v?.number ?? ''}`,
+  'prDiscussion.refresh': 'Atualizar',
+  'prDiscussion.refreshing': 'Atualizando…',
+  'prDiscussion.openOnGitHub': 'Abrir no GitHub',
+  'prDiscussion.openOnGitHubItem': (v) => `Abrir no GitHub — ${v?.item ?? ''}`,
+  'prDiscussion.retry': 'Tentar novamente',
+  'prDiscussion.close': 'Fechar',
+  'prDiscussion.loading': 'Carregando discussão da pull request…',
+  'prDiscussion.loadFailed': 'Falha ao carregar a discussão da PR',
+  'prDiscussion.unavailableTitle': 'Discussão PR indisponível',
+  'prDiscussion.unavailableDescription':
+    'Este espaço de trabalho não é um repositório Git ou não é possível consultar o GitHub a partir do host do daemon.',
+  'prDiscussion.tabs.verification': 'Verificação',
+  'prDiscussion.tabs.threads': 'Comentários não resolvidos',
+  'prDiscussion.tabs.comments': 'Comentários recentes',
+  'prDiscussion.state.open': 'Aberto',
+  'prDiscussion.state.merged': 'Fundido',
+  'prDiscussion.state.closed': 'Fechado',
+  'prDiscussion.reviewDecision.approved': 'Aprovado',
+  'prDiscussion.reviewDecision.changes_requested': 'Alterações solicitadas',
+  'prDiscussion.reviewDecision.review_required': 'Revisão necessária',
+  'prDiscussion.verification.empty':
+    'Nenhum relatório de verificação em sandbox foi encontrado nos comentários recentes do PR.',
+  'prDiscussion.verification.emptyWindowTruncated':
+    'Nenhum relatório de verificação em sandbox foi encontrado nos 20 comentários do PR mais recentes; comentários mais antigos existem no GitHub.',
+  'prDiscussion.verification.status.running': 'Verificação em execução',
+  'prDiscussion.verification.status.passed': 'Verificação aprovada',
+  'prDiscussion.verification.status.passed_with_findings':
+    'Aprovada com achados',
+  'prDiscussion.verification.status.failed': 'Verificação falhou',
+  'prDiscussion.verification.status.inconclusive': 'Verificação inconclusiva',
+  'prDiscussion.verification.status.incomplete': 'Verificação incompleta',
+  'prDiscussion.verification.reason.merge_ready': 'Pronto para mesclar',
+  'prDiscussion.verification.reason.findings': 'Achados detectados',
+  'prDiscussion.verification.reason.blocked': 'Bloqueado',
+  'prDiscussion.verification.reason.flaky': 'Gate de instabilidade falhou',
+  'prDiscussion.verification.reason.build_failed': 'Build falhou',
+  'prDiscussion.verification.reason.cancelled': 'Cancelado',
+  'prDiscussion.verification.reason.timeout': 'Expirou',
+  'prDiscussion.verification.reason.infra_error': 'Erro de infraestrutura',
+  'prDiscussion.verification.reason.skipped': 'Pulado',
+  'prDiscussion.verification.reason.unavailable': 'Indisponível',
+  'prDiscussion.verification.reason.inconclusive': 'Inconclusivo',
+  'prDiscussion.verification.headMatch': (v) =>
+    `Corresponde ao HEAD atual (${v?.sha ?? ''})`,
+  'prDiscussion.verification.headMismatch': (v) =>
+    `O relatório é para ${v?.reportSha ?? 'compromisso mais antigo'}, o HEAD atual é ${v?.headSha ?? ''}`,
+  'prDiscussion.verification.headUnrecorded':
+    'O relatório não registrou um SHA de commit',
+  'prDiscussion.verification.summaryHeading': 'Resumo',
+  'prDiscussion.verification.findingsHeading': 'Achados',
+  'prDiscussion.verification.truncated':
+    'O trecho do relatório foi truncado para exibição. Abra no GitHub para ver o relatório completo.',
+  'prDiscussion.threads.empty':
+    'Não há threads de revisão sem resolução na janela mais recente.',
+  'prDiscussion.threads.emptyWindowTruncated':
+    'Não há threads de revisão sem resolução nos 50 threads mais recentes; existem threads mais antigas no GitHub.',
+  'prDiscussion.threads.capped': (v) =>
+    `Exibindo ${v?.shown ?? 0} de ${v?.total ?? 0} threads de revisão sem resolução. Abra no GitHub para ver todas.`,
+  'prDiscussion.threads.windowTruncated': (v) =>
+    `Exibindo todas as ${v?.shown ?? 0} threads não resolvidas nas 50 threads mais recentes; threads mais antigas existem no GitHub.`,
+  'prDiscussion.threads.truncated': (v) =>
+    `Exibindo ${v?.shown ?? 0} de ${v?.total ?? 0}+ threads não resolvidas. Abra no GitHub para ver todas.`,
+  'prDiscussion.threads.severity.critical': 'Crítico',
+  'prDiscussion.threads.severity.suggestion': 'Sugestão',
+  'prDiscussion.threads.outdated': 'Desatualizado',
+  'prDiscussion.threads.commentCount': (v) => `${v?.count ?? 1} comentários`,
+  'prDiscussion.threads.latestReply': 'Última resposta',
+  'prDiscussion.threads.commentTruncated':
+    'Comentário truncado. Abra no GitHub para ver o texto completo.',
+  'prDiscussion.comments.empty':
+    'Nenhum comentário recente ou avaliação enviada.',
+  'prDiscussion.comments.truncated':
+    'Exibindo apenas os comentários mais recentes. Abra no GitHub para ver o histórico completo.',
+  'prDiscussion.comments.kind.verify': 'Verificação',
+  'prDiscussion.comments.kind.review': 'Revisão',
+  'prDiscussion.comments.kind.comment': 'Comentário',
+  'prDiscussion.comments.reviewState.APPROVED': 'Aprovado',
+  'prDiscussion.comments.reviewState.CHANGES_REQUESTED':
+    'Alterações solicitadas',
+  'prDiscussion.comments.reviewState.COMMENTED': 'Comentado',
+  'prDiscussion.comments.reviewState.DISMISSED': 'Rejeitado',
+  'prDiscussion.comments.reviewState.PENDING': 'Pendente',
+  'prDiscussion.comments.commentTruncated':
+    'Comentário truncado. Abra no GitHub para ver o texto completo.',
+  'prDiscussion.prefill.button': 'Inserir na sessão',
+  'prDiscussion.prefill.buttonItem': (v) =>
+    `Inserir na sessão — ${v?.item ?? ''}`,
+  'prDiscussion.prefill.verificationIntro': (v) =>
+    `Por favor, investigue e corrija as descobertas de verificação em ambiente isolado no PR #${v?.number ?? ''} (${v?.url ?? ''}):`,
+  'prDiscussion.prefill.threadIntro': (v) =>
+    `Por favor, resolva este comentário de revisão não respondido no PR #${v?.number ?? ''} (${v?.location ?? ''}):`,
+  'prDiscussion.prefill.severity': (v) => `Gravidade: ${v?.value ?? ''}`,
+  'prDiscussion.prefill.link': (v) => `Link: ${v?.url ?? ''}`,
+  'prDiscussion.prefill.latestReply': (v) =>
+    `Resposta mais recente (${v?.author ?? ''}):`,
+  'prDiscussion.prefill.outdatedNote':
+    'Observação: esta thread de revisão está marcada como desatualizada no GitHub.',
+  'prDiscussion.prefill.truncatedNote':
+    'Observação: este trecho foi truncado; verifique o GitHub para ver o contexto completo.',
+  'prDiscussion.prefill.omittedMiddleNote': (v) =>
+    `Observação: esta thread tem ${v?.count ?? 0} comentários; apenas o primeiro e o mais recente estão incluídos.`,
+  'prDiscussion.prefill.omittedLaterNote': (v) =>
+    `Observação: esta thread tem ${v?.count ?? 0} comentários posteriores; apenas o primeiro está incluído.`,
+  'prDiscussion.prefill.staleHeadNote': (v) =>
+    `Observação: o relatório foi gerado para ${v?.reportSha ?? ''}, enquanto o HEAD atual é ${v?.headSha ?? ''}.`,
+  'prDiscussion.prefill.defaultAuthor': 'revisor',
   'sidebar.sessionStackPosition': (v) =>
     `Pilha ${v?.['position'] ?? 0}/${v?.['count'] ?? 0}`,
   'sidebar.sessionStackCurrent': 'atual',
@@ -8477,17 +9276,20 @@ ${v?.facts ?? ''}`,
     `Sessão empilhada aberta: ${v?.['name'] ?? ''}`,
   'chatHeader.openStackUpstream': (v) =>
     `Sessão upstream aberta: ${v?.['name'] ?? ''}`,
+  'chatHeader.chooseStackUpstream': 'Escolha uma sessão upstream',
   'sidebar.stackSync.retarget': 'Fusão a montante',
-  'sidebar.stackSync.stale': 'Base atrás',
+  'sidebar.stackSync.stale': 'Base divergente',
   'sidebar.stackSync.blocked': 'Bloqueado a montante',
   'sidebar.stackSync.action': 'Sincronizar com a montante',
   'sidebar.stackSync.target': (v) => `Sessão a jusante: ${v?.['name'] ?? ''}`,
   'sidebar.stackSync.summaryMerged': (v) =>
     `PR #${v?.['number'] ?? ''} fundido. O ramo a jusante precisa de uma nova base e um PR reorientado.`,
   'sidebar.stackSync.summaryStale': (v) =>
-    `Ponto final a montante ${v?.['sha'] ?? ''} está à frente da base a jusante.`,
+    `A ponta upstream ${v?.['sha'] ?? ''} difere da base de criação registrada; verifique a ancestralidade antes de rebaser.`,
   'sidebar.stackSync.summaryBlocked':
     'A montante está bloqueado. Resolva antes de sincronizar o a jusante.',
+  'sidebar.stackSync.summaryDependencyBlocked':
+    'A sessão upstream está bloqueada. Resolva antes de continuar.',
   'sidebar.stackSync.confirm': 'Enviar solicitação de sincronização',
   'sidebar.stackSync.cancel': 'Cancelar',
   'sidebar.stackSync.sending': 'Enviando…',
@@ -8539,6 +9341,8 @@ ${v?.facts ?? ''}`,
   'sidebar.loadingMoreSessions': 'Carregando mais…',
   'sidebar.loadMoreFailed':
     'Falha ao carregar mais sessões. Clique para tentar novamente.',
+  'sidebar.foldWorking': 'Dobrar sessões de trabalho',
+  'sidebar.workingSection': 'Ativo',
   'daemon.pauseRefresh': 'Pausar atualização',
   'daemon.resumeRefresh': 'Retomar atualização',
   'daemon.autoRefreshPaused': 'Atualização automática pausada',
@@ -8561,12 +9365,57 @@ ${v?.facts ?? ''}`,
   'oauthSession.noSessions': 'Não há sessões OAuth no navegador ativas.',
   'oauthSession.actionFailed': 'Não foi possível atualizar as sessões OAuth.',
   'oauthSession.provider': 'Fornecedor',
+  'oauthSession.signedInAt': 'Conectado',
+  'oauthSession.lastSeenAt': 'Última atividade',
   'oauthSession.expiresAt': 'Vence',
+  'oauthSession.alertsSummary': (v) =>
+    v?.['count'] === 1
+      ? '1 Alerta de segurança da OAuth'
+      : `${v?.['count'] ?? 0} Alertas de segurança da OAuth`,
+  'oauthSession.acknowledgeAlert': 'Confirmar',
+  'oauthSession.acknowledging': 'Confirmando…',
+  'oauthSession.ackFailed': 'Não foi possível confirmar o alerta.',
+  'oauthSession.ackRequiresPrimary':
+    'Use a conexão do daemon principal para confirmar alertas.',
   'daemon.connection.oauthSessionExpired':
     'Sua sessão de login expirou ou foi revogada. Faça login novamente para continuar.',
   'daemon.connection.relogin': 'Faça login novamente',
+  'daemon.process.title': 'Propriedade do processo',
+  'daemon.process.scope':
+    'Visão geral dos espaços de trabalho. Os trabalhadores ACP podem ser compartilhados. Apenas raízes observadas são exibidas, não descendentes. — significa indisponível.',
+  'daemon.process.empty': 'Nenhuma amostra de trabalhador recente.',
+  'daemon.process.shell': 'Processos do shell observados',
+  'daemon.process.agent': 'Agente',
+  'daemon.process.main': 'Principal',
   'daemon.connection.change': 'Alterar conexão',
   'daemon.connection.hide': 'Ocultar',
+  'daemon.audit.title': 'Diário de acesso',
+  'daemon.audit.previousPage': 'Página anterior',
+  'daemon.audit.nextPage': 'Próxima página',
+  'daemon.audit.disabled':
+    'O diário de acesso não está disponível; o registro em arquivo pode estar desativado.',
+  'daemon.audit.alertsFailed':
+    'Não foi possível verificar alertas do daemon local.',
+  'daemon.audit.allRecords': 'todos os registros',
+  'daemon.audit.snapshotAt': 'Snapshot em',
+  'daemon.audit.sources': 'Por IP de origem',
+  'daemon.audit.online': 'IPs remotos online',
+  'daemon.audit.first': 'Primeiro pedido',
+  'daemon.audit.last': 'Último pedido',
+  'daemon.audit.requests': 'Pedidos',
+  'daemon.audit.failedAuth': 'Falhas de autenticação',
+  'daemon.audit.alerts': 'Alertas do daemon local',
+  'daemon.audit.newRemote': 'Novo IP remoto',
+  'daemon.audit.failures': '5 ou mais falhas de autenticação em 60 segundos',
+  'daemon.audit.hint':
+    'Últimos 500 pedidos desde o início, mais recentes primeiro. O IP de origem não identifica um usuário.',
+  'daemon.audit.ip': 'Buscar IP de origem',
+  'daemon.audit.remote': 'Somente remoto',
+  'daemon.audit.rejected': 'Somente autenticação falha',
+  'daemon.audit.dropped': 'Registros perdidos',
+  'daemon.audit.forbidden':
+    'Você não tem permissão para visualizar este log de acesso.',
+  'daemon.audit.failed': 'Não foi possível carregar o log de acesso.',
   'daemon.config.title': 'Configurações e capacidades',
   'daemon.config.authRequired': 'Autenticação necessária',
   'daemon.config.tokenConfigured': 'Token configurado',
@@ -8714,6 +9563,10 @@ ${v?.facts ?? ''}`,
   'daemon.runtime.quarantineEngine': 'Motor',
   'daemon.runtime.quarantineInternal': 'Tempo de execução interno',
   'daemon.runtime.admissionInFlight': 'Admissões em andamento',
+  'daemon.runtime.backgroundTaskSessions':
+    'Sessões de tarefas de segundo plano',
+  'daemon.runtime.backgroundOnlyCount': (v) =>
+    `${v?.['count'] ?? 0} apenas segundo plano`,
   'daemon.memory.committedChildren': 'Filhos ACP comprometidos',
   'daemon.limits.maxSessionsPerChild': 'Sessões máximas por criança',
   'daemon.transport.preAttach': 'Buffer de pré-ancoragem (usado / pico)',
@@ -8806,6 +9659,40 @@ ${v?.facts ?? ''}`,
   'daemon.cleanup.scopeNote':
     'A limpeza automática abrange apenas worktrees efêmeras de agentes, não as pastas .qwen/worktrees das sessões.',
   'daemon.cleanup.worktreesShortcut': 'Limpar worktrees',
+  'daemon.logsViewer.title': 'Logs recentes do daemon',
+  'daemon.logsViewer.expand': 'Ver logs recentes',
+  'daemon.logsViewer.collapse': 'Esconder logs',
+  'daemon.logsViewer.levelGroupLabel': 'Filtrar logs por nível',
+  'daemon.logsViewer.viewportLabel': 'Entradas do log do daemon com rolagem',
+  'daemon.logsViewer.levelAll': 'Todos',
+  'daemon.logsViewer.searchPlaceholder': 'Filtrar texto do log…',
+  'daemon.logsViewer.searchAriaLabel': 'Filtrar logs do daemon',
+  'daemon.logsViewer.clearSearch': 'Limpar filtro',
+  'daemon.logsViewer.refresh': 'Atualizar',
+  'daemon.logsViewer.refreshing': 'Carregando…',
+  'daemon.logsViewer.copy': 'Copiar logs',
+  'daemon.logsViewer.copied': 'Copiado',
+  'daemon.logsViewer.retry': 'Tentar novamente',
+  'daemon.logsViewer.loading': 'Carregando logs recentes…',
+  'daemon.logsViewer.metaCount': (v) =>
+    `Mostrando ${v?.['returned'] ?? 0} de ${v?.['matched'] ?? 0} correspondentes · ${v?.['size'] ?? ''}`,
+  'daemon.logsViewer.truncatedBadge': 'Janela de cauda truncada',
+  'daemon.logsViewer.redactedNote': 'Credenciais ocultadas',
+  'daemon.logsViewer.empty': 'Nenhum registro de log registrado ainda.',
+  'daemon.logsViewer.emptyFiltered':
+    'Nenhum registro no log corresponde ao filtro atual.',
+  'daemon.logsViewer.stderrOnly':
+    'O registro em arquivo de log está desativado (modo apenas stderr). Verifique a saída stderr do processo daemon diretamente.',
+  'daemon.logsViewer.unavailable':
+    'O arquivo de log ativo do daemon está indisponível.',
+  'daemon.logsViewer.unsupported':
+    'A versão do daemon conectado não suporta visualização de log em tempo real. Atualize o daemon ou examine o arquivo de log local.',
+  'daemon.logsViewer.permissionDenied':
+    'Visualizar logs do daemon exige a conexão principal com o daemon e suas credenciais de execução.',
+  'daemon.logsViewer.pathRejected':
+    'A verificação de segurança do caminho do log do daemon falhou (link simbólico ou arquivo não regular).',
+  'daemon.logsViewer.errorGeneric': (v) =>
+    `Falha ao carregar os logs do daemon: ${v?.['error'] ?? ''}`,
   'settings.label.ui.fontSize': 'Tamanho da fonte',
   'settings.description.ui.fontSize':
     'Ajuste o tamanho do texto em mensagens, compositor, painel lateral e terminal sem ampliar toda a página.',
@@ -8830,6 +9717,13 @@ ${v?.facts ?? ''}`,
     `Tamanho da fonte atual: ${v?.['label'] ?? ''} (${v?.['percent'] ?? '100%'})`,
   'fontScale.quick.cycle': (v) =>
     `Tamanho da fonte: ${v?.['label'] ?? ''} (${v?.['percent'] ?? '100%'}). Clique para alternar para ${v?.['next'] ?? ''}`,
+  'settings.label.ui.chatNoiseMode': 'Chamadas de ferramenta no chat',
+  'settings.description.ui.chatNoiseMode':
+    'Filtre chamadas de ferramenta no histórico. Aprovações, perguntas e erros sempre são exibidos.',
+  'settings.option.ui.chatNoiseMode.showAll': 'Mostrar todos',
+  'settings.option.ui.chatNoiseMode.hideSuccessful': 'Ocultar bem-sucedidas',
+  'settings.option.ui.chatNoiseMode.hideAll': 'Ocultar todas',
+  'settings.option.ui.chatNoiseMode.zen': 'Zen',
   'hooks.manage': 'Gerenciar ganchos',
   'hooks.disableThis': 'Desativar este gancho',
   'workspaceHooks.title': 'Ganchos',
@@ -8839,6 +9733,8 @@ ${v?.facts ?? ''}`,
   'workspaceHooks.enabled': 'Ativado',
   'workspaceHooks.disabled': 'Desativado',
   'workspaceHooks.allDisabled': 'Desativar todos os ganchos',
+  'workspaceHooks.showLegacyTimeoutWarnings':
+    'Exibir avisos de timeout legados',
   'workspaceHooks.restartNote':
     'Reinicie o daemon para que as alterações nesta configuração entrem em vigor nas sessões existentes.',
   'workspaceHooks.systemLocked':
@@ -8930,6 +9826,18 @@ ${v?.facts ?? ''}`,
   'csv.searchPlaceholder': 'Filtrar linhas…',
   'csv.clearSearch': 'Limpar filtro',
   'csv.copyTable': 'Copiar tabela',
+  'csv.searchPreview': 'Pré-visualizar…',
+  'csv.copyPreview': 'Copiar pré-visualização',
+  'csv.previewCopied': 'Prévia copiada',
+  'csv.previewCount': (v) =>
+    `Prévia: ${v?.['matched'] === undefined ? '' : `${v['matched']} / `}${pluralPt(v?.['count'], 'linha', 'linhas')} · ${pluralPt(v?.['columns'], 'coluna', 'colunas')}`,
+  'csv.noPreviewMatches': 'Nenhuma linha correspondente na prévia.',
+  'csv.previewWithHeader':
+    'O cabeçalho foi copiado com os resultados da prévia, não contabilizados nem filtrados.',
+  'csv.previewWithoutHeader':
+    'A primeira linha é dado. Apenas os resultados da prévia foram copiados.',
+  'spreadsheet.previewRange': (v) =>
+    `Exibindo apenas ${v?.['range']} nesta planilha. Fórmulas não são recalculadas.`,
   'csv.rowCount': (v) => pluralPt(v?.['count'], 'linha', 'linhas'),
   'csv.filteredRowCount': (v) =>
     `${v?.['matched'] ?? 0} / ${pluralPt(v?.['total'], 'linha', 'linhas')} linhas`,
@@ -8940,11 +9848,11 @@ ${v?.facts ?? ''}`,
   'csv.sourceTooLarge':
     'A visualização de origem suporta arquivos de até 4 MiB. Permaneça na visualização de Tabela ou baixe o original.',
   'csv.truncatedCells': (v) =>
-    `A prévia está limitada a ${v?.['cells'] ?? 0} células. Baixe o original para ver todo o conteúdo.`,
+    `Linhas omitidas (limite: ${v?.['cells'] ?? 0} células). Baixe o original para todos os dados.`,
   'csv.truncatedColumns': (v) =>
-    `A prévia está limitada a ${v?.['columns'] ?? 0} colunas. Baixe o original para ver todo o conteúdo.`,
+    `Colunas omitidas (limite: ${v?.['columns'] ?? 0} colunas). Baixe o original para todos os dados.`,
   'csv.truncatedRows': (v) =>
-    `A prévia está limitada a ${v?.['rows'] ?? 0} linhas. Baixe o original para ver todo o conteúdo.`,
+    `Linhas omitidas (limite: ${v?.['rows'] ?? 0} linhas). Baixe o original para todos os dados.`,
   'csv.sortColumn': (v) => `Ordenar por ${v?.['column'] ?? ''}`,
   'csv.tableRegion': (v) =>
     `Pré-visualização da tabela de ${v?.['name'] ?? ''}`,
@@ -8955,6 +9863,60 @@ ${v?.facts ?? ''}`,
   'markdownTable.controls.searchLabel': 'Buscar na tabela',
   'markdownTable.controls.clearSearch': 'Limpar busca da tabela',
   'markdownTable.controls.emptySearch': 'Nenhuma linha corresponde à pesquisa.',
+  'sessionsOverview.progress.prFailingVerification': 'Verificação falhou',
+  'sessionsOverview.prSubFilter.label': 'Bloqueadores de PR',
+  'sessionsOverview.prSubFilter.toggle': 'Filtros de PR',
+  'sessionsOverview.prSubFilter.all': 'Todos os PRs',
+  'sessionsOverview.prSubFilter.conflict': 'Conflitos',
+  'sessionsOverview.prSubFilter.failingCi': 'CI falhando',
+  'sessionsOverview.prSubFilter.failingVerification': 'Verificação falhou',
+  'sessionsOverview.prSubFilter.review': 'Comentários de revisão',
+  'sessionsOverview.prSubFilter.mergeReady': 'Pronto para mesclar',
+  'sessionsOverview.prBatch.trigger': 'Enviar PR em lote',
+  'sessionsOverview.prBatch.title': 'Envio de PR em lote',
+  'sessionsOverview.prBatch.description':
+    'Envie um prompt de manutenção de PR para as sessões ociosas selecionadas. A troca de modelo opcional se aplica apenas a esta sessão e não altera seu modelo padrão.',
+  'sessionsOverview.prBatch.templateLabel': 'Modelo de prompt',
+  'sessionsOverview.prBatch.template.triple_fix':
+    'Correção completa em 3 etapas',
+  'sessionsOverview.prBatch.template.conflict': 'Resolva conflitos',
+  'sessionsOverview.prBatch.template.ci_and_verify': 'Corrija CI e verificação',
+  'sessionsOverview.prBatch.template.review_comments': 'Acomente revisões',
+  'sessionsOverview.prBatch.template.custom': 'Personalizado',
+  'sessionsOverview.prBatch.promptLabel': 'Prévia do prompt',
+  'sessionsOverview.prBatch.promptPlaceholder':
+    'Insira a instrução a ser enviada a cada sessão elegível…',
+  'sessionsOverview.prBatch.modelLabel': 'Modelo de execução (opcional)',
+  'sessionsOverview.prBatch.modelHint':
+    'Aplica-se apenas a esta sessão; o modelo padrão permanece inalterado.',
+  'sessionsOverview.prBatch.keepCurrentModel':
+    'Manter o modelo da sessão atual',
+  'sessionsOverview.prBatch.sessionsLabel': (v) =>
+    `Sessões-alvo (${v?.['count'] ?? 0})`,
+  'sessionsOverview.prBatch.summary': (v) =>
+    `${v?.['succeeded'] ?? 0} de ${v?.['total'] ?? 0} enviados, ${v?.['failed'] ?? 0} falharam${Number(v?.['pending'] ?? 0) > 0 ? `, ${v?.['pending']} não confirmadas` : ''}`,
+  'sessionsOverview.prBatch.confirm': (v) => `Enviar (${v?.['count'] ?? 0})`,
+  'sessionsOverview.prBatch.abort': 'Parar o restante',
+  'sessionsOverview.prBatch.retryFailed': (v) =>
+    `Tentar novamente o falhado (${v?.['count'] ?? 0})`,
+  'sessionsOverview.prBatch.status.eligible': 'Pronto',
+  'sessionsOverview.prBatch.status.running': 'Enviando…',
+  'sessionsOverview.prBatch.status.succeeded': 'Enviado',
+  'sessionsOverview.prBatch.status.failed': 'Falhou',
+  'sessionsOverview.prBatch.status.pending': 'Não confirmado',
+  'sessionsOverview.prBatch.status.aborted': 'Parado',
+  'sessionsOverview.prBatch.skip.busy': 'Pulou: ocupado ou aguardando',
+  'sessionsOverview.prBatch.skip.managed_only': 'Pulou: indisponível aqui',
+  'sessionsOverview.prBatch.skip.no_owned_pr':
+    'Pulou: sem PR pertencente a esta sessão',
+  'sessionsOverview.prBatch.skip.no_workspace': 'Pulou: sem espaço de trabalho',
+  'sessionsOverview.prBatch.fail.modelSwitch':
+    'Falha na troca de modelo; prompt não foi enviado',
+  'sessionsOverview.prBatch.fail.prompt': 'Falha ao enviar prompt',
+  'sessionsOverview.prBatch.pending.modelSwitch':
+    'Troca de modelo não confirmada; o modelo pode já ter mudado e o prompt não foi enviado',
+  'sessionsOverview.prBatch.pending.prompt':
+    'Entrega do prompt não confirmada; a sessão pode já estar executando este prompt',
   'sessionsOverview.modelColumn': 'Modelo',
   'sessionsOverview.selectGroup': 'Selecionar grupo',
   'sessionsOverview.model.all': 'Todos os modelos',
@@ -9099,6 +10061,8 @@ ${v?.facts ?? ''}`,
     'Nenhuma sub-sessão corresponde ao filtro atual.',
   'sessionsOverview.subSessions.resetFilter': 'Redefinir filtro',
   'sessionsOverview.subSessions.openInPanel': 'Abrir no painel lateral',
+  'sessionsOverview.subSessions.restoreAndSwitch':
+    'Restaurar snapshot e alternar para esta sessão',
   'sessionsOverview.subSessions.openUnavailable':
     'Esta sessão não pode ser aberta daqui.',
   'sessionsOverview.subSessions.selectRow': (v) =>
@@ -9171,6 +10135,8 @@ ${v?.facts ?? ''}`,
     `${v?.['merged'] ?? 0}/${v?.['count'] ?? 0} mescladas`,
   'sessionsOverview.groupMergeReadyCount': (v) => `${v?.['count'] ?? 0} pronta`,
   'sessionsOverview.groupBlockedCount': (v) => `${v?.['count'] ?? 0} bloqueada`,
+  'sessionsOverview.stackUpstream': 'Montante',
+  'sessionsOverview.stackDownstream': 'Montante inferior',
   'sessionsOverview.waitingUpstream': 'Aguardando upstream',
   'sessionsOverview.downstreamImpactCount': (v) =>
     `${v?.['count'] ?? 0} a jusante`,
@@ -9180,6 +10146,7 @@ ${v?.facts ?? ''}`,
     `Pilha ${v?.['position'] ?? 0}/${v?.['count'] ?? 0}`,
   'sessionsOverview.stackMember': (v) =>
     `Abrir sessão empilhada: ${v?.['name'] ?? ''}`,
+  'sessionsOverview.openStackPr': (v) => `Abrir PR ${v?.['name'] ?? ''}`,
   'sessionsOverview.stackCurrent': 'atual',
   'sessionsOverview.expandGroup': (v) =>
     `Expandir sub-sessões de ${v?.['name'] ?? ''}`,
@@ -9293,6 +10260,17 @@ ${v?.facts ?? ''}`,
   'sessionsOverview.fleet.providerBadge.managed': 'Gerenciado',
   'sessionsOverview.fleet.pendingQueueTitle': (v) =>
     `Aprovações e perguntas pendentes (${v?.['count'] ?? 0})`,
+  'sessionsOverview.fleet.inbox': 'Aprovações e dúvidas',
+  'sessionsOverview.fleet.inboxUnavailable':
+    'A solicitação que você abriu não está mais disponível.',
+  'sessionsOverview.fleet.inboxScope': (v) =>
+    `Em todo o espaço de trabalho, verificações de até ${v?.['count'] ?? 0} das sessões não arquivadas mais recentemente que você pode acessar.`,
+  'sessionsOverview.fleet.inboxMore':
+    'Sessões mais antigas não estão incluídas.',
+  'sessionsOverview.fleet.inboxPartial':
+    'Os resultados podem estar incompletos. Alguns dados não puderam ser carregados ou o acesso está restrito.',
+  'sessionsOverview.fleet.inboxEmpty':
+    'Nenhum pedido pendente encontrado nas sessões verificadas.',
   'sessionsOverview.fleet.pendingApprovalBadge': 'Aprovação necessária',
   'sessionsOverview.fleet.pendingQuestionBadge': 'Pergunta',
   'sessionsOverview.fleet.childSessionBadge': 'Subtarefa',
@@ -9664,6 +10642,19 @@ ${v?.facts ?? ''}`,
   'worktreeOps.sessions.more': (v) => `+${v?.['count'] ?? 0} mais`,
   'worktreeOps.sessions.archivedCount': (v) =>
     `${v?.['count'] ?? 0} arquivados`,
+  'worktreeOps.filter.blocked': 'Protegido',
+  'worktreeOps.filter.occupied': 'Em uso',
+  'worktreeOps.filter.ahead': 'À frente',
+  'worktreeOps.block.ahead': 'Lote bloqueado: à frente do upstream',
+  'worktreeOps.activity': 'Atividade da sessão',
+  'worktreeOps.unknown': 'Desconhecido',
+  'worktreeOps.pushUnknown': 'Status de push desconhecido',
+  'worktreeOps.candidate': 'Candidato',
+  'worktreeOps.openPr': 'Abrir PR',
+  'worktreeOps.ownedPr': 'Propriedade',
+  'worktreeOps.search': 'Caminho, ramo, sessão ou #PR',
+  'worktreeOps.wizard.batchTitle': (v) =>
+    `Remover prévia em lote (${v?.['count'] ?? 0})`,
   'worktreeOps.action.forceRemove': (v) =>
     `Remover à força (${v?.['count'] ?? 0})`,
   'worktreeOps.action.forceRemoveHint':
@@ -9761,6 +10752,7 @@ ${v?.facts ?? ''}`,
   'workspacePrsS2.filter.all': 'Todos',
   'workspacePrsS2.filter.mine': 'Meus PRs',
   'workspacePrsS2.filter.attention': 'Precisa de atenção',
+  'workspacePrsS2.filter.ready_to_merge': 'Pronto para mesclar',
   'workspacePrsS2.filter.draft': 'Rascunho',
   'workspacePrsS2.filter.watching': 'Acompanhando',
   'workspacePrsS2.sortLabel': 'Ordem de classificação',
@@ -10006,6 +10998,7 @@ ${v?.facts ?? ''}`,
   'prDecision.headChanged.confirm': (v) => `Confirmar ${v?.['newSha'] ?? ''}`,
   'prPanel.tabs.ariaLabel': 'Seções do pull request',
   'prPanel.tabs.summary': 'Resumo',
+  'prPanel.tabs.guide': 'Guia',
   'prPanel.tabs.changes': 'Alterações',
   'prPanel.actions.copyLink': 'Copiar link do PR',
   'prPanel.actions.linkCopied': 'Link do PR copiado',
@@ -10081,6 +11074,113 @@ ${v?.facts ?? ''}`,
   'prPanel.discussion.composer.submitting': 'Comentando…',
   'prPanel.discussion.composer.hint': 'Cmd/Ctrl+Enter para enviar',
   'prPanel.discussion.composer.failed': 'Falha ao enviar comentário.',
+  'prPanel.discussion.thread.resolve': 'Resolver',
+  'prPanel.discussion.thread.resolving': 'Resolvendo…',
+  'prPanel.discussion.thread.unresolve': 'Desfazer resolução',
+  'prPanel.discussion.thread.unresolving': 'Desfazendo resolução…',
+  'prPanel.discussion.thread.resolutionFailed':
+    'Falha ao atualizar o status do tópico de avaliação.',
+  'prPanel.discussion.thread.reply': 'Responder',
+  'prPanel.discussion.thread.replyPlaceholder': 'Escreva uma resposta…',
+  'prPanel.discussion.thread.replyAria': (v) =>
+    `Responder ao tópico de revisão ${v?.['path'] ?? ''}`,
+  'prPanel.discussion.thread.replySubmit': 'Responder',
+  'prPanel.discussion.thread.replySubmitting': 'Respondendo…',
+  'prPanel.discussion.thread.replyCancel': 'Cancelar',
+  'prPanel.discussion.thread.replyFailed': 'Falha ao enviar a resposta.',
+  'prPanel.discussion.reaction.toggleAria': (v) =>
+    `Alternar reação do ${v?.['emoji'] ?? ''} (${v?.['count'] ?? 0})`,
+  'prPanel.discussion.reaction.addAria': 'Adicionar reação',
+  'prPanel.discussion.reaction.pickerAria': 'Escolha uma reação',
+  'prPanel.discussion.reaction.failed': 'Falha ao atualizar reação.',
+  'prPanel.files.viewedCount': (v) =>
+    `${v?.['viewed'] ?? 0}/${v?.['total'] ?? 0} visualizados`,
+  'prPanel.files.viewedCountPartial': (v) =>
+    `${v?.['viewed'] ?? 0} visualizado`,
+  'prPanel.files.markViewedAria': (v) =>
+    `Marcar ${v?.['path'] ?? ''} como visualizado`,
+  'prPanel.files.unmarkViewedAria': (v) =>
+    `Marcar ${v?.['path'] ?? ''} como não visualizado`,
+  'prPanel.files.viewedTooltip': 'Visualizado no GitHub',
+  'prPanel.files.markViewedTooltip': 'Marcar como visualizado',
+  'prPanel.files.dismissedBadge': 'Alterado',
+  'prPanel.files.dismissedTooltip':
+    'Alterado desde que você visualizou este arquivo',
+  'prPanel.files.viewedSyncFailed':
+    'Não foi possível atualizar o estado de visualizado no GitHub.',
+  'prPanel.files.viewedForbidden':
+    'Permissão negada: não foi possível atualizar o estado de visualizado no GitHub.',
+  'prPanel.changes.expandDiffAria': (v) =>
+    `Expandir diferença para ${v?.['path'] ?? ''}`,
+  'prPanel.changes.collapseDiffAria': (v) =>
+    `Recolher diferença para ${v?.['path'] ?? ''}`,
+  'prPanel.changes.loadingDiff': 'Carregando diferença…',
+  'prPanel.changes.diffError': 'Falha ao carregar a diferença do arquivo.',
+  'prPanel.changes.diffHeadMismatch':
+    'Este pull request tem commits mais recentes. Atualize para visualizar a diferença atualizada.',
+  'prPanel.changes.diffNotFound':
+    'A diferença de arquivo não está mais disponível neste pull request.',
+  'prPanel.changes.diffRetry': 'Tentar novamente',
+  'prPanel.changes.diffRefresh': 'Atualizar',
+  'prPanel.changes.binaryOrEmpty':
+    'Arquivo binário ou nenhuma diferença textual disponível.',
+  'prPanel.changes.renamedWithoutChanges':
+    'Arquivo renomeado sem alterações de conteúdo.',
+  'prPanel.changes.renamedFrom': (v) => `Renomeado de ${v?.['path'] ?? ''}`,
+  'prPanel.changes.diffTooLarge':
+    'A diferença é muito grande para exibir inline.',
+  'prPanel.changes.diffTruncated':
+    'Diferença truncada — abra no GitHub para ver todas as alterações.',
+  'prPanel.changes.viewOnGitHub': 'Ver no GitHub',
+  'prPanel.changes.diffRegionAria': (v) =>
+    `Diferença unificada para ${v?.['path'] ?? ''}`,
+  'prPanel.guide.unsupported':
+    'O guia de revisão exige um daemon mais novo com geração de espaço de trabalho habilitada.',
+  'prPanel.guide.loading': 'Verificando guia de revisão em cache…',
+  'prPanel.guide.generating': 'Gerando guia de revisão…',
+  'prPanel.guide.emptyTitle': 'Guia de Revisão com IA',
+  'prPanel.guide.emptyDesc':
+    'Organiza os arquivos alterados em uma tour ordenada com os principais pontos de revisão e edições mecânicas dobradas.',
+  'prPanel.guide.generate': 'Gerar guia',
+  'prPanel.guide.regenerate': 'Regenerar',
+  'prPanel.guide.retry': 'Tentar novamente',
+  'prPanel.guide.error': 'Falha ao carregar o guia de revisão.',
+  'prPanel.guide.staleNotice': (v) =>
+    `O guia é do commit ${v?.['cachedSha'] ?? ''}; o mais recente é ${v?.['headSha'] ?? ''}.`,
+  'prPanel.guide.metaStats': (v) =>
+    `${v?.['stops'] ?? 0} paradas · ${v?.['files'] ?? 0} arquivos`,
+  'prPanel.guide.stopProgress': (v) =>
+    `Parar ${v?.['current'] ?? 1} de ${v?.['total'] ?? 1}`,
+  'prPanel.guide.prevStop': 'Parada anterior',
+  'prPanel.guide.nextStop': 'Próxima parada',
+  'prPanel.guide.nextStopNamed': (v) => `Próximo: ${v?.['title'] ?? ''}`,
+  'prPanel.guide.toggleStopsList': 'Alternar lista de paradas',
+  'prPanel.guide.lookClosely': 'Olhe de perto',
+  'prPanel.guide.lookCloselyKind.risk': 'Risco',
+  'prPanel.guide.lookCloselyKind.tradeoff': 'Compromisso',
+  'prPanel.guide.lookCloselyKind.contract': 'Contrato',
+  'prPanel.guide.lookCloselyKind.product': 'Chamada de produto',
+  'prPanel.guide.lookCloselyKind.accessibility': 'Acessibilidade',
+  'prPanel.guide.changesHeading': 'Principais alterações',
+  'prPanel.guide.filesHeading': 'Arquivos neste ponto de parada',
+  'prPanel.guide.openFileDiffAria': (v) =>
+    `Examinar ${v?.['path'] ?? ''} em Alterações`,
+  'prPanel.guide.questionsHeading': 'Perguntas a considerar',
+  'prPanel.guide.askStop': 'Fazer perguntas sobre este ponto de parada',
+  'prPanel.guide.mechanicalHeading': (v) =>
+    `Alterações mecânicas (${v?.['count'] ?? 0})`,
+  'prPanel.guide.mechanicalOnly':
+    'Todos os arquivos alterados neste pull request são edições mecânicas.',
+  'prPanel.guide.mechanicalReason.lockfile': 'Arquivo de bloqueio',
+  'prPanel.guide.mechanicalReason.snapshot': 'Snapshot',
+  'prPanel.guide.mechanicalReason.generated': 'Gerado',
+  'prPanel.guide.mechanicalReason.rename_only': 'Renomeação pura',
+  'prPanel.guide.mechanicalReason.mechanical': 'Mecânico',
+  'prPanel.guide.filesTruncated':
+    'PR grande: o guia cobre o primeiro lote de arquivos alterados; veja Alterações para a lista completa.',
+  'prPanel.guide.fallbackStopTitle': 'Outros arquivos alterados',
+  'prPanel.guide.fallbackStopSummary':
+    'Arquivos alterados não agrupados em paradas anteriores.',
   'watchFleet.regionLabel': 'Monitorar e corrigir controles da frota',
   'watchFleet.selection.actionsLabel': 'Ações de seleção de PR',
   'watchFleet.selection.selectPr': (v) =>
@@ -10155,8 +11255,50 @@ ${v?.facts ?? ''}`,
   'watchFleet.badge.unwatched': 'Não observado',
   'watchFleet.badge.starting': 'Iniciando…',
   'watchFleet.badge.conflict': 'Conflito de fusão',
+  'watchFleet.badge.verificationFailed': 'Verificação falhou',
   'watchFleet.badge.blocked': 'Bloqueado',
   'watchFleet.badge.failed': 'Falhou',
+  'watchFleet.action.merge': 'Mesclar',
+  'watchFleet.batchMerge.action': (v) =>
+    `Mesclar em lote (${v?.['count'] ?? 0})`,
+  'watchFleet.batchMerge.titleSingle': (v) => `Mesclar PR #${v?.['pr'] ?? ''}`,
+  'watchFleet.batchMerge.titleBatch': (v) =>
+    `Mesclar PRs em lote (${v?.['count'] ?? 0})`,
+  'watchFleet.batchMerge.description':
+    'Cada PR é verificado quanto ao SHA HEAD mais recente e à possibilidade de mesclagem antes de serem mesclados sequencialmente.',
+  'watchFleet.batchMerge.methodLabel': 'Método de mesclagem',
+  'watchFleet.batchMerge.method.squash': 'Squash',
+  'watchFleet.batchMerge.method.merge': 'Commit de mesclagem',
+  'watchFleet.batchMerge.method.rebase': 'Rebase',
+  'watchFleet.batchMerge.autoMergeFallback':
+    'Ativar Mesclagem Automática se bloqueado por proteção de ramificação',
+  'watchFleet.batchMerge.collisionSafeFirst':
+    'Mesclar primeiro os PRs sem colisão',
+  'watchFleet.batchMerge.collisionBadge': (v) =>
+    `Colisão · ${v?.['prs'] ?? 2} PRs${v?.['files'] ? ` · compartilhado: ${v?.['files']}` : ''}`,
+  'watchFleet.batchMerge.affectedByMerged': (v) =>
+    `Provavelmente conflitado após o PR irmão #${v?.['pr'] ?? ''} ter sido mesclado neste lote`,
+  'watchFleet.batchMerge.cascadeTitle': (v) =>
+    `Acompanhamento do grupo de colisão (${v?.['count'] ?? 0} PRs afetados)`,
+  'watchFleet.batchMerge.cascadeRefresh':
+    'Atualizar a lista para verificar conflitos',
+  'watchFleet.batchMerge.cascadeWatch': (v) =>
+    `Monitorar PRs afetados (${v?.['count'] ?? 0})`,
+  'watchFleet.batchMerge.confirmSingle': 'Confirmar merge',
+  'watchFleet.batchMerge.confirmBatch': (v) =>
+    `Confirmar merge (${v?.['count'] ?? 0})`,
+  'watchFleet.batchMerge.stopRemaining': 'Parar o restante',
+  'watchFleet.batchMerge.retryFailed': (v) =>
+    `Tentar novamente falhado (${v?.['count'] ?? 0})`,
+  'watchFleet.batchMerge.status.pending': 'Pendente',
+  'watchFleet.batchMerge.status.running': 'Fundindo…',
+  'watchFleet.batchMerge.status.merged': 'Fundido',
+  'watchFleet.batchMerge.status.auto_merged': 'Fusão automática ativada',
+  'watchFleet.batchMerge.status.failed': 'Falhou',
+  'watchFleet.batchMerge.summary': (v) =>
+    `Fusão concluída ${v?.['merged'] ?? 0} · Fusão automática ${v?.['autoMerged'] ?? 0} · Falhas ${v?.['failed'] ?? 0} / ${v?.['total'] ?? 0}`,
+  'watchFleet.batchMerge.unavailable':
+    'O cliente do daemon não está disponível para fusão.',
   'watchFleet.audit.phase.queued': 'Auditoria (Fila)',
   'watchFleet.audit.phase.openEndedProgress': (v) =>
     `Auditoria (Aberta ${v?.['completed'] ?? 0}/${v?.['required'] ?? 0})`,
@@ -10220,12 +11362,66 @@ ${v?.facts ?? ''}`,
   },
   'watchFix.checks.expand': 'Expandir verificações de watch não alteradas',
   'watchFix.checks.collapse': 'Colapsar verificações de watch não alteradas',
+  'resources.title': 'Recursos de execução',
+  'resources.description': 'As ações em massa se aplicam a todas as páginas.',
+  'resources.shared': 'Processo compartilhado',
+  'resources.processes': 'Processos identificados',
+  'resources.reclaimable': 'Memória recuperável estimada',
+  'resources.none': 'Nenhum recurso de execução ainda',
+  'resources.details': 'Detalhes',
+  'resources.unavailable':
+    'Inventário de execução indisponível. Verifique o acesso e a versão do serviço; os diagnósticos continuam disponíveis.',
+  'resources.search': 'Buscar execuções',
+  'resources.sort': 'Ordenar execuções',
+  'resources.memory': 'Maior memória primeiro',
+  'resources.recent': 'Mais recentes primeiro',
+  'resources.active': 'Última atividade:',
+  'resources.showRetired': 'Mostrar desativados',
+  'resources.empty': 'Nenhuma execução encontrada',
+  'resources.idle': 'Inativo',
+  'resources.busy': 'Ocupado',
+  'resources.unknown': 'Desconhecido',
+  'resources.retired': 'Desativado',
+  'resources.release': 'Soltar',
+  'resources.workspace': 'Soltar tempo ocioso no espaço de trabalho',
+  'resources.all': 'Soltar todos os correspondentes ociosos',
+  'resources.preview': (v) =>
+    `Soltar ${v?.['count']} runtimes? RSS estimado: ${v?.['total']}`,
+  'resources.notice':
+    'Sessões e arquivos do espaço de trabalho são preservados. Runtimes reiniciam sob demanda. Runtimes ocupados serão pulados.',
+  'resources.pending': 'Soltando…',
+  'resources.confirm': 'Confirmar soltura',
+  'resources.released': 'Soltado',
+  'resources.skipped': 'Não soltado',
+  'managed.prListExpired':
+    'Esta lista expirou. Recarregue para carregá-la novamente.',
+  'managed.prListTimeout':
+    'A renovação expirou. Exibindo o último resultado bem-sucedido.',
+  'managed.prPreview': 'Pré-visualização rápida do PR',
+  'managed.prPreviewFull': 'Abrir lista completa',
+  'managed.prPreviewLoad': 'Carregar CI',
+  'managed.prPreviewRetry': 'Tentar novamente o CI',
+  'managed.prPreviewCoverage': 'CI confirmado',
+  'managed.prPreviewLimit':
+    'Somente os 30 PRs mais recentes são exibidos. Abra a lista completa para todos os filtros e ações.',
+  'managed.prPreviewNotice':
+    'Prévia somente leitura. Abra a lista completa para todos os filtros e ações.',
+  'managed.prPreviewExpired': 'Priva expirada. Atualize para tentar novamente.',
+  'managed.prPreviewError':
+    'Prévia indisponível. É necessário um espaço de trabalho local, um repositório público no github.com e um token de espaço de trabalho. Abra a lista completa para verificar as credenciais.',
+  'managed.prPreviewAll': 'Todos',
+  'managed.prPreviewDraft': 'Rascunho',
+  'managed.prPreviewNone': 'Sem verificações',
+  'managed.prPreviewUnavailable': 'CI temporariamente indisponível',
+  'managed.prPreviewEmpty': 'Nenhum PR correspondente',
   'managedLocalOps.title': 'Runtime gerenciado local',
   'managedLocalOps.subtitle':
     'Plano de controle Java, Harness hospedado, armazenamento H2 e assunção de lease de reinício',
+  'managedLocalOps.subtitleMysql':
+    'Plano de controle Java, Harness hospedado, armazenamento MySQL e reassunção de aluguéis de reinício',
   'managedLocalOps.openDialogButton': 'Status do serviço local',
   'managedLocalOps.dialogDescription':
-    'Status somente leitura, armazenamento, trabalhadores duráveis e logs suprimidos desta instância Gerenciada Local.',
+    'Verifique o status do serviço local e gerencie os recursos de execução.',
   'managedLocalOps.refresh': 'Atualizar',
   'managedLocalOps.refreshing': 'Atualizando…',
   'managedLocalOps.loading': 'Carregando diagnósticos locais do Managed…',
@@ -10259,6 +11455,7 @@ ${v?.facts ?? ''}`,
   'managedLocalOps.storage.title': 'Armazenamento gerenciado',
   'managedLocalOps.storage.dataDir': 'Diretório de dados',
   'managedLocalOps.storage.totalSize': 'Tamanho total dos dados',
+  'managedLocalOps.storage.databaseBackend': 'Banco de dados',
   'managedLocalOps.storage.databaseSize': 'Banco de dados H2',
   'managedLocalOps.storage.logsSize': 'Arquivos de log',
   'managedLocalOps.storage.diskFree': 'Espaço disponível em disco',
@@ -10366,13 +11563,64 @@ ${v?.facts ?? ''}`,
   'managedLocalOps.issues.title': 'Problemas',
   'managedLocalOps.issues.severity.error': 'Erro',
   'managedLocalOps.issues.severity.warning': 'Aviso',
+  'managedLocalOps.worker.title': 'Trabalhador pessoal nesta máquina',
+  'managedLocalOps.worker.gatewayOffline': 'Gateway offline',
+  'managedLocalOps.worker.connecting': 'Conectando ao gateway',
+  'managedLocalOps.worker.reconnecting': 'Reconectando ao gateway',
+  'managedLocalOps.worker.gatewayOnline': 'Gateway online',
+  'managedLocalOps.worker.gatewayUnverified':
+    'Conexão com o gateway não verificada',
+  'managedLocalOps.worker.sharingNotice':
+    'Escritas locais e remotas concorrentes em diretórios compartilhados não são isoladas. Use worktrees separadas.',
+  'managedLocalOps.worker.invalidPairing':
+    'Entrada de pareamento inválida. Use uma origem HTTPS (somente HTTP em loopback). Verifique se os diretórios existem e exclua o diretório raiz e os dados privados.',
+  'managedLocalOps.worker.pairFailed':
+    'Pareamento falhou. Atualize para verificar o status, verifique o acesso ao gateway e as permissões de diretório e tente novamente com um token novo, se ainda não estiver pareado.',
+  'managedLocalOps.worker.requestFailed':
+    'Solicitação falhou. Verifique o serviço local e atualize o status.',
+  'managedLocalOps.worker.tokenRequired':
+    'Insira um token de inscrição de uso único.',
+  'managedLocalOps.worker.rootsInvalid':
+    'Insira de 1 a 32 diretórios, um caminho absoluto por linha.',
+  'managedLocalOps.worker.processRunning': 'Processo em execução',
+  'managedLocalOps.worker.processStopped': 'Processo parado',
+  'managedLocalOps.worker.autoStartOn': 'Iniciar automaticamente em',
+  'managedLocalOps.worker.autoStartOff': 'Desativar início automático',
+  'managedLocalOps.worker.exitedHint':
+    'Processo saiu. Selecione Iniciar para retomar manualmente.',
+  'managedLocalOps.worker.allowedRoots': 'Diretórios de leitura/escrita',
+  'managedLocalOps.worker.shell': 'Concha',
+  'managedLocalOps.worker.shellAllowed': 'permitido',
+  'managedLocalOps.worker.shellDenied': 'negado',
+  'managedLocalOps.worker.lifecycleNote':
+    'O início habilita o auto-início; o fim desabilita-o. A desconexão remove as credenciais locais, não o registro remoto. Emparelhar novamente exige um token novo.',
+  'managedLocalOps.worker.start': 'Iniciar',
+  'managedLocalOps.worker.stop': 'Parar',
+  'managedLocalOps.worker.disconnect': 'Desconectar localmente',
+  'managedLocalOps.worker.disconnectConfirm':
+    'Parar o processo e remover as credenciais locais? O registro remoto permanecerá.',
+  'managedLocalOps.worker.pairAgain': 'Emparelhar novamente',
+  'managedLocalOps.worker.pairAgainConfirm':
+    'Parar e excluir as credenciais locais antes de inserir um token novo? Isso não pode ser desfeito. O registro remoto permanecerá.',
+  'managedLocalOps.worker.pairSummary':
+    'Emparelhar esta máquina (não inicia o Worker)',
+  'managedLocalOps.worker.pairNotice':
+    'Apareie apenas com um gateway confiável. Tarefas remotas podem ler e escrever os diretórios concedidos. Comandos de shell são executados como seu usuário local e podem acessar arquivos fora desses diretórios.',
+  'managedLocalOps.worker.gatewayUrl': 'URL do gateway',
+  'managedLocalOps.worker.enrollmentToken': 'Token de inscrição de uso único',
+  'managedLocalOps.worker.allowedDirs':
+    'Diretórios permitidos (um caminho absoluto por linha)',
+  'managedLocalOps.worker.allowedDirsHint':
+    'Até 32 diretórios de projetos existentes. Exclua o diretório home inteiro, .qwen e os dados de serviços locais.',
+  'managedLocalOps.worker.allowShell': 'Permitir comandos de shell',
+  'managedLocalOps.worker.pair': 'Aparear',
   'monitor.title': 'Monitor ao vivo',
   'monitor.summary.active': (v) => `Ativas: ${num(v, 'count')}`,
   'monitor.summary.attention': (v) => `${num(v, 'count')} atenção`,
   'monitor.summary.error': (v) =>
     num(v, 'count') === 1 ? '1 erro' : `${num(v, 'count')} erros`,
   'monitor.summary.running': (v) => `${num(v, 'count')} em execução`,
-  'monitor.summary.background': (v) => `Em segundo plano: ${num(v, 'count')}`,
+  'monitor.view.background': 'Com tarefas de segundo plano',
   'monitor.view.active': 'Todos ativos',
   'monitor.view.attention': 'Atenção & erros',
   'monitor.view.workspace': 'Por espaço de trabalho',
@@ -10447,6 +11695,7 @@ ${v?.facts ?? ''}`,
   'subSessionFleet.filter.all': 'Todos',
   'subSessionFleet.filter.running': 'Em execução',
   'subSessionFleet.filter.waiting': 'Aguardando',
+  'subSessionFleet.filter.issues': 'Problemas',
   'subSessionFleet.filter.failed': 'Falhou',
   'subSessionFleet.filter.completed': 'Concluído',
   'subSessionFleet.filterEmpty':
@@ -10459,6 +11708,11 @@ ${v?.facts ?? ''}`,
   'subSessionFleet.chip.title': (v) =>
     `Frota de sub-sessões (${num(v, 'completed')}/${num(v, 'total')})`,
   'subSessionFleet.openPanel': 'Painel da frota',
+  'subSessionFleet.ack': 'Confirmar',
+  'subSessionFleet.ackAll': 'Confirmar todos os problemas',
+  'subSessionFleet.history': 'Problemas confirmados',
+  'subSessionFleet.unknown': 'Status desconhecido',
+  'subSessionFleet.reconnecting': 'Reconectando',
   'subSessionFleet.chip.running': (v) =>
     num(v, 'running') === 1
       ? `1 sub-sessão (${num(v, 'completed')}/${num(v, 'total')})`
@@ -10495,6 +11749,137 @@ ${v?.facts ?? ''}`,
     'O espaço de trabalho desta sessão pertence a outro espaço de trabalho. Arquivar ou excluir a sessão, ou abri-la a partir do espaço de trabalho original.',
   'daemon.worktree.restoreInvalid':
     'O estado do espaço de trabalho desta sessão é inválido. Arquivar ou excluir a sessão, ou reconstruir o espaço de trabalho e tentar novamente.',
+  'scheduledTasks.templates.label': 'Começar a partir de um modelo',
+  'scheduledTasks.templates.hint':
+    'Preencha a descrição e o agendamento — edite livremente antes de criar.',
+  'scheduledTasks.templates.dailyPrPatrol.title': 'Patrulha diária de PRs',
+  'scheduledTasks.templates.dailyPrPatrol.summary':
+    'Todos os dias 09:00 · Falhas de CI, comentários em PRs e conflitos',
+  'scheduledTasks.templates.dailyPrPatrol.name': 'Patrulha diária de PRs',
+  'scheduledTasks.templates.dailyPrPatrol.prompt':
+    'Inspecione pull requests abertos neste repositório. Resuma verificações de CI falhas, threads de revisão sem resolução e conflitos de merge ordenados por urgência, com próximos passos concretos para cada PR.',
+  'scheduledTasks.templates.dependencyAudit.title':
+    'Auditoria de segurança de dependências',
+  'scheduledTasks.templates.dependencyAudit.summary':
+    'Segundas-feiras 09:30 · Avisos, pacotes desatualizados e arquivo de travas',
+  'scheduledTasks.templates.dependencyAudit.name':
+    'Auditoria de segurança de dependências',
+  'scheduledTasks.templates.dependencyAudit.prompt':
+    'Audite as dependências do projeto em busca de avisos de segurança conhecidos, pacotes desatualizados de alto risco e divergências no arquivo de travas. Gere uma lista priorizada de atualizações com notas sobre mudanças incompatíveis.',
+  'scheduledTasks.templates.docsDrift.title':
+    'Verificação de derivação de documentos',
+  'scheduledTasks.templates.docsDrift.summary':
+    'Terças-feiras 10:00 · Compare alterações recentes de código com a documentação',
+  'scheduledTasks.templates.docsDrift.name':
+    'Verificação de derivação de documentos',
+  'scheduledTasks.templates.docsDrift.prompt':
+    'Compare os commits mesclados nos últimos 7 dias com o README, a documentação de configuração e a documentação de design. Liste instruções obsoletas, flags ausentes e os arquivos exatos que precisam de atualização.',
+  'scheduledTasks.templates.weeklySummary.title': 'Resumo semanal de progresso',
+  'scheduledTasks.templates.weeklySummary.summary':
+    'Sextas-feiras 17:00 · Trabalho mesclado, bloqueios e próxima semana',
+  'scheduledTasks.templates.weeklySummary.name': 'Resumo semanal de progresso',
+  'scheduledTasks.templates.weeklySummary.prompt':
+    'Resuma os pull requests mesclados nesta semana, os marcos principais de engenharia, os riscos ou bloqueios abertos e as prioridades propostas para a próxima semana em um resumo de status conciso.',
+  'scheduledTasks.webhook.action': 'Conector',
+  'scheduledTasks.webhook.badgeEnabled': 'Conector ativado',
+  'scheduledTasks.webhook.badgePaused': 'Conector pausado',
+  'scheduledTasks.webhook.dialogTitle': 'Disparar conector externo',
+  'scheduledTasks.webhook.dialogSubtitle':
+    'Dispare esta tarefa a partir de sistemas externos com credenciais por tarefa e filtragem de carga.',
+  'scheduledTasks.webhook.tabConfig': 'Configuração',
+  'scheduledTasks.webhook.tabDeliveries': 'Entregas',
+  'scheduledTasks.webhook.tabDeliveriesCount': (v) =>
+    `Entregas (${v?.['count'] ?? 0})`,
+  'scheduledTasks.webhook.loading': 'Configurando configuração de webhook…',
+  'scheduledTasks.webhook.enableLabel': 'Ativar gatilho de webhook',
+  'scheduledTasks.webhook.enableHint':
+    'Aceitar solicitações HTTP POST externas autenticadas sem expor o token do operador do daemon.',
+  'scheduledTasks.webhook.unboundWarning':
+    'Esta tarefa ainda não possui sessão vinculada. Salve ou vincule uma sessão dedicada antes que os gatilhos externos possam executar as tarefas.',
+  'scheduledTasks.webhook.oneShotWarning':
+    'Tarefas de disparo único não podem usar gatilhos de webhook. Converta esta tarefa em recorrente primeiro.',
+  'scheduledTasks.webhook.endpointLabel': 'URL do gatilho',
+  'scheduledTasks.webhook.copyUrl': 'Copiar URL',
+  'scheduledTasks.webhook.copied': 'Copiado',
+  'scheduledTasks.webhook.copyFailed': 'Copiar falhou',
+  'scheduledTasks.webhook.authModeLabel': 'Autenticação',
+  'scheduledTasks.webhook.authMode.bearer':
+    'Token Bearer (Authorization: Bearer ou X-Qwen-Webhook-Secret)',
+  'scheduledTasks.webhook.authMode.hmac_sha256':
+    'Assinatura HMAC-SHA256 (X-Qwen-Signature-256 / X-Hub-Signature-256)',
+  'scheduledTasks.webhook.secretLabel': 'Segredo do webhook',
+  'scheduledTasks.webhook.secretNotCreated':
+    'Um segredo de alta entropia será gerado quando você salvar.',
+  'scheduledTasks.webhook.secretOnceBanner':
+    'Copie este segredo agora — ele não será mostrado novamente.',
+  'scheduledTasks.webhook.copySecret': 'Copiar segredo',
+  'scheduledTasks.webhook.copyCurl': 'Exemplo de cURL',
+  'scheduledTasks.webhook.rotateSecret': 'Rotacionar segredo',
+  'scheduledTasks.webhook.rotateConfirm':
+    'Rotacionar agora? Os chamadores existentes falharão até serem atualizados.',
+  'scheduledTasks.webhook.confirmRotate': 'Confirmar rotação',
+  'scheduledTasks.webhook.rotating': 'Rotacionando…',
+  'scheduledTasks.webhook.filterSection': 'Filtro de eventos e carga útil',
+  'scheduledTasks.webhook.eventTypesLabel':
+    'Tipos de evento permitidos (opcional)',
+  'scheduledTasks.webhook.eventTypesPlaceholder':
+    'ex.: pull_request, push, workflow_run',
+  'scheduledTasks.webhook.eventTypesHint':
+    'Nomes de eventos separados por vírgula, comparados com X-Qwen-Event, X-GitHub-Event ou body.event. Deixe vazio para aceitar todos os eventos.',
+  'scheduledTasks.webhook.filterModeLabel': 'Condições de carga',
+  'scheduledTasks.webhook.filterMode.all': 'Todas as condições (E)',
+  'scheduledTasks.webhook.filterMode.any': 'Qualquer condição (OU)',
+  'scheduledTasks.webhook.addCondition': 'Adicionar condição',
+  'scheduledTasks.webhook.removeCondition': 'Remover condição',
+  'scheduledTasks.webhook.conditionPathPlaceholder':
+    'Caminho do campo (ex.: pull_request.base.ref)',
+  'scheduledTasks.webhook.conditionValuePlaceholder': 'Valor esperado',
+  'scheduledTasks.webhook.conditionInPlaceholder':
+    'Valores separados por vírgula (ex.: aberto, reaberto)',
+  'scheduledTasks.webhook.op.equals': 'igual',
+  'scheduledTasks.webhook.op.not_equals': 'não igual',
+  'scheduledTasks.webhook.op.contains': 'contém',
+  'scheduledTasks.webhook.op.starts_with': 'começa com',
+  'scheduledTasks.webhook.op.ends_with': 'termina com',
+  'scheduledTasks.webhook.op.exists': 'existe',
+  'scheduledTasks.webhook.op.not_exists': 'não existe',
+  'scheduledTasks.webhook.op.in': 'na lista',
+  'scheduledTasks.webhook.remove': 'Remover webhook',
+  'scheduledTasks.webhook.removeConfirm':
+    'Excluir este gatilho de webhook e seu histórico de entregas?',
+  'scheduledTasks.webhook.confirmRemove': 'Confirmar remoção',
+  'scheduledTasks.webhook.removing': 'Removendo…',
+  'scheduledTasks.webhook.save': 'Salvar webhook',
+  'scheduledTasks.webhook.saving': 'Salvando…',
+  'scheduledTasks.webhook.deliveriesRefresh': 'Atualizar',
+  'scheduledTasks.webhook.deliveriesLoading': 'Carregando entregas…',
+  'scheduledTasks.webhook.deliveriesEmpty':
+    'Nenhuma entrega registrada via webhook ainda.',
+  'scheduledTasks.webhook.deliveriesHint':
+    'Exibe até 50 entregas recentes autenticadas com cabeçalhos sensíveis e campos do payload ocultados.',
+  'scheduledTasks.webhook.status.triggered': 'Acionado',
+  'scheduledTasks.webhook.status.filtered': 'Filtrado',
+  'scheduledTasks.webhook.status.rate_limited': 'Limite de taxa atingido',
+  'scheduledTasks.webhook.status.concurrency_limited': 'Ocupado',
+  'scheduledTasks.webhook.status.disabled': 'Desativado',
+  'scheduledTasks.webhook.status.failed': 'Falhou',
+  'scheduledTasks.webhook.eventUnspecified': 'evento genérico',
+  'scheduledTasks.webhook.showPayload': 'Prévia do conteúdo',
+  'scheduledTasks.webhook.hidePayload': 'Ocultar prévia',
+  'scheduledTasks.webhook.openSession': 'Abrir sessão',
+  'scheduledTasks.webhook.error.loadFailed':
+    'Falha ao carregar a configuração do webhook.',
+  'scheduledTasks.webhook.retryLoad': 'Tentar novamente',
+  'scheduledTasks.webhook.error.saveFailed':
+    'Falha ao salvar a configuração do webhook.',
+  'scheduledTasks.webhook.error.rotateFailed':
+    'Falha ao rotacionar o segredo do webhook.',
+  'scheduledTasks.webhook.error.deleteFailed':
+    'Falha ao remover a configuração do webhook.',
+  'scheduledTasks.webhook.error.deliveriesFailed':
+    'Falha ao carregar as entregas do webhook.',
+  'scheduledTasks.webhook.error.emptyPath':
+    'Todas as condições de payload exigem um caminho de campo.',
   'runningCommands.live.running': 'Em execução',
   'runningCommands.live.waiting': 'Esperando',
   'runningCommands.live.remaining': (v) => `${v?.time} restantes`,
@@ -10513,6 +11898,7 @@ ${v?.facts ?? ''}`,
       ? '1 ferramenta'
       : `${v?.['count'] ?? 0} ferramentas`,
   'tasks.action.stopping': 'Parando…',
+  'tasks.detail.signal': 'Sinal',
   'tasks.obs.processState': 'Estado do processo',
   'tasks.obs.state.R': 'Executando (R)',
   'tasks.obs.state.S': 'Dormindo (S)',
@@ -10558,12 +11944,329 @@ ${v?.facts ?? ''}`,
   'tasks.obs.monitorEventsEmpty': 'Nenhum evento emitido ainda.',
   'tasks.obs.monitorEventsUnsupported':
     'Esta versão do daemon não expõe o buffer de eventos. Atualize o daemon para inspecionar os eventos recentes do monitor.',
+  'tasks.obs.monitorEventsMcp':
+    'O conteúdo dos eventos não é mostrado aqui. O agente os lê com a ferramenta mcp_events.',
   'tasks.obs.monitorEventsLoadFailed':
     'Não foi possível carregar os eventos recentes do monitor.',
   'tasks.obs.monitorCopyEvents': 'Copiar eventos',
   'tasks.obs.monitorEventsCopied': 'Copiado',
   'tasks.obs.monitorEventsFilterEmpty':
     'Nenhum evento corresponde ao filtro atual.',
+  'newSessionPolicy.hint.model.workspace': 'Padrão do espaço de trabalho',
+  'newSessionPolicy.hint.model.user': 'Padrão do usuário',
+  'newSessionPolicy.hint.model.lastUsed': 'Model usado anteriormente',
+  'newSessionPolicy.hint.model.inherit': 'Da sessão ativa',
+  'newSessionPolicy.hint.model.unavailableFallback':
+    'Model fixado indisponível · usando o padrão',
+  'newSessionPolicy.hint.effort.value': (v) =>
+    `Esforço: ${v?.['effort'] ?? ''}`,
+  'newSessionPolicy.hint.effort.workspace': (v) =>
+    `Esforço do espaço de trabalho: ${v?.['effort'] ?? ''}`,
+  'newSessionPolicy.hint.effort.user': (v) =>
+    `Esforço do usuário: ${v?.['effort'] ?? ''}`,
+  'newSessionPolicy.hint.effort.lastUsed': (v) =>
+    `Esforço usado anteriormente: ${v?.['effort'] ?? ''}`,
+  'newSessionPolicy.hint.effort.inherit': (v) =>
+    `Esforço herdado: ${v?.['effort'] ?? ''}`,
+  'newSessionPolicy.hint.effort.mode.lowest': 'Menor',
+  'newSessionPolicy.hint.effort.mode.balanced': 'Equilibrado',
+  'newSessionPolicy.hint.effort.mode.highest': 'Maior',
+  'portable.export': 'Exportar sessão',
+  'portable.import': 'Importar sessões',
+  'portable.unavailable':
+    'O espaço de trabalho ou o serviço mudou. Reabra este diálogo para selecioná-lo novamente.',
+  'portable.exportHint':
+    'O arquivo ZIP contém apenas o histórico da conversa. Importe-o em outro espaço de trabalho para retomar a sessão.',
+  'portable.importHint':
+    'Os IDs de sessão são preservados por padrão. Para JSONL nativo, mantenha o nome de arquivo original <UUID>.jsonl.',
+  'portable.download': 'Baixar ZIP',
+  'portable.downloaded': 'Histórico exportado',
+  'portable.workspace': 'Espaço de destino',
+  'portable.choose': 'Escolha ou solte arquivos ZIP ou JSONL',
+  'portable.regenerate': 'Gerar novos IDs de sessão',
+  'portable.remove': 'Remover',
+  'portable.reselect': 'Selecione o arquivo original para tentar novamente',
+  'portable.open': 'Abrir sessão',
+  'portable.check': 'Verificar status',
+  'portable.retry': 'Tentar novamente',
+  'portable.replace': 'Escolher um arquivo de substituição',
+  'portable.pending': 'Importando…',
+  'portable.succeeded': 'Importado',
+  'portable.failed': 'Falhou',
+  'portable.excluded': 'Arquivo não incluído',
+  'portable.exportFilesHint':
+    'O histórico da conversa está sempre no ZIP. Você também pode incluir arquivos salvos nesta sessão aos quais você tem permissão de leitura.',
+  'portable.exportFiles': 'Inclui arquivos de sessão',
+  'portable.importFiles': 'Importar arquivos de sessão',
+  'portable.historyOnly': 'Apenas histórico',
+  'portable.historyAndFiles': 'Histórico e arquivos',
+  'portable.originalPaths':
+    'Mantenha os caminhos do espaço de trabalho. Pare se um arquivo já existir.',
+  'portable.copyPath':
+    'Copie os arquivos do espaço de trabalho para imports/<novo ID de sessão>/',
+  'portable.noFiles': 'Nenhum arquivo no ZIP',
+  'portable.incomplete':
+    'Lista de arquivos incompleta. O ZIP contém apenas o histórico da conversa.',
+  'portable.included': 'Arquivos no ZIP',
+  'portable.restored': 'Arquivos restaurados',
+  'portable.skipped': 'Arquivo não importado',
+  'portable.missing': 'Arquivo ausente',
+  'portable.denied': 'Acesso negado',
+  'portable.unsupported': 'Arquivo indisponível',
+  'portable.too_large': 'Arquivo muito grande',
+  'portable.reference': 'Apenas referência',
+  'portable.changed': 'Arquivo alterado e não foi incluído',
+  'portable.transfer': 'Mover para outra instância',
+  'portable.includeFiles': 'Incluir arquivos de sessão',
+  'portable.fileWaiting': 'Aguardando confirmação',
+  'portable.fileUnverified': 'Destino não verificado',
+  'portable.instance': 'Instância de destino',
+  'portable.confirmMove': 'Confirmar movimento',
+  'portable.retryMove': 'Tentar movimento novamente',
+  'portable.moving': 'Movendo sessão…',
+  'portable.noLinks':
+    'Nenhuma instância autorizada. Configure um link de transferência de sessão no daemon de origem.',
+  'portable.noTargets': 'Nenhum espaço de trabalho disponível nesta instância.',
+  'portable.moveHistory':
+    'Apenas o histórico será movido. Os arquivos permanecem aqui. A sessão de origem é removida após a verificação.',
+  'portable.moveFiles':
+    'Após a verificação, a sessão de origem é removida. Arquivos compartilhados e arquivos com propriedade incerta permanecem aqui.',
+  'portable.awaiting_confirmation':
+    'Aguardando confirmação do destino. Verifique o status antes de tentar novamente.',
+  'portable.cleanup_pending':
+    'O destino possui uma cópia verificada. Reexecute o movimento para concluir a limpeza nesta instância.',
+  'portable.source_changed':
+    'A origem mudou. A limpeza foi interrompida. Verifique as duas cópias.',
+  'portable.target_changed':
+    'O destino mudou. A limpeza foi interrompida. Verifique as duas cópias.',
+  'portable.completed': 'Sessão movida',
+  'portable.moveFailed': 'O destino não aceitou a sessão.',
+  'portable.moveBusy':
+    'Uma movimentação está em andamento. Após uma reinicialização, aguarde até 60 segundos e tente novamente.',
+  'portable.moveUnknown':
+    'O resultado é desconhecido. Verifique o status antes de tentar novamente.',
+  'portable.mismatch':
+    'A resposta não corresponde a esta movimentação. Verifique as duas instâncias.',
+  'portable.retained': 'Mantido na origem',
+  'portable.released': 'Libertado na origem',
+  'portable.filePending': 'Limpeza da fonte pendente',
+  'portable.ownership_unverified':
+    'A propriedade exclusiva não pôde ser verificada',
+  'portable.file_changed': 'Arquivo alterado',
+  'portable.cleanup_unconfirmed': 'Limpeza não pôde ser confirmada',
+  'portable.recovery_bundle_unavailable': 'Arquivo de recuperação indisponível',
+  'portable.restoredFile': 'Restaurado no destino',
+  'portable.stopTracking': 'Parar de rastrear',
+  'portable.stopHint':
+    'Isso apenas limpa o lembrete nesta aba. Não cancela a movimentação.',
+  'portable.moveNotFound':
+    'Nenhum registro desse movimento. Verifique as duas instâncias antes de iniciar um novo movimento.',
+  'portable.moveTo': 'Mover para',
+  'portable.selectInstance': 'Escolha uma instância',
+  'portable.selectWorkspace': 'Escolha um espaço de trabalho',
+  'portable.source': 'Origem',
+  'workflow.goal.pause': 'Pausar',
+  'workflow.goal.resume': 'Continuar execução',
+  'workflow.goal.confirmContinue': 'Confirmar e continuar',
+  'workflow.goal.pendingAction': 'Ação pendente',
+  'workflow.goal.stageSummary': 'Resumo da etapa',
+  'workflow.goal.stageDeliverables': 'Entregáveis da etapa',
+  'workflow.goal.completedSummary': (v) =>
+    `${v?.['completed'] ?? 0} etapa${Number(v?.['completed'] ?? 0) === 1 ? '' : 's'} concluída · ${v?.['deliverables'] ?? 0} entregável${Number(v?.['deliverables'] ?? 0) === 1 ? '' : 's'}`,
+  'workflow.goal.openStages': 'Abrir progresso da etapa',
+  'workflow.goal.confirmContinuePrompt': (v) =>
+    v?.['pendingAction']
+      ? `Confirmado: ${v['pendingAction']}. Continue para a próxima etapa.`
+      : 'Confirmado. Continue executando a meta atual.',
+  'workflow.goal.emptyNoStages':
+    'As etapas aparecerão aqui assim que o agente dividir esta Meta.',
+  'workflow.goal.inlineTitle': 'Progresso da etapa',
+  'workflow.goal.collapse': 'Recolher etapas',
+  'workflow.goal.expand': 'Expandir etapas',
+  'workflow.goal.fullscreenGraph': 'Diagrama de fluxo em tela cheia',
+  'workflow.goal.approvalBannerTitle': 'Confirmação necessária',
+  'workflow.goal.tabOverview': 'Visão geral',
+  'workflow.goal.tabLog': 'Registro',
+  'workflow.goal.tabGraph': 'Gráfico',
+  'workflow.goal.tabMembers': 'Membros',
+  'workflow.goal.eyebrow': 'OBJETIVO',
+  'workflow.goal.live': 'Ao vivo',
+  'workflow.goal.showFull': 'Ver completo',
+  'workflow.goal.showLess': 'Recolher',
+  'workflow.goal.runningNow': 'Em execução',
+  'workflow.goal.stagesHeading': 'Etapas',
+  'workflow.goal.logSearchPlaceholder': 'Buscar log…',
+  'workflow.goal.logEmpty': 'Nenhum registro de log correspondente.',
+  'workflow.goal.logLatest': 'Mais recente',
+  'workflow.goal.timelineFirst': 'Primeiro quadro',
+  'workflow.goal.timelinePrev': 'Quadro anterior',
+  'workflow.goal.timelinePlay': 'Reproduzir linha do tempo',
+  'workflow.goal.timelinePause': 'Pausar linha do tempo',
+  'workflow.goal.timelineNext': 'Próximo quadro',
+  'workflow.goal.timelineJumpLive': 'Ir para ao vivo',
+  'workflow.goal.legendCompleted': 'Concluído',
+  'workflow.goal.legendActive': 'Ativo / Dependência',
+  'workflow.goal.legendAttention': 'Aguardando / Atenção',
+  'workflow.goal.membersWorking': 'TRABALHANDO',
+  'workflow.goal.membersStandingBy': 'PRONTO PARA ATUAR',
+  'team.openAction': 'Equipe aberta',
+  'team.eyebrow': 'EQUIPE DE AGENTES',
+  'team.tabOverview': 'Visão geral',
+  'team.tabMembers': 'Membros',
+  'team.refresh': 'Atualizar',
+  'team.refreshing': 'Atualizando…',
+  'team.state.live': 'Ao vivo',
+  'team.state.persisted': 'Salvo',
+  'team.state.ended': 'Terminado',
+  'team.state.replaced': 'Substituído',
+  'team.state.stale': 'Desatualizado',
+  'team.staleDisconnected':
+    'Conexão perdida — exibindo a última visão de equipe carregada. Será atualizado automaticamente ao reconectar.',
+  'team.staleError':
+    'Não foi possível atualizar o estado da equipe — exibindo a última visão carregada.',
+  'team.endedNotice':
+    'Esta equipe não está mais ativa. Exibindo a última visão conhecida, se disponível.',
+  'team.replacedNotice':
+    'Uma equipe mais nova foi criada com o mesmo nome. Abra o resultado da criação mais nova para acompanhar a nova equipe.',
+  'team.notFound': 'Nenhum dado ativo encontrado para esta equipe.',
+  'team.loading': 'Carregando equipe…',
+  'team.lastUpdated': (v) => `Atualizado ${v?.['time'] ?? ''}`,
+  'team.progressLabel': (v) =>
+    `${v?.['completed'] ?? 0} de ${v?.['total'] ?? 0} tarefas concluídas`,
+  'team.metricInProgress': (v) => `${v?.['count'] ?? 0} em andamento`,
+  'team.metricPending': (v) => `${v?.['count'] ?? 0} pendentes`,
+  'team.metricBlocked': (v) => `${v?.['count'] ?? 0} bloqueadas`,
+  'team.metricVerified': (v) => `${v?.['count'] ?? 0} verificadas`,
+  'team.metricSubmittedUnverified': (v) =>
+    `${v?.['count'] ?? 0} enviadas (aguardando verificação)`,
+  'team.metricVerificationFailed': (v) =>
+    `${v?.['count'] ?? 0} verificação falhou`,
+  'team.tasksHeading': 'Tarefas',
+  'team.noTasks': 'Nenhuma tarefa foi criada para este time ainda.',
+  'team.unassigned': 'Não atribuída',
+  'team.taskStatus.pending': 'Pendente',
+  'team.taskStatus.in_progress': 'Em andamento',
+  'team.taskStatus.completed': 'Concluída',
+  'team.submission.not_submitted': 'Não enviada',
+  'team.submission.submitted': 'Enviada',
+  'team.submission.rejected': 'Envio rejeitado',
+  'team.verification.unverified': 'Não verificado',
+  'team.verification.pending': 'Aguardando verificação',
+  'team.verification.in_progress': 'Verificando',
+  'team.verification.passed': 'Verificado',
+  'team.verification.failed': 'Falha na verificação',
+  'team.blockedBy': (v) => `Bloqueado por ${v?.['ids'] ?? ''}`,
+  'team.blocks': (v) => `Bloqueia ${v?.['ids'] ?? ''}`,
+  'team.membersHeading': 'Membros',
+  'team.noMembers': 'Nenhum membro do time se juntou a este time ainda.',
+  'team.roleLead': 'Líder',
+  'team.roleTeammate': 'Colega',
+  'team.badgeReadOnly': 'Somente leitura',
+  'team.badgePlanMode': 'Modo plano',
+  'team.memberStatus.running': 'Ativo',
+  'team.memberStatus.idle': 'Inativo',
+  'team.memberStatus.completed': 'Concluído',
+  'team.memberStatus.failed': 'Falhou',
+  'team.memberStatus.cancelled': 'Parado',
+  'team.currentConversation': 'Conversa atual',
+  'team.openConversation': 'Abrir conversa',
+  'team.conversationUnavailable':
+    'A conversa separada de membro não está disponível para este ambiente de execução.',
+  'team.ownedTasks': (v) =>
+    `${v?.['count'] ?? 0} ${Number(v?.['count'] ?? 0) === 1 ? 'tarefa' : 'tarefas'}`,
+  'eventInbox.schedulerSettings.mode': 'Modo',
+  'eventInbox.schedulerSettings.off': 'Desligado',
+  'eventInbox.schedulerSettings.observe': 'Simular apenas',
+  'eventInbox.schedulerSettings.assist': 'Exigir confirmação',
+  'eventInbox.schedulerSettings.automatic': 'Automático dentro das concessões',
+  'eventInbox.schedulerSettings.modelServiceId': 'Modelo de decisão',
+  'eventInbox.schedulerSettings.executionModelServiceId':
+    'Novo modelo de sessão',
+  'eventInbox.schedulerSettings.missingModel': 'Não encontrou um modelo?',
+  'eventInbox.schedulerSettings.modelTransport':
+    'Prefira HTTPS. Apenas 127.0.0.1 e [::1] estão isentos por padrão; qualquer outra URL base HTTP, incluindo localhost, deve ser listada exatamente na configuração serve.inboxHttpModelBaseUrls. O HTTP expõe credenciais e conteúdo de eventos em texto plano.',
+  'eventInbox.schedulerSettings.pools': 'Piscinas de modelo',
+  'eventInbox.schedulerSettings.poolHint':
+    'Apenas configuração. As piscinas não alternam modelos automaticamente nem substituem o modelo de decisão. Níveis de esforço solicitados podem não ser suportados por todos os modelos.',
+  'eventInbox.schedulerSettings.pool': 'Piscina',
+  'eventInbox.schedulerSettings.poolId': 'ID da piscina',
+  'eventInbox.schedulerSettings.poolName': 'Nome da piscina',
+  'eventInbox.schedulerSettings.purpose': 'Finalidade',
+  'eventInbox.schedulerSettings.maintenance': 'Manutenção',
+  'eventInbox.schedulerSettings.development': 'Desenvolvimento',
+  'eventInbox.schedulerSettings.costTier': 'Nível de custo',
+  'eventInbox.schedulerSettings.member': 'Membro',
+  'eventInbox.schedulerSettings.memberModel': 'Modelo de membro',
+  'eventInbox.schedulerSettings.effort': 'Esforço solicitado',
+  'eventInbox.schedulerSettings.defaultEffort': 'Padrão do modelo',
+  'eventInbox.schedulerSettings.up': 'Mover para cima',
+  'eventInbox.schedulerSettings.down': 'Mover para baixo',
+  'eventInbox.schedulerSettings.addMember': 'Adicionar membro',
+  'eventInbox.schedulerSettings.removePool': 'Remover pool',
+  'eventInbox.schedulerSettings.addPool': 'Adicionar pool',
+  'eventInbox.schedulerSettings.noModels':
+    'Nenhum modelo de sessão autenticada.',
+  'eventInbox.schedulerSettings.invalidPool':
+    'Dê a cada pool um ID único e um nome. Selecione um modelo autenticado para cada membro, habilite pelo menos um e evite pares modelo/esforço duplicados dentro de um pool.',
+  'eventInbox.schedulerSettings.choose': 'Não selecionado',
+  'eventInbox.schedulerSettings.inherit': 'Herdar',
+  'eventInbox.schedulerSettings.unavailable': 'Indisponível',
+  'eventInbox.schedulerSettings.workspaceIds': 'Projetos autorizados',
+  'eventInbox.schedulerSettings.none':
+    'Nenhum projeto autorizado. Selecione um projeto para adicionar conhecimentos ou políticas.',
+  'eventInbox.schedulerSettings.instructions': 'Instruções',
+  'eventInbox.schedulerSettings.session': 'Sessões e limites',
+  'eventInbox.schedulerSettings.allowCreate': 'Permitir novas sessões',
+  'eventInbox.schedulerSettings.useWorktree': 'Usar um espaço de trabalho',
+  'eventInbox.schedulerSettings.strategy': 'Estratégia de sessão',
+  'eventInbox.schedulerSettings.prefer_existing': 'Preferir existentes',
+  'eventInbox.schedulerSettings.existing_only': 'Somente existentes',
+  'eventInbox.schedulerSettings.new_per_case': 'Novo por caso',
+  'eventInbox.schedulerSettings.archive': 'Arquivar sessões',
+  'eventInbox.schedulerSettings.never': 'Nunca',
+  'eventInbox.schedulerSettings.on_completion': 'Após conclusão',
+  'eventInbox.schedulerSettings.archiveDelayMinutes':
+    'Atraso de arquivamento (min)',
+  'eventInbox.schedulerSettings.maxConcurrentTasks': 'Tarefas simultâneas',
+  'eventInbox.schedulerSettings.maxTasksPerWorkspace': 'Tarefas por projeto',
+  'eventInbox.schedulerSettings.maxConcurrentDecisions': 'Decisões simultâneas',
+  'eventInbox.schedulerSettings.maxModelCallsPerHour':
+    'Chamadas de modelo por hora',
+  'eventInbox.schedulerSettings.maxNewSessionsPerDay': 'Novas sessões por dia',
+  'eventInbox.schedulerSettings.maxAttemptsPerCase': 'Tentativas por caso',
+  'eventInbox.schedulerSettings.knowledge': 'Conhecimento',
+  'eventInbox.schedulerSettings.workspaceId': 'Espaço de trabalho',
+  'eventInbox.schedulerSettings.source': 'Fonte',
+  'eventInbox.schedulerSettings.text': 'Texto',
+  'eventInbox.schedulerSettings.path': 'Caminho relativo ao projeto',
+  'eventInbox.schedulerSettings.remove': 'Remover',
+  'eventInbox.schedulerSettings.policy': 'Política',
+  'eventInbox.schedulerSettings.enabled': 'Ativado',
+  'eventInbox.schedulerSettings.id': 'ID da política',
+  'eventInbox.schedulerSettings.name': 'Nome da política',
+  'eventInbox.schedulerSettings.allowedActions': 'Ações permitidas',
+  'eventInbox.schedulerSettings.lines':
+    'Insira um ID por linha. Deixe sinais PR em branco para não filtrar.',
+  'eventInbox.schedulerSettings.eventKinds': 'Tipos de evento',
+  'eventInbox.schedulerSettings.prSignals': 'Sinais PR',
+  'eventInbox.schedulerSettings.allowedPlaybooks': 'Playbooks permitidos',
+  'eventInbox.schedulerSettings.addKnowledge': 'Adicionar conhecimento',
+  'eventInbox.schedulerSettings.addPolicy': 'Adicionar política',
+  'eventInbox.schedulerSettings.invalid':
+    'Verifique modelos, acesso ao projeto, limites, conhecimento e campos de política obrigatórios (ID único, nome, projetos e tipos de evento).',
+  'eventInbox.schedulerSettings.preview': 'Pré-visualizar correspondências',
+  'eventInbox.schedulerSettings.previewScope':
+    'Salve o acesso ao projeto antes de pré-visualizar projetos recém-adicionados.',
+  'eventInbox.schedulerSettings.save': 'Salvar configurações',
+  'eventInbox.schedulerSettings.learning': 'Aprendizado de comportamento',
+  'eventInbox.schedulerSettings.learningEnabled':
+    'Habilitar aprendizado de comportamento',
+  'eventInbox.schedulerSettings.maxEpisodes': 'Máximo de episódios (1–10000)',
+  'eventInbox.schedulerSettings.retentionDays': 'Retenção em dias (1–365)',
+  'eventInbox.schedulerSettings.minPatternSupport':
+    'Suporte mínimo de padrões (>= 3)',
+  'eventInbox.schedulerSettings.minAgreementRate':
+    'Taxa de concordância mínima (0.5–1.0)',
   'eventInbox.watchOverdue': 'Verificação de watch vencida',
   'eventInbox.watchReadOnly':
     'Somente leitura: atualizar watches e verificar a sessão do proprietário e o acesso ao espaço de trabalho.',
@@ -10574,6 +12277,31 @@ ${v?.facts ?? ''}`,
   'eventInbox.fix': 'Consertar PR…',
   'eventInbox.fixPrompt': (v) =>
     `Verifique a ponta atual de ${v?.['pr']}. Trate este sinal: ${v?.['name']}. Verifique as alterações e informe os resultados. Não fundir nem descartar revisões.`,
+  'eventInbox.mergedGroup.title': (v) =>
+    `Sessões de PR mescladas para limpeza (${v?.['count'] ?? 0})`,
+  'eventInbox.mergedGroup.expand': 'Expandir',
+  'eventInbox.mergedGroup.collapse': 'Recolher',
+  'eventInbox.mergedGroup.ackAll': 'Marcar todas como concluídas',
+  'eventInbox.mergedGroup.batchCleanup': (v) =>
+    `Limpeza em lote (${v?.['count'] ?? 0})`,
+  'eventInbox.playbook.trigger': 'Correção tripla…',
+  'eventInbox.playbook.selectLabel': 'Consertar playbook',
+  'eventInbox.playbook.modelLabel': 'Modelo de execução',
+  'eventInbox.playbook.keepSessionModel': 'Manter o modelo da sessão atual',
+  'eventInbox.playbook.transientHint':
+    'Altera o modelo apenas para esta sessão, sem modificar seu modelo padrão.',
+  'eventInbox.playbook.tripleFix': 'Correção completa em três etapas',
+  'eventInbox.playbook.tripleFixPrompt': (v) =>
+    `Verifique a ponta atual do ${v?.['pr']}. Primeiro, resolva comentários de revisão, falhas de CI e conflitos de merge (sinal atual: ${v?.['name']}). Em seguida, execute várias passadas de autoauditoria e auditoria adversarial até ficar limpo. Por fim, verifique com testes locais realistas de ponta a ponta e reporte os resultados. Não faça merge nem rejeite revisões.`,
+  'eventInbox.playbook.fixConflicts': 'Resolva conflitos de merge',
+  'eventInbox.playbook.fixConflictsPrompt': (v) =>
+    `Verifique a ponta atual do ${v?.['pr']} (${v?.['name']}). Faça o merge da branch base mais recente, resolva todos os conflitos de merge de forma limpa, verifique a build e os testes afetados e reporte os resultados. Não faça merge.`,
+  'eventInbox.playbook.fixCiAndVerify': 'Corrija CI e verifique',
+  'eventInbox.playbook.fixCiAndVerifyPrompt': (v) =>
+    `Verifique a ponta atual do ${v?.['pr']} (${v?.['name']}). Diagnostique e corrija verificações de CI falhas, verifique localmente com build e testes correspondentes e reporte os resultados. Não faça merge.`,
+  'eventInbox.playbook.addressReview': 'Revisar comentários de verificação',
+  'eventInbox.playbook.addressReviewPrompt': (v) =>
+    `Verifique o cabeçalho atual de ${v?.['pr']} (${v?.['name']}). Revise e resolva todos os comentários de verificação pendentes, verifique as alterações localmente e reporte os resultados. Não funda nem rejeita revisões.`,
   'eventInbox.title': 'Caixa de Eventos',
   'eventInbox.agent.title': 'Agente de Caixa',
   'eventInbox.agent.model': 'Selecionar modelo de assistente',
@@ -10628,6 +12356,16 @@ ${v?.facts ?? ''}`,
   'eventInbox.agent.undoFailed': 'Desfazer falhou. Tente novamente.',
   'eventInbox.agent.groupsTitle': (v) => `Grupos (${v?.['count'] ?? 0})`,
   'eventInbox.agent.showMore': (v) => `Ver mais ${v?.['count'] ?? 0}`,
+  'eventInbox.agent.autopilotOn': 'Autopilot: Ativo',
+  'eventInbox.agent.autopilotOff': 'Autopilot: Inativo',
+  'eventInbox.agent.autopilotHint':
+    'Arquiva automaticamente sessões de PR fundidas e concluídas sem chamar um modelo. Pode ser desfeito a qualquer momento.',
+  'eventInbox.agent.autopilotCount': (v) =>
+    `${v?.['count'] ?? 0} arquivado automaticamente`,
+  'eventInbox.agent.autopilotFailed': 'Falha ao atualizar o Autopilot.',
+  'eventInbox.agent.autopilotOverridden':
+    'Preferência salva, mas atualmente restrita por configurações de maior prioridade.',
+  'eventInbox.agent.autopilotBadge': 'Automático',
   'eventInbox.subtitle':
     'Fila de triagem de transição de estado com gerenciamento de sessão no local',
   'eventInbox.tab.inbox': 'Entrada',
@@ -10733,9 +12471,17 @@ ${v?.facts ?? ''}`,
     'Sessões de voz em tempo real abertas no espaço de trabalho principal de voz.',
   'eventInbox.side.removedWorktreeUnsupported':
     'A árvore de trabalho desta sessão foi removida do disco.',
+  'eventInbox.undoToast.ackedSingle': 'Marcado como concluído',
+  'eventInbox.undoToast.ackedBatch': (v) =>
+    `Marcado como concluído ${v?.['count'] ?? 0}`,
+  'eventInbox.undoToast.undoHint': 'Desfazer (Z)',
+  'eventInbox.undoToast.dismiss': 'Dispensar aviso',
   'channels.tabs.sections': 'Seções de canal',
   'channels.tabs.settings': 'Configurações',
   'channels.tabs.logs': 'Registros de atividade',
+  'channels.pairingManager.action': 'Emparelhamento',
+  'channels.pairingManager.title': (v) =>
+    `Gerenciar emparelhamento para ${v?.['name']}`,
   'channels.action.viewLogs': 'Registros',
   'channels.action.viewLogsNamed': (v) =>
     `Visualizar registros de atividade de ${v?.['name'] ?? 'Canal'}`,
@@ -10747,4 +12493,456 @@ ${v?.facts ?? ''}`,
     'Este espaço de trabalho foi passado via --workspace na inicialização. Removê-lo o remove agora e o exclui da reinicialização do daemon qwen; se um script de inicialização externo passar --workspace, atualize-o antes de reiniciar.',
   'sidebar.removeWorkspaceDiscoveryRecordWarning':
     'O espaço de trabalho foi removido, mas o daemon não conseguiu atualizar seu registro de descoberta. `qwen daemon restart` ainda poderá reproduzi-lo até que o registro seja gravável.',
+  'eventInbox.scheduler.cases': 'Casos',
+  'eventInbox.scheduler.settings': 'Configurações',
+  'eventInbox.scheduler.modelSettings': 'Configurações do modelo',
+  'eventInbox.scheduler.noDecisionModels':
+    'Nenhum modelo de decisão disponível. Verifique o provedor de chat e sua chave de API no ambiente do daemon.',
+  'eventInbox.scheduler.learning': 'Aprendizado',
+  'eventInbox.scheduler.manual': 'Manual',
+  'eventInbox.scheduler.events': 'Eventos brutos',
+  'eventInbox.scheduler.awaiting_user': 'Aguardando decisão',
+  'eventInbox.scheduler.running': 'Em execução',
+  'eventInbox.scheduler.completed': 'Concluído',
+  'eventInbox.scheduler.pending': 'Pendente',
+  'eventInbox.scheduler.analyzing': 'Analisando',
+  'eventInbox.scheduler.ready': 'Pronto',
+  'eventInbox.scheduler.dispatching': 'Enviando',
+  'eventInbox.scheduler.verifying': 'Verificando',
+  'eventInbox.scheduler.deferred': 'Adiado',
+  'eventInbox.scheduler.cancelled': 'Cancelado',
+  'eventInbox.scheduler.queued': 'Enfileirado',
+  'eventInbox.scheduler.calls': 'Chamadas/h',
+  'eventInbox.scheduler.created': 'Novas sessões/dia',
+  'eventInbox.scheduler.pause': 'Pausar',
+  'eventInbox.scheduler.modelUnavailable':
+    'Modelo indisponível. Retoma quando restaurado',
+  'eventInbox.scheduler.failed':
+    'Solicitação falhou. Atualize para verificar o estado atual.',
+  'eventInbox.scheduler.conflict':
+    'Alterado em outro lugar. Revise o estado mais recente antes de decidir.',
+  'eventInbox.scheduler.staleEvents':
+    'As versões dos eventos mudaram. Atualize as evidências antes de visualizar.',
+  'eventInbox.scheduler.staleManual':
+    'As versões dos eventos mudaram. Altere para Manual e execute a análise novamente; seu rascunho é mantido.',
+  'eventInbox.scheduler.retry': 'Tentar novamente',
+  'eventInbox.scheduler.unconfirmed':
+    'A entrega não foi confirmada. Confirme o resultado do envio antes de tentar novamente ou redirecionar.',
+  'eventInbox.scheduler.saved': 'Configurações salvas',
+  'eventInbox.scheduler.evidence': 'Versões dos eventos',
+  'eventInbox.scheduler.select':
+    'Abra um caso ou execute a análise manual para visualizar.',
+  'eventInbox.scheduler.empty': 'Nenhum correspondente',
+  'eventInbox.scheduler.accept': 'Aprovar',
+  'eventInbox.scheduler.reject': 'Rejeitar',
+  'eventInbox.scheduler.defer': 'Adiar',
+  'eventInbox.scheduler.cancel': 'Cancelar caso',
+  'eventInbox.scheduler.session': 'ID da sessão-alvo',
+  'eventInbox.scheduler.redirect': 'Redirecionar e replanejar',
+  'eventInbox.scheduler.history': 'Histórico',
+  'eventInbox.scheduler.more': 'Carregar mais',
+  'eventInbox.learning.knowledgeTitle': 'Preferências do modelo PR',
+  'eventInbox.learning.knowledgeProject':
+    'Selecione um projeto autorizado acima.',
+  'eventInbox.learning.knowledgeHint':
+    'Somente a preferência é salva (nunca o texto bruto). Ela ajuda a alinhar planos de manutenção de PR; não troca o modelo nem altera permissões.',
+  'eventInbox.learning.knowledgeExample': 'Use o Flash para manutenção',
+  'eventInbox.learning.knowledgeAll': 'Qualquer sinal de PR',
+  'eventInbox.learning.knowledgePreview': 'Pré-visualizar preferência',
+  'eventInbox.learning.knowledgeSave': 'Confirmar salvamento',
+  'eventInbox.learning.knowledgeSaved': 'Preferências salvas',
+  'eventInbox.learning.knowledgeEmpty': 'Ainda não',
+  'eventInbox.learning.knowledgeRevoke': 'Revogar',
+  'eventInbox.learning.knowledgeConfirm': 'Confirmar revogação',
+  'eventInbox.learning.knowledgeReview':
+    'Preferência ambígua ou conflitante. Reescreva ou revogue a entrada conflitante.',
+  'eventInbox.learning.knowledgeUnavailable':
+    'Preferências indisponíveis ou desatualizadas. Recarregue e visualize novamente.',
+  'eventInbox.learning.knowledgeUnsupported':
+    'Este daemon não suporta gerenciamento de preferências. Atualize o daemon e recarregue.',
+  'eventInbox.learning.knowledgeReload': 'Recarregar preferências',
+  'eventInbox.learning.knowledgeBusy': 'Trabalhando…',
+  'eventInbox.learning.maintenance': 'Manutenção',
+  'eventInbox.learning.development': 'Desenvolvimento',
+  'eventInbox.learning.high_capability': 'Alta capacidade',
+  'eventInbox.learning.low_cost': 'Baixo custo',
+  'eventInbox.learning.enabledBadge': 'Aprendizado ligado',
+  'eventInbox.learning.disabledBadge': 'Aprendizado desligado',
+  'eventInbox.learning.disabledHint':
+    'O aprendizado está desligado por padrão. Ative-o nas Configurações para gravar novos episódios.',
+  'eventInbox.learning.allWorkspaces': 'Todos os projetos autorizados',
+  'eventInbox.learning.workspaceFilter': 'Filtrar por projeto',
+  'eventInbox.learning.mine': 'Explorar propostas',
+  'eventInbox.learning.minedNotice': 'Mineração concluída.',
+  'eventInbox.learning.proposalsTitle': 'Propostas de política',
+  'eventInbox.learning.proposalStatusFilter': 'Status da proposta',
+  'eventInbox.learning.status_all': 'Todos os status',
+  'eventInbox.learning.status_pending': 'Pendente',
+  'eventInbox.learning.status_accepted': 'Aceito',
+  'eventInbox.learning.status_dismissed': 'Rejeitado',
+  'eventInbox.learning.status_snoozed': 'Adiado',
+  'eventInbox.learning.status_superseded': 'Substituído',
+  'eventInbox.learning.status_rolled_back': 'Desfeito',
+  'eventInbox.learning.kind_create_policy': 'Nova política',
+  'eventInbox.learning.kind_tighten_policy': 'Apertar política',
+  'eventInbox.learning.kind_update_policy': 'Atualizar política',
+  'eventInbox.learning.kind_experience_candidate': 'Experiência de candidato',
+  'eventInbox.learning.emptyProposals':
+    'Nenhuma proposta corresponde a este filtro.',
+  'eventInbox.learning.support': 'Apoio',
+  'eventInbox.learning.agreement': 'Concordância',
+  'eventInbox.learning.contradictions': 'Contradições',
+  'eventInbox.learning.falsePositiveWarning': 'Risco de falso positivo',
+  'eventInbox.learning.evidenceEpisodes': 'Episódios de evidência',
+  'eventInbox.learning.replaySummary': 'Reprodução S11 congelada',
+  'eventInbox.learning.runReplay': 'Executar reprodução S11',
+  'eventInbox.learning.samplesLabel': 'Amostras',
+  'eventInbox.learning.matchedLabel': 'Correspondidos',
+  'eventInbox.learning.humanDelta': 'Delta humano',
+  'eventInbox.learning.callsSaved': 'Ligações salvas',
+  'eventInbox.learning.modeShifts': 'Mudanças de modo',
+  'eventInbox.learning.corpusDigest': 'Digesto de corpus',
+  'eventInbox.learning.verdict_agree': 'Concordar',
+  'eventInbox.learning.verdict_disagree': 'Discordar',
+  'eventInbox.learning.verdict_false_positive': 'Falso positivo',
+  'eventInbox.learning.verdict_conflict': 'Conflito',
+  'eventInbox.learning.verdict_unmatched': 'Sem correspondência',
+  'eventInbox.learning.accept': 'Aceitar',
+  'eventInbox.learning.editAccept': 'Editar e aceitar',
+  'eventInbox.learning.confirmEdited': 'Confirmar política editada',
+  'eventInbox.learning.cancelEdit': 'Cancelar',
+  'eventInbox.learning.repairPoolMembers':
+    'Corrija, em Configurações, os membros indisponíveis do pool antes de alterar as políticas.',
+  'eventInbox.learning.repairModelsForPolicy':
+    'Restaurar modelos indisponíveis nas Configurações antes de aplicar alterações de política.',
+  'eventInbox.learning.policyModeBlocked':
+    'Este modo de política excede o modo global salvo. Aumente o modo global nas Configurações antes de aplicar.',
+  'eventInbox.learning.dismiss': 'Rejeitar',
+  'eventInbox.learning.snooze': 'Adiar',
+  'eventInbox.learning.snoozeDays': 'Dias de adiamento',
+  'eventInbox.learning.rollback': 'Desfazer',
+  'eventInbox.learning.proposalAccepted': 'Proposta aceita.',
+  'eventInbox.learning.proposalDismissed': 'Proposta rejeitada.',
+  'eventInbox.learning.proposalSnoozed': 'Proposta pausada.',
+  'eventInbox.learning.proposalRolledBack':
+    'Proposta revertida para a política anterior.',
+  'eventInbox.learning.experienceTitle': 'Conhecimento de experiência',
+  'eventInbox.learning.experienceStatusFilter': 'Status da experiência',
+  'eventInbox.learning.exp_active': 'Ativo',
+  'eventInbox.learning.exp_stale': 'Desatualizado',
+  'eventInbox.learning.exp_disabled': 'Desativado',
+  'eventInbox.learning.addExperience': 'Adicionar experiência',
+  'eventInbox.learning.skillDraft': 'Prévia do rascunho do SKILL.md',
+  'eventInbox.learning.skillDraftBlocked':
+    'Rascunho indisponível. Verifique os IDs de evidência ou textos sensíveis.',
+  'eventInbox.learning.downloadSkill': 'Baixar rascunho (não instalado)',
+  'eventInbox.learning.installSkill': 'Instalar no espaço de trabalho',
+  'eventInbox.learning.reinstallSkill': 'Atualizar skill instalada',
+  'eventInbox.learning.confirmInstallSkill': 'Confirmar instalação',
+  'eventInbox.learning.installSkillHint':
+    'Escreve um SKILL.md verificado pelo servidor neste espaço de trabalho sem conceder permissões extras.',
+  'eventInbox.learning.skillInstalled': 'Instalada',
+  'eventInbox.learning.skillOutdated': 'Rascunho atualizado',
+  'eventInbox.learning.skillDrifted': 'Modificado no disco',
+  'eventInbox.learning.skillExtraFiles': 'Arquivos não gerenciados encontrados',
+  'eventInbox.learning.skillDriftWarning':
+    'O SKILL.md foi modificado ou removido fora do Event Inbox. Confirme o rollback forçado somente se quiser descartar essas alterações.',
+  'eventInbox.learning.skillUnverifiedWarning':
+    'O SKILL.md é grande demais para verificação. Revise o arquivo manualmente antes de removê-lo.',
+  'eventInbox.learning.skillExtraFilesWarning':
+    'Existem arquivos não gerenciados ou links extras nesta pasta de habilidade. Remova-os manualmente para evitar perda de dados.',
+  'eventInbox.learning.uninstallSkill': 'Desinstalar / Reverter',
+  'eventInbox.learning.forceUninstallSkill': 'Reverter forçadamente',
+  'eventInbox.learning.confirmUninstallSkill': 'Confirmar desinstalação',
+  'eventInbox.learning.confirmForceUninstallSkill':
+    'Confirmar desfazer a reversão à força',
+  'eventInbox.learning.skillInstalledNotice':
+    'Habilidade instalada no espaço de trabalho.',
+  'eventInbox.learning.skillUninstalledNotice':
+    'Habilidade gerenciada desinstalada e revertida.',
+  'eventInbox.learning.skillActionFailed':
+    'Falha ao atualizar a habilidade no espaço de trabalho. Atualize e tente novamente.',
+  'eventInbox.learning.skillConflictError':
+    'A pasta de destino não é gerenciada pela Caixa e foi deixada intacta.',
+  'eventInbox.learning.skillStaleDraftError':
+    'Rascunho da habilidade alterado desde a prévia. Atualize e revise antes de instalar.',
+  'eventInbox.learning.managedSkillsTitle':
+    'Outras habilidades da Caixa instaladas',
+  'eventInbox.learning.skillSourceInactive': 'Experiência da fonte desativada',
+  'eventInbox.learning.skillSourceOrphaned': 'Experiência da fonte removida',
+  'eventInbox.learning.skillServerBlocked':
+    'Instalação bloqueada pelo servidor: o rascunho contém IDs de evidência ou texto sensível.',
+  'eventInbox.learning.editExperience': 'Editar',
+  'eventInbox.learning.saveExperience': 'Salvar experiência',
+  'eventInbox.learning.deleteExperience': 'Excluir',
+  'eventInbox.learning.confirmDeleteExperience': 'Confirmar exclusão',
+  'eventInbox.learning.markActive': 'Ativa',
+  'eventInbox.learning.markStale': 'Desatualizado',
+  'eventInbox.learning.markDisabled': 'Desativar',
+  'eventInbox.learning.expTitle': 'Título',
+  'eventInbox.learning.expGuidance': 'Orientação',
+  'eventInbox.learning.emptyExperience':
+    'Nenhuma entrada de experiência registrada ainda.',
+  'eventInbox.learning.experienceSaved': 'Entrada de experiência salva.',
+  'eventInbox.learning.experienceDeleted': 'Entrada de experiência excluída.',
+  'eventInbox.learning.experienceChanged':
+    'Esta entrada foi alterada no servidor. Cancelar e reabrir o formulário para editar a versão mais recente.',
+  'eventInbox.learning.backfillTitle':
+    'Reprocessamento retroativo do histórico e amostras',
+  'eventInbox.learning.backfillTrigger': 'Retroagir histórico',
+  'eventInbox.learning.backfillDays': 'Desde quantos dias (1–90)',
+  'eventInbox.learning.backfillMaxSessions': 'Máximo de sessões (1–200)',
+  'eventInbox.learning.backfillSummary': 'Retroagimento concluído',
+  'eventInbox.learning.clearEpisodes': 'Limpar amostras',
+  'eventInbox.learning.confirmClear': 'Confirmar limpeza',
+  'eventInbox.learning.clearScope': 'Limpar escopo',
+  'eventInbox.learning.clearedNotice': 'Amostras removidas',
+  'eventInbox.learning.recentEpisodes': 'Episódios recentes',
+  'eventInbox.learning.emptyEpisodes': 'Ainda não há episódios registrados.',
+  'eventInbox.learning.loadMoreEpisodes': 'Carregar mais episódios',
+  'eventInbox.learning.conflict':
+    'Configurações alteradas em outro lugar (409). Estado atualizado — revise antes de tentar novamente.',
+  'eventInbox.learning.forbidden':
+    'Ação rejeitada pela autorização do espaço de trabalho ou pela política de não escalonamento (403).',
+  'eventInbox.learning.failed':
+    'Solicitação de aprendizado falhou. Atualize e tente novamente.',
+  'eventInbox.learning.manageLabel': 'Gerenciar políticas e aprendizado',
+  'eventInbox.learning.managePlaceholder':
+    'Pergunte por que uma regra foi acionada ou proponha uma alteração de política…',
+  'eventInbox.learning.manageSend': 'Enviar',
+  'eventInbox.learning.manageAnswerTitle': 'Explicação somente para leitura',
+  'eventInbox.learning.manageCitations': 'Citações',
+  'eventInbox.learning.manageProposalTitle': 'Confirmar alteração de política',
+  'eventInbox.learning.manageApply': 'Confirmar e aplicar',
+  'eventInbox.learning.manageApplied': 'Alteração aplicada.',
+  'eventInbox.learning.manageClose': 'Fechar',
+  'eventInbox.learning.manageExpires': 'Vence em',
+  'eventInbox.learning.op_patch_mode': 'Alterar modo',
+  'eventInbox.learning.op_upsert_policy': 'Criar ou atualizar política',
+  'eventInbox.learning.op_disable_policy': 'Desativar política',
+  'eventInbox.learning.op_rollback_policy': 'Reverter política',
+  'eventInbox.learning.op_update_experience': 'Atualizar experiência',
+  'eventInbox.learning.op_apply_proposal': 'Aplicar proposta',
+  'eventInbox.learning.op_dismiss_proposal': 'Rejeitar proposta',
+  'eventInbox.learning.obsTitle': 'Ver sugestões e uso',
+  'eventInbox.learning.obsRefresh': 'Atualizar observações',
+  'eventInbox.learning.obsLoading': 'Carregando observações…',
+  'eventInbox.learning.obsDisabled':
+    'Ative o aprendizado de comportamento nas Configurações para manter as sugestões do modo Observar e o uso de tokens. Desativar o aprendizado apaga as observações salvas.',
+  'eventInbox.learning.obsModeOff':
+    'O modo Agente de Caixa está desativado no momento (ou pausado por modelos indisponíveis). Alterne para o modo Observar para registrar novas sugestões; as observações salvas são apagadas enquanto estiver desativado.',
+  'eventInbox.learning.obsUnsupported':
+    'Este daemon ainda não suporta consultas de observação persistidas. Atualize o daemon e recarregue.',
+  'eventInbox.learning.obsForbidden':
+    'A consulta de observação foi rejeitada porque o projeto selecionado não está autorizado.',
+  'eventInbox.learning.obsFailed':
+    'Falha ao carregar observações. Tente novamente para verificar.',
+  'eventInbox.learning.obsRetry': 'Tentar novamente',
+  'eventInbox.learning.obsEmptyAll':
+    'Ainda não há sugestões do modo Observar nos projetos autorizados. Ative o modo Observar para ver aqui as sugestões diárias de triagem e o uso de tokens.',
+  'eventInbox.learning.obsEmptyWorkspace':
+    'Ainda não há sugestões do modo Observar para o projeto selecionado.',
+  'eventInbox.learning.obsTotalSuggestions': 'Sugestões',
+  'eventInbox.learning.obsWithUsage': 'Com uso',
+  'eventInbox.learning.obsInputTokens': 'Tokens de entrada',
+  'eventInbox.learning.obsOutputTokens': 'Tokens de saída',
+  'eventInbox.learning.obsCacheRead': 'Leitura em cache',
+  'eventInbox.learning.obsCacheCreation': 'Gravação de cache',
+  'eventInbox.learning.obsTokenNote':
+    'Os tokens de entrada incluem as contagens de leitura e gravação de cache. Nenhum custo nem esforço de raciocínio é estimado.',
+  'eventInbox.learning.obsByAction': 'Por ação sugerida',
+  'eventInbox.learning.obsBySignal': 'Por sinal de PR',
+  'eventInbox.learning.obsByModel': 'Por modelo e tokens',
+  'eventInbox.learning.obsConfiguredModel': 'Configurado',
+  'eventInbox.learning.obsResponseModel': 'Resposta',
+  'eventInbox.learning.obsModelUnreported': 'Não informado',
+  'eventInbox.learning.obsCalls': 'Chamadas',
+  'eventInbox.learning.obsRecentTitle': 'Observações recentes',
+  'eventInbox.learning.obsNoUsage': 'Uso não relatado',
+  'eventInbox.learning.obsLoadMore': 'Carregar mais observações',
+  'eventInbox.learning.obsAction_defer': 'Adiar',
+  'eventInbox.learning.obsAction_escalate_human': 'Escalar para humano',
+  'eventInbox.learning.obsAction_dismiss_event': 'Desconsiderar evento',
+  'eventInbox.learning.obsAction_complete_case': 'Concluir caso',
+  'eventInbox.learning.obsAction_dispatch_playbook': 'Playbook de envio',
+  'eventInbox.learning.obsAction_resume_session': 'Retomar sessão',
+  'eventInbox.learning.obsAction_archive_session': 'Arquivar sessão',
+  'eventInbox.learning.obsAction_create_session': 'Criar sessão',
+  'eventInbox.home.decisions': 'Precisa da minha decisão',
+  'eventInbox.home.processing': 'Em andamento',
+  'eventInbox.home.events': 'Todos os eventos',
+  'eventInbox.home.filters': 'Filtros',
+  'eventInbox.home.reset': 'Limpar filtros',
+  'eventInbox.home.empty': 'Nenhum caso nesta visão',
+  'eventInbox.home.attention': 'Precisa de atenção humana',
+  'eventInbox.home.watches': 'Decisões de monitoramento de PRs',
+  'eventInbox.home.loadFailed': 'Não foi possível carregar as decisões.',
+  'eventInbox.home.unavailable': 'As decisões não estão disponíveis.',
+  'eventInbox.decision.workspace': 'Espaço de trabalho',
+  'eventInbox.decision.related': 'Sessão relacionada',
+  'eventInbox.decision.policies': 'Políticas',
+  'eventInbox.decision.playbook': 'Playbook',
+  'eventInbox.decision.action': 'Ação proposta',
+  'eventInbox.decision.reason': 'Motivo',
+  'eventInbox.decision.outcome': 'Resultado esperado',
+  'eventInbox.decision.create_session': 'Criar uma nova sessão',
+  'eventInbox.decision.resume_session': 'Retomar sessão',
+  'eventInbox.decision.complete_case': 'Marcar caso como concluído',
+  'eventInbox.decision.dismiss_event': 'Desconsiderar evento',
+  'eventInbox.decision.rejected':
+    'Proposta rejeitada. Redirecionar para replanejar ou cancelar o caso.',
+  'eventInbox.decision.diagnosisReady':
+    'Diagnóstico de leitura concluído. Nenhuma correção foi aplicada.',
+  'eventInbox.decision.readOnlyDispatch':
+    'Diagnóstico de PR em modo de leitura. Esta ação não aplicará correção.',
+  'eventInbox.decision.unavailable': 'Nenhuma proposta atual para decidir.',
+  'eventInbox.decision.approval':
+    'A aprovação coloca esta ação na fila para uma nova avaliação antes da execução.',
+  'eventInbox.decision.alternatives':
+    'Rejeitar mantém o caso aberto. Adiá-lo o pausa sem lembrete. Cancelar o fecha.',
+  'eventInbox.progress.proposed': 'Proposta aguardando decisão',
+  'eventInbox.progress.updated': 'Atualizado',
+  'eventInbox.progress.created': 'Criado',
+  'eventInbox.progress.handler': 'Aceito pela sessão',
+  'eventInbox.progress.unknown':
+    'Entrega incerta. Verifique a sessão antes de agir.',
+  'eventInbox.progress.receipt': 'Entrega confirmada',
+  'eventInbox.progress.notDelivered': 'Não entregue',
+  'eventInbox.progress.dispatchFailed': 'Envio falhou',
+  'eventInbox.wake.later': 'Lembre mais tarde',
+  'eventInbox.wake.change': 'Mudar lembrete',
+  'eventInbox.wake.wakeNow': 'Despertar agora',
+  'eventInbox.wake.in30m': 'Em 30 min',
+  'eventInbox.wake.in2h': 'Em 2 horas',
+  'eventInbox.wake.tomorrowMorning': 'Amanhã de manhã',
+  'eventInbox.wake.sessionIdle': 'Quando a sessão estiver ociosa',
+  'eventInbox.wake.nextUpdate': 'Na próxima atualização',
+  'eventInbox.wake.customLabel': 'Hora personalizada (até 30 dias)',
+  'eventInbox.wake.customApply': 'Definir lembrete',
+  'eventInbox.wake.customInvalid': 'Escolha um horário futuro em até 30 dias.',
+  'eventInbox.wake.activeUntil': 'Adiado até',
+  'eventInbox.wake.activeSessionIdle': 'Aguardando a sessão ficar inativa',
+  'eventInbox.wake.activeCaseUpdated': 'Aguardando a próxima atualização',
+  'eventInbox.wake.earlyWakeNote':
+    'Apenas lembrete local. Acorda cedo se o caso mudar.',
+  'eventInbox.wake.snoozedSection': 'Adiado localmente',
+  'eventInbox.ask.title': 'Perguntar à IA',
+  'eventInbox.ask.subtitle':
+    'Análise de caixa de entrada somente leitura. Nada é enviado até você pedir.',
+  'eventInbox.ask.scopeLabel': 'Escopo de contexto',
+  'eventInbox.ask.scopeAll': 'Todos os eventos',
+  'eventInbox.ask.scopeView': 'Visualização atual',
+  'eventInbox.ask.scopeSelected': 'Item selecionado',
+  'eventInbox.ask.noSelectionHint':
+    'Selecione um caso ou evento para restringir ao item selecionado.',
+  'eventInbox.ask.promptsLabel': 'Perguntas sugeridas',
+  'eventInbox.ask.promptPriority': 'O que precisa da minha atenção primeiro?',
+  'eventInbox.ask.promptBlockers': 'Resuma os bloqueios e riscos atuais',
+  'eventInbox.ask.promptPrs':
+    'Quais PRs estão falhando ou prontos para mesclar?',
+  'eventInbox.ask.promptCleanup': 'O que é seguro limpar ou adiar?',
+  'eventInbox.ask.placeholder':
+    'Pergunte sobre esses itens da caixa de entrada…',
+  'eventInbox.ask.submit': 'Perguntar',
+  'eventInbox.ask.stop': 'Parar',
+  'eventInbox.ask.noModels': 'Nenhum modelo de assistente está disponível.',
+  'eventInbox.ask.emptyHint':
+    'Escolha um escopo e faça uma pergunta, ou selecione um prompt sugerido acima. Nenhuma solicitação de modelo será executada até que você envie.',
+  'eventInbox.ask.answerTitle': 'Resposta',
+  'eventInbox.ask.actionsTitle': 'Ações sugeridas (somente leitura)',
+  'eventInbox.ask.actionsNotice':
+    'A IA nunca executa ações nem modifica casos. Abra a visão Manual para revisar e aprovar ações executáveis.',
+  'eventInbox.ask.actionsReadOnlyOnly':
+    'Somente recomendações de leitura; nenhuma ação executável foi proposta.',
+  'eventInbox.ask.openManual': 'Revisar no Manual',
+  'eventInbox.ask.inspectEvent': 'Inspecionar evento',
+  'eventInbox.ask.notice':
+    'Somente leitura. O escopo se concentra apenas na sua pergunta; ao enviar, resumos de eventos de todos os espaços de trabalho autorizados podem ser enviados ao modelo selecionado.',
+  'eventInbox.briefing.region': 'Resumo da caixa de entrada',
+  'eventInbox.briefing.newCases': (v) => {
+    const count = Number(v?.['count'] ?? 0);
+    return `${count} novos ${count === 1 ? 'decisão' : 'decisões'}`;
+  },
+  'eventInbox.briefing.activeCount': (v) => `${v?.['count'] ?? 0} em andamento`,
+  'eventInbox.briefing.manualCount': (v) =>
+    `${v?.['count'] ?? 0} precisando de atenção`,
+  'eventInbox.briefing.more': (v) => `+${v?.['count'] ?? 0} mais`,
+  'eventInbox.briefing.dismiss': 'Rejeitar',
+  'eventInbox.preference.region': 'Processando sugestão de preferência',
+  'eventInbox.preference.summary': (v) =>
+    `Aprovado ${v?.['count'] ?? 0}× · ${v?.['event'] ?? ''} → ${v?.['action'] ?? ''}`,
+  'eventInbox.preference.reviewDraft': 'Revisar rascunho',
+  'eventInbox.preference.notNow': 'Mais tarde',
+  'eventInbox.preference.action.dispatch_playbook': 'Executar playbook',
+  'eventInbox.preference.action.create_session': 'Criar sessão',
+  'eventInbox.preference.action.dismiss_event': 'Rejeitar evento',
+  'eventInbox.preference.event.permission_requested':
+    'Solicitação de permissão',
+  'eventInbox.preference.event.question_asked': 'Pergunta feita',
+  'eventInbox.preference.event.turn_errored': 'Turno falhou',
+  'eventInbox.preference.event.sub_session_failed': 'Subsessão falhou',
+  'eventInbox.preference.event.turn_completed': 'Turno concluído',
+  'eventInbox.preference.event.sub_session_completed': 'Subsessão concluída',
+  'eventInbox.preference.event.pr_attention': 'Atenção PR',
+  'eventInbox.preference.event.pr_ready_to_merge': 'PR pronto para mesclar',
+  'eventInbox.preference.event.pr_merged_cleanup': 'Limpeza de PR mesclado',
+  'eventInbox.preference.event.daemon_issue': 'Alerta do daemon',
+  'eventInbox.preference.signal.conflict': 'Conflito de merge',
+  'eventInbox.preference.signal.failingCi': 'CI falhando',
+  'eventInbox.preference.signal.changesRequested': 'Alterações solicitadas',
+  'eventInbox.preference.signal.unresolvedThreads': 'Threads não resolvidas',
+  'eventInbox.preference.signal.behind': 'Branch atrasada',
+  'eventInbox.preference.signal.mergeReady': 'Pronto para merge',
+  'eventInbox.preference.signal.merged': 'Merge concluído',
+  'eventInbox.outcome.region': 'Resultado do caso',
+  'eventInbox.outcome.badge.ok': 'Verificado',
+  'eventInbox.outcome.badge.info': 'Registrado',
+  'eventInbox.outcome.badge.warning': 'Atenção',
+  'eventInbox.outcome.badge.error': 'Anomalia',
+  'eventInbox.outcome.title.verified_completed': 'Concluído e verificado',
+  'eventInbox.outcome.title.completed_unverified':
+    'Concluído sem etapa de verificação',
+  'eventInbox.outcome.title.cancelled': 'Caso cancelado',
+  'eventInbox.outcome.title.readonly_diagnosed':
+    'Diagnóstico pronto (somente leitura)',
+  'eventInbox.outcome.title.delivery_uncertain': 'Resultado de entrega incerto',
+  'eventInbox.outcome.title.dispatch_failed': 'Envio falhou',
+  'eventInbox.outcome.title.not_delivered': 'Não entregue à sessão',
+  'eventInbox.outcome.title.needs_attention_retry':
+    'Tentativas repetidas precisam de atenção',
+  'eventInbox.outcome.title.in_progress':
+    'Em andamento após tentativas repetidas',
+  'eventInbox.outcome.summary.verified_completed':
+    'A conclusão registrada é sustentada por verificação ou encerramento direto do caso.',
+  'eventInbox.outcome.summary.completed_unverified':
+    'O caso foi concluído sem uma etapa de verificação no histórico. Confira o resultado antes de considerá-lo resolvido.',
+  'eventInbox.outcome.summary.cancelled':
+    'Este caso foi cancelado sem aviso de entrega pendente.',
+  'eventInbox.outcome.summary.readonly_diagnosed':
+    'Inspeção concluída em modo somente leitura, sem edições ou correções aplicadas. Revise as conclusões antes de tomar uma ação.',
+  'eventInbox.outcome.summary.delivery_uncertain':
+    'Um envio anterior não teve confirmação de recebimento. Verifique o status e inspecione a sessão antes de tomar novas ações.',
+  'eventInbox.outcome.summary.delivery_uncertain_cancelled':
+    'O caso foi cancelado, mas um envio anterior ainda não teve confirmação de recebimento. Verifique a sessão antes de agir.',
+  'eventInbox.outcome.summary.dispatch_failed':
+    'O daemon confirmou que o envio falhou e não foi concluído. Verifique o status antes de decidir os próximos passos.',
+  'eventInbox.outcome.summary.not_delivered':
+    'O envio não chegou à sessão de destino. Revise o histórico ou verifique o status antes de decidir os próximos passos.',
+  'eventInbox.outcome.summary.needs_attention_retry':
+    'Várias tentativas não resolveram este caso. Inspecione o histórico e decida como prosseguir.',
+  'eventInbox.outcome.summary.in_progress':
+    'O caso ainda está ativo após várias tentativas. Verifique o status para confirmar o progresso.',
+  'eventInbox.outcome.handler': 'Tratado pela sessão',
+  'eventInbox.outcome.duration': 'Decorrido',
+  'eventInbox.outcome.attempts': 'Tentativas',
+  'eventInbox.outcome.recheck': 'Verificar status novamente',
+  'eventInbox.outcome.openSession': 'Abrir sessão',
+  'eventInbox.number.title': 'Eventos numerados',
+  'eventInbox.number.link': 'Copiar link',
+  'eventInbox.number.copy': 'Copiar número',
+  'eventInbox.number.unavailable':
+    'Nenhum registro correspondente ou numeração indisponível.',
+  'eventInbox.number.loadFailed':
+    'Não foi possível carregar os registros de eventos.',
+  'eventInbox.number.readOnly': 'Registro de evento · Somente leitura',
 };

@@ -28,6 +28,21 @@ export const dataInputMessages: Record<WebShellLanguage, DataInputMessages> = {
     large: 'Files too large to attach can go in the workspace.',
     split: 'Split files that exceed the limit.',
   },
+  'pt-BR': {
+    title: 'Cole células de planilha',
+    preview: (r, c) => `${r} linhas × ${c} colunas · Prévia`,
+    table: 'Anexar tabela (.tsv)',
+    text: 'Colar como texto',
+    fold: 'Anexar texto (.txt)',
+    attach:
+      'Mensagem: até 8 MiB por arquivo. Gerenciado: apenas arquivos de texto UTF-8, 8 MiB por mensagem codificada.',
+    upload: (limit) =>
+      `Espaço de trabalho: salve o arquivo e insira uma referência (até ${limit}).`,
+    excel: 'Para Excel, cole células ou exporte CSV/TSV UTF-8.',
+    large:
+      'Arquivos grandes demais para anexar podem ir no espaço de trabalho.',
+    split: 'Divida arquivos que excedam o limite.',
+  },
   'zh-CN': {
     title: '粘贴表格数据',
     preview: (r, c) => `${r} 行 × ${c} 列 · 预览`,

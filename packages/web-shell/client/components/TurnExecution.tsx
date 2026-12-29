@@ -406,14 +406,14 @@ const SHORT_ACTION_LABELS: Record<
     otherTools: 'その他',
   },
   'pt-BR': {
-    editedFiles: 'Edições',
-    ranCommands: 'Comandos',
-    readFiles: 'Leituras',
-    searched: 'Pesquisas',
-    ranAgents: 'Agentes',
-    updatedTodos: 'Atualizações de tarefas',
-    askedQuestions: 'Perguntas',
-    otherTools: 'Outras chamadas',
+    editedFiles: ['editar', 'edições'],
+    ranCommands: ['comando', 'comandos'],
+    readFiles: ['ler', 'leituras'],
+    searched: ['buscar', 'buscas'],
+    ranAgents: ['agente', 'agentes'],
+    updatedTodos: ['atualização da tarefa', 'atualizações da tarefa'],
+    askedQuestions: ['pergunta', 'perguntas'],
+    otherTools: ['outra chamada', 'outras chamadas'],
   },
 };
 

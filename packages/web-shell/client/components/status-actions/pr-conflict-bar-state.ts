@@ -72,6 +72,17 @@ const CONFLICT_BAR_COPY: Record<WebShellLanguage, ConflictBarLocaleCopy> = {
     shallow: 'shallow',
     resolving: 'Resolving…',
   },
+  'pt-BR': {
+    files: (count, truncated) =>
+      truncated
+        ? `${count} arquivos`
+        : count === 1
+          ? '1 arquivo'
+          : `${count} arquivos`,
+    behind: (count) => `${count} atrás`,
+    shallow: 'raso',
+    resolving: 'Resolvendo…',
+  },
   'zh-CN': {
     files: (count, truncated) => `${count}${truncated ? '+' : ''} 文件`,
     behind: (count) => `落后 ${count}`,
