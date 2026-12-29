@@ -54,6 +54,30 @@ const ja = {
 
 export const watchDiagnostics: Record<WebShellLanguage, typeof en> = {
   en,
+  'pt-BR': {
+    summaryPrefix: 'Motor de monitoramento:',
+    pending: '{count} pendentes',
+    checksPending: '{count} aguardando verificação',
+    files: '{count} problema(s) no arquivo de estado',
+    unavailable: 'loja de observação indisponível',
+    truncated: 'resultados truncados',
+    detailsLabel: 'Diagnósticos do motor de observação',
+    observedAt: 'Observado em {time}',
+    detailObservedAt: 'Visualizar tudo em {time}',
+    checksUnconfirmed: 'verificações não confirmadas',
+    checksAwaitedSince: 'aguardando desde {time}',
+    pendingSummary: '{count} pendentes: {kinds}',
+    pendingSummaryNoKinds: '{count} pendentes',
+    ended: 'watch encerrado',
+    badgePending: 'Eventos de watch pendentes: {count}',
+    badgeChecks: 'Verificações de watch não confirmadas',
+    unavailableDetail:
+      'O daemon não conseguiu listar o diretório do estado do watch do PR.',
+    filesDetail:
+      '{count} arquivo(s) de estado de watch não são legíveis ou inválidos.',
+    truncatedDetail:
+      'Apenas os primeiros arquivos de estado do watch foram varridos; os diagnósticos estão truncados.',
+  },
   'zh-CN': {
     summaryPrefix: '监视诊断：',
     pending: '{count} 个待处理事件',

@@ -45,6 +45,14 @@ const JA_COPY: FallbackCopy = {
 
 const COPY: Record<WebShellLanguage, FallbackCopy> = {
   en: EN_COPY,
+  'pt-BR': {
+    title: 'Algo deu errado',
+    body: 'Um erro inesperado ocorreu e este conteúdo não pôde ser exibido.',
+    managedMount:
+      'Informe managedAgentProvider ou baseUrl para carregar o recurso de Agentes Gerenciados.',
+    retry: 'Tentar novamente',
+    reload: 'Recarregar página',
+  },
   'zh-TW': {
     title: '出了點問題',
     body: '發生意外錯誤，無法顯示此內容。',

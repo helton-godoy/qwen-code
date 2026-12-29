@@ -70,6 +70,18 @@ const COPY: Record<WebShellLanguage, PromptLinkCopy> = {
     errorExhausted: 'This shared prompt link has already been used.',
     errorUnavailable: 'Unable to load this shared prompt link.',
   },
+  'pt-BR': {
+    title: 'Revisar prompt vinculado',
+    draftWarning:
+      'Texto não confiável de um link. Revise-o antes de adicioná-lo ao rascunho; nada é enviado automaticamente.',
+    replaceWarning:
+      'Texto não confiável de um link. Confirmar substitui seu rascunho atual sem enviá-lo.',
+    hiddenWarning: 'Potencialmente malicioso. Caracteres ocultos removidos:',
+    apply: 'Usar como rascunho',
+    cancel: 'Cancelar',
+    close: 'Fechar',
+    invalid: 'Prompt, comando inválido ou com mais de 8.000 caracteres.',
+  },
   'zh-CN': {
     title: '检查链接提示词',
     draftWarning: '外部链接文本不可信。请先阅读再填入草稿，不会自动发送。',

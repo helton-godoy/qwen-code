@@ -427,7 +427,9 @@ export function RemoteAccessSettingsCard() {
               {t('common.copy')}
             </Button>
           </div>
-          <Label htmlFor="remote-access-token">Bearer token</Label>
+          <Label htmlFor="remote-access-token">
+            {t('channels.editor.field.genericWebhook.bearerToken')}
+          </Label>
           <Input
             id="remote-access-token"
             readOnly

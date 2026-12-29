@@ -56,6 +56,18 @@ type StatusMessages = typeof en;
 
 export const statusMessages = {
   en,
+  'pt-BR': {
+    title: 'Do status da sessão',
+    dismiss: 'Desconsiderar sugestões de status',
+    review: 'Ver avaliações não resolvidas',
+    checks: 'Ver verificações falhas',
+    conflict: 'Ver conflito de merge',
+    git: 'Ver conflitos locais',
+    failed: 'Ver subtarefas falhas',
+    draft: 'Inserir rascunho: resumir resultados',
+    prompt:
+      'Resuma as subtarefas concluídas e sinalize quaisquer problemas pendentes.',
+  },
   'zh-CN': {
     title: '来自会话状态',
     dismiss: '关闭状态建议',

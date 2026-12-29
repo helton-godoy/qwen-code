@@ -53,6 +53,28 @@ const ja = {
 
 export const watchActivity: Record<WebShellLanguage, typeof en> = {
   en,
+  'pt-BR': {
+    title: 'Atividade recente',
+    lastFix: 'Última correção',
+    labels: {
+      scheduled: 'Monitoramento agendado',
+      resumed: 'Monitoramento reagendado',
+      stopped: 'Parada',
+      ciFailed: 'Falha no CI detectada',
+      review: 'Nova revisão ou comentário',
+      fixStarted: 'Tentativa de correção iniciada',
+      completed: 'Agente de correção concluído',
+      failed: 'Agente de correção falhou',
+      cancelled: 'Correção cancelada',
+      abandoned: 'Batimento cardíaco expirado ou inválido',
+      lostSnapshot: 'Corrigir bloqueado: snapshot ausente',
+      unclaimed: 'Corrigir abandonado antes da atribuição',
+      pushed: 'Alterações enviadas',
+      needsHuman: 'Decisão humana solicitada',
+      merged: 'PR mesclado',
+      closed: 'PR fechado',
+    },
+  },
   'zh-CN': {
     title: '最近活动',
     lastFix: '最近修复',

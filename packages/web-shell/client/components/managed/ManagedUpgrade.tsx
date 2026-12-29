@@ -24,6 +24,18 @@ const messages = {
       'Upgrade failed. An administrator must recover the deployment manually.',
     success: 'Upgrade complete. Refresh the page.',
   },
+  'pt-BR': {
+    title: 'Atualização gerenciada',
+    warning:
+      'A atualização interrompe todo este gerenciamento de implantação para todos os usuários. Confirme uma janela de manutenção antes de continuar.',
+    apply: 'Confirmar parada e atualização',
+    waiting: 'Aguardando o status da atualização…',
+    unknown:
+      'Atualização não confirmada. Verifique o status antes de tentar novamente.',
+    failed:
+      'Falha na atualização. Um administrador deve recuperar a implantação manualmente.',
+    success: 'Atualização concluída. Atualize a página.',
+  },
   'zh-CN': {
     title: 'Managed 升级',
     warning:
@@ -82,6 +94,7 @@ const messages = {
 
 const discoveryError = {
   en: 'Unable to check for updates.',
+  'pt-BR': 'Não foi possível verificar atualizações.',
   'zh-CN': '无法检查更新。',
   'zh-TW': '無法檢查更新。',
   ru: 'Не удалось проверить обновления.',

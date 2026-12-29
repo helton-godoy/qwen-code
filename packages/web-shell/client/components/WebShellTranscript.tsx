@@ -90,6 +90,12 @@ export interface WebShellTranscriptProps {
     | 'ru-ru'
     | 'ar'
     | 'ar-sa'
+    | 'pt'
+    | 'pt-BR'
+    | 'pt-br'
+    | 'pt_BR'
+    | 'pt-PT'
+    | 'pt-pt'
     | 'ja'
     | 'ja-jp';
   className?: string;

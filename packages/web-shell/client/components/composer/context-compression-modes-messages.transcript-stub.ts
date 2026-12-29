@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+export const MAX_COMPRESS_INSTRUCTIONS_CHARS = 2000;
 export const CONTEXT_COMPRESSION_MODES_MESSAGES_EN = {};
 export const CONTEXT_COMPRESSION_MODES_MESSAGES_ZH = {};
 export const CONTEXT_COMPRESSION_MODES_MESSAGES_ZH_TW = {};

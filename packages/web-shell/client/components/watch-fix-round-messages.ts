@@ -316,6 +316,54 @@ export const WATCH_FIX_ROUND_MESSAGES: Record<
   WatchFixRoundMessages
 > = {
   en,
+  'pt-BR': {
+    stageShort: {
+      sync: 'Sincronizar',
+      fix: 'Corrigir',
+      publish: 'Publicar',
+      watch: 'Monitorar',
+    },
+    stageActive: {
+      sync: 'Sincronizando e verificando…',
+      fix: 'Corrigindo e verificando…',
+      publish: 'Enviando e respondendo…',
+      watch: 'Atualizando monitoramento…',
+    },
+    expand: (count) =>
+      `Mostrar ${count} orquestração ${count === 1 ? 'ferramenta' : 'ferramentas'}`,
+    collapse: (count) =>
+      `Ocultar ${count} orquestração ${count === 1 ? 'ferramenta' : 'ferramentas'}`,
+    stepCount: (count) => `${count} ${count === 1 ? 'etapa' : 'etapas'}`,
+    prLabel: (pr) => `PR #${pr}`,
+    chip: (chip) => {
+      switch (chip.kind) {
+        case 'pushed':
+          return `empurrou ${chip.sha}`;
+        case 'threads_resolved':
+          return `${chip.count} ${chip.count === 1 ? 'fio' : 'fios'} resolvidos`;
+        case 'replied':
+          return chip.count > 0
+            ? `${chip.count} ${chip.count === 1 ? 'resposta' : 'respostas'} postados`
+            : 'respondeu';
+        case 'rerun_ci':
+          return chip.deferred ? 'executar CI novamente' : 'executar CI';
+        case 'needs_human':
+          return `${chip.count} precisa de humano`;
+        case 'watching':
+          return chip.everyMinutes !== undefined
+            ? `acompanhando · ${chip.everyMinutes}m`
+            : 'acompanhando';
+        case 'watch_stopped':
+          if (chip.state === 'merged') return 'fundido';
+          if (chip.state === 'closed') return 'fechado';
+          return 'observação parada';
+        case 'blocked':
+          return chip.reason ? `bloqueado: ${chip.reason}` : 'bloqueado';
+        case 'error':
+          return chip.reason ? `erro: ${chip.reason}` : 'falhou';
+      }
+    },
+  },
   'zh-CN': zhCN,
   'zh-TW': zhTW,
   ru,

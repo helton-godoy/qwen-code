@@ -221,6 +221,29 @@ const COPY: Record<WebShellLanguage, DaemonResourceCopy> = {
       `Lowest monitored disk headroom: ${formatDiskMeta(r, DISK_META_EN)} — open Daemon Status`,
     isolate: identity,
   },
+  'pt-BR': {
+    groupLabel: 'Folga de recursos do daemon',
+    loadShort: 'Carregar',
+    memoryShort: 'MEM',
+    diskShort: 'DSK',
+    memoryAlertHigh: (pct) => `Memória alta (${pct}%)`,
+    memoryAlertCritical: (pct) => `Memória crítica (${pct}%)`,
+    elevatedStripLabel: (summary) => `Recursos apertados · ${summary}`,
+    loadTooltip: (r) =>
+      `Admissão de carga: ${formatLoadMeta(r)} — abra os gráficos de Métricas`,
+    memoryTooltip: (r) => {
+      const scopeLabel =
+        r.scope === 'cgroup'
+          ? 'Container memory'
+          : r.scope === 'host'
+            ? 'Host memory'
+            : 'Daemon tree RSS';
+      return `${scopeLabel}: ${formatMemMeta(r, MEM_META_EN)} — abrir Status do Daemon`;
+    },
+    diskTooltip: (r) =>
+      `Espaço em disco monitorado mais baixo: ${formatDiskMeta(r, DISK_META_EN)} — abrir Status do Daemon`,
+    isolate: identity,
+  },
   'zh-CN': {
     groupLabel: 'Daemon 资源余量',
     loadShort: '负载',

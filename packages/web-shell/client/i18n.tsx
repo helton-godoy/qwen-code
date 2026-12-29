@@ -111,7 +111,7 @@ function actionCount(noun: string, verb = '', unit = noun): MessageValue {
   };
 }
 
-const EN: Messages = {
+export const EN: Messages = {
   "You've used up your weekly credits.{{reset}} You can wait or run /upgrade to get more credits.":
     (v) =>
       `You've used up your weekly credits.${v?.['reset'] ?? ''} You can wait or run /upgrade to get more credits.`,
@@ -6702,6 +6702,7 @@ const LANGUAGE_LABELS: Record<WebShellLanguage, string> = {
   'zh-TW': '繁體中文 [zh-TW]',
   ru: 'Русский [ru]',
   ar: 'العربية [ar]',
+  'pt-BR': 'Português (Brasil) [pt-BR]',
   ja: '日本語 [ja]',
 };
 
@@ -6749,6 +6750,10 @@ function isArabicTag(normalized: string): boolean {
   );
 }
 
+function isPortugueseTag(normalized: string): boolean {
+  return normalized === 'pt' || normalized.startsWith('pt-');
+}
+
 function isJapaneseTag(normalized: string): boolean {
   return (
     normalized === 'ja' ||
@@ -6774,6 +6779,9 @@ export function normalizeLanguage(
   }
   if (isArabicTag(normalized)) {
     return 'ar';
+  }
+  if (isPortugueseTag(normalized)) {
+    return 'pt-BR';
   }
   if (isJapaneseTag(normalized)) {
     return 'ja';
@@ -6822,6 +6830,12 @@ export function languageSettingToWebShellLanguage(
   }
   if (isArabicTag(normalized)) {
     return 'ar';
+  }
+  if (
+    isPortugueseTag(normalized) ||
+    ['portuguese', 'português', 'portugues'].includes(normalized)
+  ) {
+    return 'pt-BR';
   }
   if (isJapaneseTag(normalized)) {
     return 'ja';

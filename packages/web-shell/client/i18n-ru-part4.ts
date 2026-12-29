@@ -468,7 +468,7 @@ export const RU_PART4: Record<
   'language.changed': (v) => `Язык UI изменён на ${v?.language ?? ''}`,
   'language.current': (v) => `Текущий язык UI: ${v?.language ?? ''}`,
   'language.invalid':
-    'Недопустимый язык. Доступно: en, zh-CN, zh-TW, ru, ar, ja',
+    'Недопустимый язык. Доступно: en, zh-CN, zh-TW, ru, ar, ja, pt-BR',
   'language.options': 'Доступные варианты:',
   'language.set': 'Задать язык UI',
   'language.outputBusy':
@@ -478,7 +478,7 @@ export const RU_PART4: Record<
   'language.refreshFailed':
     'Язык UI сохранён, но не удалось применить его полностью.',
   'language.usage':
-    'Использование: /language ui [en|zh-CN|zh-TW|ru|ar|ja] [--project|--global] | output <language>',
+    'Использование: /language ui [en|zh-CN|zh-TW|ru|ar|ja|pt-BR] [--project|--global] | output <language>',
   'localCommand.noSession':
     'Пока нет активной сессии. Отправьте первое сообщение, прежде чем использовать эту команду.',
   'localCommand.diffNoWorkspace':

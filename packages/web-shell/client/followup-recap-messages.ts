@@ -17,6 +17,16 @@ export const followupRecapMessages = {
     managed:
       'Managed sessions do not offer automatic follow-up suggestions. You can type your next message in the composer.',
   },
+  'pt-BR': {
+    enabled:
+      'Sugira os próximos passos após o Daemon responder no escopo selecionado, independentemente do resumo. O envio normal envia apenas seu rascunho.',
+    count:
+      '1 (padrão): sugestão inline. 2–3: lista abaixo da resposta. Selecione uma sugestão para adicioná-la ao seu rascunho sem enviar. Uma vez pode sobrescrever essas configurações.',
+    inline: 'Próximo passo no compositor',
+    list: 'Próximos passos abaixo da resposta',
+    managed:
+      'As sessões gerenciadas não oferecem sugestões de acompanhamento automático. Você pode digitar sua próxima mensagem no compositor.',
+  },
   'zh-CN': {
     enabled:
       '在所选范围内，Daemon 回复后可提供下一步建议，与会话回顾独立。普通发送只提交草稿。',

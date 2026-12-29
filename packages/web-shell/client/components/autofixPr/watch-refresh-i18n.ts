@@ -39,6 +39,21 @@ const ja = {
 
 export const watchRefresh: Record<WebShellLanguage, typeof en> = {
   en,
+  'pt-BR': {
+    refresh: 'Atualizar',
+    refreshing: 'Atualizando…',
+    retry: 'Tentar novamente',
+    retrying: 'Tentando novamente…',
+    refreshAria: 'Atualizar lista de watch',
+    statusLoading: 'Carregando lista de watch…',
+    statusNeverSynced: 'Ainda não sincronizado',
+    statusSynced: 'Listar sincronizados {time}',
+    statusFailedWithLastSync:
+      'Falha ao atualizar: {error} · Última sincronização em {time}',
+    statusFailedNoSync: 'Falha ao atualizar: {error} · Nunca sincronizado',
+    scopeHint:
+      'Sincronização apenas da lista — atualizações de PR, verificações de watch e atividade da sessão são atualizadas separadamente.',
+  },
   'zh-CN': {
     refresh: '刷新',
     refreshing: '正在刷新…',

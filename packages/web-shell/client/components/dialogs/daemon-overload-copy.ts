@@ -135,6 +135,75 @@ const COPY: Record<WebShellLanguage, DaemonOverloadCopy> = {
       },
     },
   },
+  'pt-BR': {
+    cardTitle: 'Diagnóstico de sobrecarga do host',
+    impactNote:
+      'Novas sessões e restaurações de sessões frias estão suspensas enquanto o host estiver sobrecarregado; sessões já ativas continuam em execução.',
+    loadRatioLabel: 'Razão de carga do host',
+    eventLoopLagLabel: 'Atraso no loop de eventos (p99)',
+    sampledAtLabel: 'Última amostrada',
+    activityLabel: 'Sessões / Prompts / Fila',
+    runtimeRowLabel: 'Carregar admissão',
+    stateOverloaded: 'Sobrecarregado',
+    stateRecovering: 'Recuperando',
+    statePaused: 'Pausado',
+    stateHealthy: 'Saudável',
+    stateSampling: 'Amostragem…',
+    stateDisabled: 'Desativado',
+    copyButton: 'Copiar diagnósticos',
+    copiedButton: 'Copiado',
+    viewMetricsButton: 'Abrir gráficos de métricas',
+    slowRoutesTitle: 'Rotas lentas recentes (~60 s, top 5 por pico de carga)',
+    slowRoutesColRoute: 'Rota',
+    slowRoutesColCount: 'Reqs',
+    slowRoutesColSlow: 'Lento',
+    slowRoutesColMax: 'Máx',
+    slowRoutesColAvg: 'Média (todos)',
+    slowRoutesEmpty:
+      'Nenhuma rota HTTP lenta (>= 250 ms) registrada nos últimos ~60 s. A pressão pode vir do trabalho de CPU do host, de processos filhos do ACP ou de tarefas de segundo plano não-HTTP.',
+    slowRoutesUnavailable:
+      'A quebra de rotas lentas não foi relatada por este daemon (versão do daemon mais antiga ou métricas indisponíveis).',
+    thresholdsUnavailable: 'Os limites não foram relatados por este daemon',
+    orWord: 'ou',
+    reactiveHintLabel: 'Detalhe da última recusa',
+    pollHintLabel: 'Detalhe do status mais recente',
+    triggerRecover: (trigger, recover) =>
+      `Acionar ${trigger} · Recuperar ${recover}`,
+    sustainSuffix: (samples, seconds) =>
+      `sustentado por ${samples} ticks (~${seconds} s)`,
+    reasons: {
+      event_loop_lag: {
+        title: 'Congelamento do loop de eventos do daemon (event_loop_lag)',
+        explanation:
+          'A própria thread principal do daemon está sendo bloqueada por trabalho síncrono ou rajadas pesadas, empurrando a latência p99 do loop de eventos acima do limite de admissão, mesmo que a CPU do host pareça baixa.',
+        tip: 'Verifique a tabela de requisições lentas acima e os gráficos de Loop de Eventos / Latência HTTP na aba Métricas para identificar qual rota ou workspace está bloqueando o daemon.',
+      },
+      cpu_load: {
+        title: 'Pressão sustentada da CPU do host (cpu_load)',
+        explanation:
+          'A média de carga de 1 minuto por núcleo do host está acima do limite E o loop de eventos do daemon está com atraso de escalonamento.',
+        tip: 'Verifique os processos filhos ativos, builds ou execuções de teste competindo pela CPU do host; a criação é retomada automaticamente assim que a carga ou o atraso do loop de eventos cessar.',
+      },
+      observation_gap: {
+        title: 'Congelamento da thread principal do daemon (observation_gap)',
+        explanation:
+          'O loop de eventos do daemon ficou bloqueado por tempo suficiente para que o timer de amostragem de carga perdesse mais de três intervalos de amostragem consecutivos.',
+        tip: 'Inspecione a tabela de solicitações lentas e os logs do daemon em busca de varreduras de sistema de arquivos síncronas, quadros ACP enormes ou pausas de GC.',
+      },
+      recovering: {
+        title: 'Recuperação recente — esfriando',
+        explanation:
+          'Uma solicitação recente foi recusada devido à sobrecarga, enquanto as leituras ao vivo do daemon retornaram abaixo do limite de admissão. A criação de novas tarefas retoma automaticamente após a janela curta de resfriamento.',
+        tip: 'Verifique a tabela recente de solicitações lentas e os gráficos ao vivo na aba Métricas para ver o que causou o pico.',
+      },
+      unknown: {
+        title: 'Novas tarefas temporariamente pausadas',
+        explanation:
+          'O portão de admissão de carga do daemon pausou temporariamente novas sessões e restaurações de sessão fria para proteger as sessões ativas.',
+        tip: 'Inspecione os gráficos ao vivo na aba Métricas e a tabela recente de solicitações lentas para identificar a origem da pressão.',
+      },
+    },
+  },
   'zh-CN': {
     cardTitle: '系统过载诊断',
     impactNote:

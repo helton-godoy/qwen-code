@@ -257,6 +257,68 @@ const JA_COPY: AuthCopy = {
 
 const COPY: Record<WebShellLanguage, AuthCopy> = {
   en: EN_COPY,
+  'pt-BR': {
+    pairingFailed:
+      'A pareamento falhou ou o código QR expirou. Escaneie um código QR novo ou insira o token do daemon.',
+    heading: 'Conectar ao Qwen Code',
+    connecting: 'Conectando…',
+    starting: 'Daemon iniciando…',
+    unreachable: 'Não foi possível alcançar o daemon. Retentando…',
+    remoteOriginDenied: (origin) =>
+      `O daemon de destino recusou a origem desta página: ${origin} (CORS). Abra “Configurações → Conexões” no daemon de destino e clique em Permitir em origens de páginas bloqueadas (ou adicione-a em “Configurações avançadas de conexão → Origens de páginas adicionais”) e tente novamente.`,
+    remoteCrossOriginBlocked: (origin) =>
+      `O daemon de destino está acessível, mas a solicitação entre origens foi bloqueada (CORS/envio prévio). Isso geralmente significa que o daemon de destino não permite a origem desta página ${origin}, ou que o destino está em uma versão mais antiga. Abra “Configurações → Conexões” no daemon de destino e permita esta origem; se já estiver permitida e ainda assim falhar, atualize o daemon de destino.`,
+    remoteNetworkOrCert:
+      'Não foi possível conectar: a rede está inacessível, ou o certificado do destino não é confiado por este navegador. Abra o endereço do destino em uma nova aba para confirmar qualquer aviso de certificado, verifique a rede e tente novamente.',
+    remoteAllowedProbeFailed:
+      'O daemon de destino está acessível e a origem desta página está permitida, mas a sondagem de conexão falhou. Verifique as configurações de proxy ou a versão do daemon de destino e tente novamente.',
+    openTargetAddress: 'Abrir destino em nova aba',
+    openTargetConnections: 'Abrir configurações da conexão do destino',
+    notReady: 'O daemon não está pronto. Retentando…',
+    startFailed: 'O daemon falhou ao iniciar.',
+    invalidToken:
+      'Token inválido ou expirado. Copie o token atual das configurações de conexão remota do servidor ou da saída de inicialização.',
+    enterToken:
+      'Insira o token de bearer das configurações de conexão remota do servidor ou da saída de inicialização.',
+    policyBlocked:
+      'O servidor ou proxy recusou a solicitação (HTTP 403). Verifique as regras de acesso, a política de Host e as origens de páginas permitidas nas configurações de conexão remota.',
+    invalidAddress:
+      'Endereço do daemon inválido. Insira uma origem HTTP ou HTTPS.',
+    mixedContent:
+      'Esta página HTTPS não consegue se conectar a um daemon HTTP. Use um endereço HTTPS para o serviço remoto.',
+    addressChanged:
+      'Conexão pausada. Selecione Conectar para usar o endereço informado.',
+    confirmTarget:
+      'Esta página aponta para um daemon com o qual este navegador ainda não se conectou. Conecte apenas se você confiar nele.',
+    remoteHint:
+      'O token é enviado para o endereço mostrado acima. Insira apenas um token emitido por esse daemon.',
+    switchUnavailable:
+      'O armazenamento do navegador não está disponível, então o token não pôde ser passado para esse daemon.',
+    addressLabel: 'Endereço do daemon',
+    tokenLabel: 'Token de bearer (opcional)',
+    connect: 'Conectar',
+    local: 'Voltar aos espaços de trabalho',
+    remoteAddCancel: 'Cancelar adição de espaço de trabalho',
+    connectionAddCancel: 'Cancelar adição de conexão',
+    retry: 'Tentar novamente',
+    hint: 'Este token concede acesso total ao daemon. Insira-o apenas em uma página aberta a partir do terminal do daemon ou de seu QR code.',
+    oauthSignInPrompt:
+      'Faça login com um provedor OAuth configurado para continuar.',
+    oauthSignInWith: (label) => `Faça login com ${label}`,
+    oauthUseBearer: 'Use o token de bearer em vez disso',
+    oauthHideBearer: 'Ocultar formulário de token de bearer',
+    oauthHint:
+      'O login OAuth emite um cookie de sessão HttpOnly no navegador vinculado à origem desse daemon.',
+    oauthErrorAccessDenied: 'O login OAuth foi cancelado ou negado.',
+    oauthErrorInvalidState:
+      'O login OAuth expirou ou não pôde ser verificado. Tente fazer login novamente.',
+    oauthErrorNotAuthorized:
+      'Sua conta não está na lista de autorização (OAuth) deste daemon.',
+    oauthErrorProviderError:
+      'O login OAuth falhou ao contatar o provedor de identidade. Tente novamente.',
+    oauthErrorSessionUnavailable:
+      'Não foi possível criar a sessão OAuth. Tente fazer login novamente.',
+  },
   'zh-TW': {
     pairingFailed:
       '配對失敗或二維碼已過期。請掃描新的二維碼，或輸入 daemon 令牌。',

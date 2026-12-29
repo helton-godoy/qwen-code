@@ -1346,7 +1346,7 @@ export function ManagedAcpConversation(props: ManagedAcpConversationProps) {
       >
         {modelSelection && (
           <select
-            aria-label="Model"
+            aria-label={t('agent.create.model')}
             value={
               modelSelection.selectedModelId ??
               modelSelection.models[0]?.modelId ??
@@ -1366,7 +1366,7 @@ export function ManagedAcpConversation(props: ManagedAcpConversationProps) {
         )}
         {approvalSelection && (
           <select
-            aria-label="Approval mode"
+            aria-label={t('agent.create.approvalMode')}
             value={approvalSelection.mode}
             disabled={loading || Boolean(closedReason)}
             onChange={(event) => {

@@ -654,7 +654,9 @@ export function LocalWorkspaceManagedImportDialog({
                   onChange={(e) => setTargetWorkspaceId(e.target.value)}
                 >
                   {managedWorkspaces.length === 0 ? (
-                    <option value="default">default</option>
+                    <option value="default">
+                      {t('extensions.manage.setting.default')}
+                    </option>
                   ) : (
                     managedWorkspaces.map((ws) => {
                       const workerMeta = personalWorkerCatalog.getWorkspaceMeta(

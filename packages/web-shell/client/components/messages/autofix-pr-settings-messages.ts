@@ -698,6 +698,129 @@ const MESSAGES_BY_LANGUAGE: Record<
   AutofixPrSettingsMessages
 > = {
   en: EN_MESSAGES,
+  'pt-BR': {
+    title: 'Autocorreção de PR por automação',
+    subtitle:
+      'Configure a orquestração de PRs do daemon, a roteamento de modelos e as restrições de reparo por rodada.',
+    workspaceReadOnlyNotice:
+      'A automação de PR é uma configuração de nível de operador. Altere para as Configurações do Usuário para editar.',
+    switchToUserScope: 'Mudar para as configurações do usuário',
+    badgeRequiresRestart: 'Exige reinício do Daemon',
+    badgeHotReload: 'Recarregado quente (sem reinício)',
+    badgeUnsaved: 'Alterações não salvas',
+    sectionOrchestration: 'Orquestração e Encerramento Pós-Merge',
+    sectionModelRouting: 'Roteamento de Modelo (Reparo e Auditoria)',
+    sectionRoundPolicy: 'Padrões por Rodada e Pré-Compressão',
+    centralDriverLabel: 'Motor Central de Autofix',
+    centralDriverDescription:
+      'Roteie os eventos de watch de PR pelo agendador central do daemon com limitação de concorrência global.',
+    maxConcurrentRoundsLabel: 'Rodadas Concorrentes Máximas',
+    maxConcurrentRoundsDescription:
+      'Teto global para rodadas simultâneas de autofix de PR entre espaços de trabalho (1–16).',
+    onMergedLabel: 'Ação após Merge',
+    onMergedDescription:
+      'Ação realizada depois que um PR monitorado é detectado como mesclado.',
+    onMergedNotifyOnly: 'Apenas notificar',
+    onMergedSafeCloseout:
+      'Fechamento seguro (arquivar e limpar a árvore de trabalho)',
+    deleteMergedBranchLabel: 'Excluir Ramal Local Mesclado',
+    deleteMergedBranchDescription:
+      'Apague o ramo local do PR após a verificação de encerramento seguro confirmar que não há commits não mesclados restantes.',
+    deleteMergedBranchDisabledHint:
+      'Disponível apenas quando a Ação Pós-Merger está definida como Encerramento seguro.',
+    repairGroupTitle: 'Roteamento de Reparo de PR (serve.autofixPr.repair)',
+    repairPrimaryModelLabel: 'Modelo Principal de Reparo',
+    repairPrimaryModelDescription:
+      'Modelo opcional(provedor) usado para rodadas automatizadas de reparo de PR. Deixe em branco para herdar o modelo da sessão.',
+    repairFallbacksLabel: 'Modelos de Escalonamento de Reparo',
+    repairFallbacksDescription:
+      'Piscina de falas ordenadas para limites de taxa ou indisponibilidades de canal (separadas por vírgula, suportadas, até 8).',
+    repairEscalationModelLabel: 'Modelo de Escalonamento',
+    repairEscalationModelDescription:
+      'Model mais forte(provedor) para alternar após rodadas consecutivas de reparo falhadas.',
+    repairEscalateFailuresLabel: 'Escalonar após falhas consecutivas',
+    repairEscalateFailuresDescription:
+      'Número de rodadas consecutivas de reparo falhadas antes de alternar para o modelo de escalonamento (1–10).',
+    auditGroupTitle:
+      'Roteamento de Auditoria Pós-Reparo (serve.autofixPr.audit)',
+    auditEnabledLabel: 'Ativar Auditoria Somente Leitura Estrita',
+    auditEnabledDescription:
+      'Executar uma auditoria independente de somente leitura após as rodadas de reparo antes de parar.',
+    auditPrimaryModelLabel: 'Modelo de Auditoria Principal',
+    auditPrimaryModelDescription:
+      'Modelo(provedor) opcional para sessões de auditoria de somente leitura. Deixe em branco para herdar o padrão do espaço de trabalho.',
+    auditFallbacksLabel: 'Modeles de Falha de Auditoria',
+    auditFallbacksDescription:
+      'Lista de falhas ordenadas para recuperação de cota/limite de taxa de auditoria (até 8).',
+    auditReasoningEffortLabel: 'Esforço de Raciocínio',
+    auditReasoningEffortDescription:
+      'Nível de raciocínio solicitado para execuções de auditoria somente leitura.',
+    auditAdversarialLabel: 'Passagem de Red Team Adversarial',
+    auditAdversarialDescription:
+      'Execute a revisão adversarial da Etapa 2 após as passagens abertas estarem limpas.',
+    effortDefault: 'Padrão',
+    effortNone: 'Nenhum',
+    effortLow: 'Baixo',
+    effortMedium: 'Médio',
+    effortHigh: 'Alto',
+    effortMax: 'Máximo',
+    effortXhigh: 'Extra alto',
+    modelIdPlaceholder:
+      'modelo(provedor), por exemplo, deepseek-v4.1-flash(idealab)',
+    fallbackInputPlaceholder:
+      'Adicionar modelo(provedor), separado por vírgula…',
+    fallbackAddButton: 'Adicionar',
+    fallbackEmpty: 'Nenhum modelo de backup configurado.',
+    fallbackLimitHint: (count, max) => `${count} / ${max}`,
+    fallbackMoveUpAria: (modelId) => `Mover ${modelId} para cima`,
+    fallbackMoveDownAria: (modelId) => `Mover ${modelId} para baixo`,
+    fallbackRemoveAria: (modelId) => `Remover ${modelId}`,
+    fallbackTruncatedNotice: (max) =>
+      `A lista é limitada a ${max} modelos; entradas extras foram ignoradas.`,
+    fallbackInvalidNotice:
+      'Entradas vazias, caracteres de controle ou IDs com mais de 256 caracteres foram ignorados.',
+    defaultInstructionsLabel: 'Instruções Padrão do Round',
+    defaultInstructionsDescription:
+      'Lista padrão injetada ao iniciar um ciclo /autofix-pr sem instruções explícitas.',
+    defaultInstructionsPlaceholder:
+      'Descreva como as rodadas automáticas de manutenção de PR devem lidar com comentários, CI, conflitos e verificação…',
+    fillTriplePresetButton: 'Preencha o modelo de 3 etapas',
+    triplePresetInstructions:
+      '1. Handle all unresolved review comments, CI failures, and merge conflicts.\n' +
+      '2. Run multiple open-ended and adversarial self-audit rounds until two consecutive passes find no new issues.\n' +
+      '3. Verify end-to-end in a real local environment (beyond mocks) before pushing.',
+    charCount: (count, max) => `${count} / ${max}`,
+    auditOnStartLabel: 'Auditoria Proativa da Primeira Rodada',
+    auditOnStartDescription:
+      'Dispare uma auditoria autoproativa no início, mesmo quando não houver bloqueios externos de CI ou revisão.',
+    maxPushesLabel: 'Pushes Automáticos Máximos',
+    maxPushesDescription:
+      'Número máximo de pushes permitidos por ciclo de monitoramento /autofix-pr (1–100).',
+    autoCompressBeforeRoundLabel: 'Comprimir automaticamente antes da rodada',
+    autoCompressBeforeRoundDescription:
+      'Compacte automaticamente as sessões inativas antes de iniciar uma nova rodada de correções quando o uso do contexto atingir o limite abaixo.',
+    autoCompressRatioLabel: 'Limiar de compressão de contexto',
+    autoCompressRatioDescription:
+      'Razão de uso do contexto que aciona a compressão antes da rodada (0,20–0,95).',
+    saveButton: 'Salvar alterações',
+    savingButton: 'Salvando…',
+    discardButton: 'Descartar',
+    savedHotReload: 'Salvo e aplicado imediatamente.',
+    savedRestartRequired:
+      'Salvo. Reinicie o daemon para que as mudanças de orquestração e de roteamento de modelo passem a valer.',
+    saveErrorPrefix: 'Falha ao salvar as configurações de automação de PR:',
+    validationErrors: {
+      maxConcurrentRoundsRange: 'Deve ser um inteiro entre 1 e 16.',
+      escalateFailuresRange: 'Deve ser um inteiro entre 1 e 10.',
+      maxPushesRange: 'Deve ser um inteiro entre 1 e 100.',
+      autoCompressRatioRange: 'Deve ser um número entre 0,20 e 0,95.',
+      modelIdInvalid:
+        'Deve ter no máximo 256 caracteres e não pode conter caracteres de controle.',
+      fallbacksTooMany: 'No máximo 8 modelos de backup são permitidos.',
+      instructionsTooLong: 'Deve ter no máximo 2000 caracteres.',
+      instructionsInvalid: 'Não pode conter caracteres de controle.',
+    },
+  },
   'zh-CN': ZH_CN_MESSAGES,
   'zh-TW': ZH_TW_MESSAGES,
   ru: RU_MESSAGES,

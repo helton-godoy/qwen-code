@@ -12,6 +12,11 @@ export const LIVE_COMMAND_MESSAGES = {
     'runningCommands.live.waiting': 'Waiting',
     'runningCommands.live.remaining': (v) => `${v?.time} left`,
   },
+  'pt-BR': {
+    'runningCommands.live.running': 'Em execução',
+    'runningCommands.live.waiting': 'Aguardando',
+    'runningCommands.live.remaining': (v) => `${v?.time} restantes`,
+  },
   'zh-CN': {
     'runningCommands.live.running': '正在执行',
     'runningCommands.live.waiting': '等待中',

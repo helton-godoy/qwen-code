@@ -26,6 +26,13 @@ const ISSUE_REASONS: Record<
     unsupported_role: 'model does not support text generation',
     missing_credential: 'missing API key',
   },
+  'pt-BR': {
+    malformed_selector: 'formato de seletor inválido',
+    no_active_auth: 'nenhuma autenticação de modelo ativa',
+    model_not_found: 'modelo não está configurado',
+    unsupported_role: 'o modelo não suporta geração de texto',
+    missing_credential: 'chave de API ausente',
+  },
   'zh-CN': {
     malformed_selector: '选择器格式无效',
     no_active_auth: '未检测到可用的模型认证',
@@ -66,6 +73,7 @@ const ISSUE_REASONS: Record<
 
 const STRIP_LABEL: Record<WebShellLanguage, string> = {
   en: 'Fast model unavailable',
+  'pt-BR': 'Modelo Fast indisponível',
   'zh-CN': '快速模型不可用',
   'zh-TW': '快速模型無法使用',
   ru: 'Быстрая модель недоступна',

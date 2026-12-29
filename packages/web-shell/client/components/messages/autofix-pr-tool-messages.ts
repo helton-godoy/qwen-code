@@ -852,6 +852,129 @@ export const AUTOFIX_PR_TOOL_MESSAGES: Record<
   AutofixPrToolCopy
 > = {
   en,
+  'pt-BR': {
+    actions: {
+      prepare: 'Preparar',
+      snapshot: 'Snapshot',
+      'ci-log': 'Log do CI',
+      push: 'Empurrar',
+      sync: 'Sincronizar',
+      reply: 'Responder',
+      rerun: 'Executar CI novamente',
+      'round-begin': 'Verificar rodada',
+      'round-finish': 'Finalizar rodada',
+      schedule: 'Agendar',
+      'fix-end': 'Resultado da correção',
+      status: 'Status',
+      cleanup: 'Limpeza',
+      unattended: 'Correções não supervisionadas',
+      attended: 'Correções concluídas',
+    },
+    prepare: {
+      prepared: 'preparado',
+      resumed: 'retomado',
+      tookOver: 'assumiu',
+      worktree: 'árvore de trabalho',
+      inPlace: 'no local',
+      autonomous: 'autônomo',
+    },
+    schedule: {
+      every: (minutes) => `a cada ${minutes} min`,
+      repliesOff: 'respostas desativadas',
+    },
+    roundAction: {
+      fix: 'precisa de correção',
+      wait: 'aguardando',
+      stop: 'parado',
+      resync: 'precisa de dessincronização',
+      blocked: 'bloqueado',
+      budget: 'orçamento de tempo esgotado',
+      skip: 'pulado',
+      events: (count) => (count === 1 ? '1 evento' : `${count} eventos`),
+      autoDiscarded: 'alterações da worktree descartadas automaticamente',
+      abandonedFix: 'correção abandonada descartada',
+      resyncAttempts: (count) => `tentativas de resincronização: ${count}`,
+      timedOut: 'expirou',
+    },
+    roundFinish: {
+      pushed: (sha) => (sha ? `enviado ${sha}` : 'enviado'),
+      notPushed: 'não enviado',
+      adopted: 'já no remoto',
+      replied: 'respondido',
+      notReplied: 'não respondido',
+      sync: 'parou na sincronização',
+      push: 'parou no envio',
+      discard: 'parou no descarte',
+      replyFailed: (code, message) =>
+        `resposta recusada${code ? ` (${code})` : ''}${message ? `: ${message}` : ''}`,
+      maxPushesReached: 'máximos de pushes atingidos',
+      resolveRetryFailed: (reason) =>
+        `resolver reprocessamento falhou: ${reason}`,
+    },
+    push: {
+      pushed: (sha) => (sha ? `enviou ${sha}` : 'enviado'),
+      nothing: 'nada para enviar',
+    },
+    sync: {
+      synced: 'sincronizado',
+      headMoved: 'cabeça mudou',
+      unpushed: (count) => `${count} não empurrado`,
+      dropped: (count) => `${count} descartado`,
+      needsMerge: 'precisa de merge',
+      blocked: 'sincronização bloqueada',
+      discardedChanges:
+        'alterações ainda não incluídas em um commit descartadas',
+    },
+    reply: {
+      posted: (count) =>
+        count === 1 ? 'publicou 1 resposta' : `enviou ${count} respostas`,
+      skipped: (count) => (count === 1 ? 'pulado 1' : `pulado ${count}`),
+      nothing: 'nada para publicar',
+      resolved: (count) =>
+        count === 1 ? 'resolvido 1 thread' : `resolvido ${count} threads`,
+      leftOpen: (count) =>
+        count === 1 ? 'em aberto 1 thread' : `em aberto ${count} threads`,
+    },
+    ciLog: {
+      captured: (count) => (count === 1 ? '1 tarefa' : `${count} trabalhos`),
+    },
+    rerun: {
+      requested: (count) =>
+        `executar novamente solicitado${count ? ` (${count} verificações)` : ''}`,
+      deferred: 'executar novamente adiado',
+      notRequested: 'não reexecutado',
+    },
+    cleanup: { removed: 'removido', kept: 'mantido' },
+    fixEnd: {
+      claimed: 'conserto reivindicado',
+      completed: 'concluído',
+      failed: 'falhou',
+      cancelled: 'cancelado',
+      lostSnapshot: 'snapshot perdido',
+    },
+    status: {
+      needsHuman: (count) => `precisa de humano: ${count}`,
+      ended: 'watch encerrado',
+      merged: 'PR mesclado',
+      closed: 'PR fechado',
+      fixing: 'corrigindo',
+      watching: 'acompanhando',
+      notScheduled: 'não agendado',
+      noWatch: 'sem acompanhamento',
+      watches: (count) =>
+        count === 1 ? '1 acompanhamento' : `${count} acompanhamentos`,
+      unreadable: (count) => `inlegível: ${count}`,
+    },
+    unattended: {
+      allowed: 'reparos não supervisionados permitidos',
+      already: 'já permitido',
+    },
+    attended: 'exigem aprovação',
+    cancelled: 'cancelado',
+    error: (code, message) =>
+      `${code ? `recusado (${code})` : 'falhou'}${message ? `: ${message}` : ''}`,
+    withDetail: (label, detail) => `${label}: ${detail}`,
+  },
   'zh-CN': zhCN,
   'zh-TW': zhTW,
   ru,

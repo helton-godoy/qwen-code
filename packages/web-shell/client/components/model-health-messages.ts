@@ -156,6 +156,56 @@ const JA_MESSAGES: ModelHealthMessages = {
   },
 };
 
+const PT_BR_MESSAGES: ModelHealthMessages = {
+  sortDefault: 'Ordem padrão',
+  sortHealth: 'Saúde e velocidade',
+  sortButtonAriaLabel:
+    'Alternar a ordenação dos modelos entre padrão e saúde/velocidade',
+  sourceProviderDetail: 'Origem: provedor do modelo',
+  sourceLocalDetail: 'Origem: observação local dos últimos 15 minutos',
+  localFaultOverrideDetail: 'Falha local detectada neste daemon',
+  statusHealthy: 'Saudável',
+  statusDegraded: 'Degradado',
+  statusUnhealthy: 'Com falhas',
+  statusUnknown: 'Sem dados',
+  tokPerSec: (v) => `${v} tok/s`,
+  secondsShort: (s) => `${s}s`,
+  ttftLabel: (s) => `TTFT P50: ${s}s`,
+  genSpeedLabel: (tps) => `Geração: ${tps} tok/s`,
+  errorRateLabel: (errors, requests, pct) =>
+    `Erros: ${errors}/${requests} (${pct}%)`,
+  errorRatePctOnly: (pct) => `Taxa de erros: ${pct}%`,
+  errorCountShort: (count) => `err×${count}`,
+  errorPctShort: (pct) => `err ${pct}%`,
+  activeSessionsShort: (count) => `${count} ativas`,
+  activeSessionsDetail: (count) => `Sessões ativas (5 min): ${count}`,
+  recentErrorDetail: (label, ago) => `Último erro: ${label} (${ago})`,
+  noteDetail: (note) => `Nota do provedor: ${note}`,
+  justNow: 'agora',
+  secondsAgo: (v) => `há ${v}s`,
+  minutesAgo: (v) => `há ${v}min`,
+  hoursAgo: (v) => `há ${v}h`,
+  reasonLabels: {
+    rate_limited: 'limite de requisições',
+    permission_denied: 'permissão ou cota',
+    authentication_failed: 'falha de autenticação',
+    payment_required: 'pagamento necessário',
+    quota_exceeded: 'cota excedida',
+    timeout: 'tempo esgotado',
+    server_error: 'erro do servidor',
+    overloaded: 'sobrecarga',
+    network_error: 'erro de rede',
+    cancelled: 'cancelado',
+    context_length_exceeded: 'limite de contexto excedido',
+    content_filtered: 'conteúdo filtrado',
+    not_found: 'não encontrado',
+    invalid_request: 'solicitação inválida',
+    service_unavailable: 'serviço indisponível',
+    invalid_response: 'resposta inválida',
+    unknown: 'erro desconhecido',
+  },
+};
+
 const ZH_CN_MESSAGES: ModelHealthMessages = {
   sortDefault: '默认顺序',
   sortHealth: '按状态与速度',
@@ -272,6 +322,8 @@ const ZH_TW_MESSAGES: ModelHealthMessages = {
 
 export function getModelHealthMessages(locale?: string): ModelHealthMessages {
   const lower = typeof locale === 'string' ? locale.toLowerCase() : '';
+  if (lower === 'pt' || lower.startsWith('pt-') || lower.startsWith('pt_'))
+    return PT_BR_MESSAGES;
   if (lower.startsWith('zh-tw') || lower.startsWith('zh-hk')) {
     return ZH_TW_MESSAGES;
   }

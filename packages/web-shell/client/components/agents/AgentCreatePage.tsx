@@ -1101,7 +1101,9 @@ export function AgentCreatePage({
 
         <TabsContent value="hooks" className="pt-4">
           <Field>
-            <FieldLabel htmlFor="agent-hooks">Hooks</FieldLabel>
+            <FieldLabel htmlFor="agent-hooks">
+              {t('agent.detail.hooks')}
+            </FieldLabel>
             <Textarea
               id="agent-hooks"
               value={hooks}

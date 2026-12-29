@@ -64,6 +64,32 @@ const JA_MESSAGES: Record<string, Message> = {
 
 const messages: Record<WebShellLanguage, Record<string, Message>> = {
   en: EN_MESSAGES,
+  'pt-BR': {
+    'chat.searchConversation': 'Buscar nesta conversa',
+    'chat.searchAndOutline': 'Buscar e visualizar o resumo',
+    'chat.searchConversationPlaceholder': 'Buscar mensagens e código…',
+    'chat.searchAndOutlinePlaceholder':
+      'Buscar mensagens e código, ou escolha uma resposta abaixo…',
+    'chat.searchConversationHint':
+      'Digite uma palavra-chave para encontrar conteúdos anteriores.',
+    'chat.searchingConversation': 'Buscando o histórico da conversa…',
+    'chat.searchLoadedOnly':
+      'Apenas mensagens carregadas estão disponíveis. Atualize o Qwen Code para buscar todo o histórico.',
+    'chat.searchResultPosition': (vars) =>
+      `${vars?.['current']} / ${vars?.['total']} resultados`,
+    'chat.searchNoResults': 'Nenhuma mensagem correspondente.',
+    'chat.searchPrevious': 'Resultado anterior',
+    'chat.searchNext': 'Próximo resultado',
+    'chat.searchResults': 'Resultados da busca',
+    'chat.searchResultsLimited': (vars) =>
+      `Exibindo os primeiros ${vars?.['count']} resultados. Refine sua busca para correspondências mais específicas.`,
+    'chat.searchFailed':
+      'Não foi possível buscar todo o histórico. Os resultados podem estar incompletos.',
+    'chat.searchLocateFailed':
+      'Este resultado não pôde ser localizado. Busque novamente para atualizá-lo.',
+    'chat.searchUser': 'Você',
+    'chat.searchAssistant': 'Assistente',
+  },
   'zh-TW': {
     'chat.searchConversation': '搜尋當前會話',
     'chat.searchAndOutline': '搜尋與目錄',

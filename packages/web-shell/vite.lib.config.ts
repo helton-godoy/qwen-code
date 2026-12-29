@@ -681,7 +681,7 @@ export const TRANSCRIPT_STUBS = new Map(
       './client/components/channels/channels-hub-messages.ts',
       './client/components/channels/channels-hub-messages.transcript-stub.ts',
     ],
-    ['./client/i18n-catalogs.ts', './client/i18n-catalogs.eager.ts'],
+    ['./client/i18n-catalogs.ts', './client/i18n-catalogs.transcript.ts'],
     ['./client/i18n-zh-tw.ts', './client/i18n-zh-tw.transcript-stub.ts'],
     ['./client/i18n-ja.ts', './client/i18n-ja.transcript-stub.ts'],
     ['./client/i18n-ru-part1.ts', './client/i18n-ru-part1.transcript-stub.ts'],

@@ -1526,6 +1526,12 @@ export interface WebShellProps extends ThemePresetOptions {
     | 'ru-ru'
     | 'ar'
     | 'ar-sa'
+    | 'pt'
+    | 'pt-BR'
+    | 'pt-br'
+    | 'pt_BR'
+    | 'pt-PT'
+    | 'pt-pt'
     | 'ja'
     | 'ja-jp';
   /** Called when `/language ui` changes the web-shell UI language. */

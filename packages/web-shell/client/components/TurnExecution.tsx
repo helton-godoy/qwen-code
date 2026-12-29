@@ -405,6 +405,16 @@ const SHORT_ACTION_LABELS: Record<
     askedQuestions: '質問',
     otherTools: 'その他',
   },
+  'pt-BR': {
+    editedFiles: 'Edições',
+    ranCommands: 'Comandos',
+    readFiles: 'Leituras',
+    searched: 'Pesquisas',
+    ranAgents: 'Agentes',
+    updatedTodos: 'Atualizações de tarefas',
+    askedQuestions: 'Perguntas',
+    otherTools: 'Outras chamadas',
+  },
 };
 
 function formatDesktopActionText(

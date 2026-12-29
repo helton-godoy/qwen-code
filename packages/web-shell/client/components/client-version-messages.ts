@@ -31,6 +31,13 @@ const ja: ClientVersionMessages = {
 
 export const clientVersionMessages = {
   en,
+  'pt-BR': {
+    updated: (daemonVersion, pageVersion) =>
+      `A versão do daemon foi alterada para ${daemonVersion} (a página é ${pageVersion}).`,
+    reload: 'Recarregar',
+    reopenHint: 'Reabra com seu link de acesso para carregar a nova versão.',
+    dismiss: 'Desconsiderar aviso de recarregamento',
+  },
   'zh-CN': {
     updated: (daemonVersion, pageVersion) =>
       `服务端版本已变为 ${daemonVersion}（当前页面为 ${pageVersion}）。`,

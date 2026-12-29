@@ -36,6 +36,16 @@ const ja: AutofixPrCommandMessages = {
 
 export const autofixPrCommandMessages = {
   en,
+  'pt-BR': {
+    actions: {
+      start: 'Monitorar e corrigir',
+      resume: 'Retomar monitoramento',
+      stop: 'Parar monitoramento',
+      status: 'Verificar status do monitoramento',
+    },
+    showRaw: 'Exibir comando original',
+    hideRaw: 'Esconder comando original',
+  },
   'zh-CN': {
     actions: {
       start: '监视并修复',

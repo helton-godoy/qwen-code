@@ -14,6 +14,7 @@ import { Textarea } from './ui/textarea';
 
 const titles: Record<WebShellLanguage, string> = {
   en: 'Preview and edit suggestion',
+  'pt-BR': 'Pré-visualizar e editar a sugestão',
   'zh-CN': '预览并编辑建议',
   'zh-TW': '預覽並編輯建議',
   ru: 'Просмотр и редактирование подсказки',

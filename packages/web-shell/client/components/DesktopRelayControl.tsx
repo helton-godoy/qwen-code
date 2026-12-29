@@ -148,6 +148,55 @@ const JA_COPY = {
 
 const COPY = {
   en: EN_COPY,
+  'pt-BR': {
+    'desktopRelay.title': 'Este computador',
+    'desktopRelay.trigger': 'Use este computador',
+    'desktopRelay.hint':
+      'Permite que esta sessão execute código neste computador e veja e controle a tela dele, para Uso de Computador. Você aprova cada conexão em um diálogo neste computador.',
+    'desktopRelay.connect': 'Conectar este computador',
+    'desktopRelay.disconnect': 'Desconectar',
+    'desktopRelay.checkAgain': 'Verificar novamente',
+    'desktopRelay.copy': 'Comando copiado',
+    'desktopRelay.copied': 'Copiado',
+    'desktopRelay.setupHint':
+      'Se não estiver instalado, execute este comando uma vez em um terminal neste computador e verifique novamente. Se já estiver instalado, verifique erros de conexão do navegador. Ele registra uma soquete launchd no macOS; nada continua rodando em segundo plano.',
+    'desktopRelay.approveHint':
+      'Aprove o pedido no diálogo aberto neste computador.',
+    'desktopRelay.otherSessionHint':
+      'Este computador está conectado a outra sessão. Conectar aqui substitui essa conexão.',
+    'desktopRelay.needsSessionHint':
+      'Inicie uma sessão primeiro. A conexão se vincula a exatamente uma sessão.',
+    'desktopRelay.status.checking': 'Verificando…',
+    'desktopRelay.status.permissionRequired':
+      'Permissão do navegador necessária',
+    'desktopRelay.status.missing': 'Relay não detectado',
+    'desktopRelay.status.unknown': 'Status da conexão desconhecido',
+    'desktopRelay.unknownHint':
+      'Se já estiver conectado anteriormente, essa sessão ainda pode controlar este computador. Para solicitar uma desconexão local sem o navegador ou a rede, execute o relay instalado em um terminal neste computador (para uma instalação personalizada, ajuste o caminho do executável e adicione --home <diretório>):',
+    'desktopRelay.status.idle': 'Não conectado',
+    'desktopRelay.status.awaitingApproval': 'Aguardando aprovação',
+    'desktopRelay.status.connecting': 'Conectando…',
+    'desktopRelay.status.connected': 'Conectado',
+    'desktopRelay.status.otherSession': 'Em uso por outra sessão',
+    'desktopRelay.status.failed': 'Falha',
+    'desktopRelay.status.unavailable': 'Indisponível aqui',
+    'desktopRelay.status.needsSession': 'Aguardando uma sessão',
+    'desktopRelay.blocker.insecureContext':
+      'Navegadores só permitem que uma página segura acesse este computador. Abra o Web Shell em https, ou encaminhe a porta do daemon via SSH e acesse http://localhost:<porta>.',
+    'desktopRelay.blocker.unsupportedDaemon':
+      'Este daemon não anuncia o canal de ferramenta reversa (client_mcp_over_ws). Inicie-o com QWEN_SERVE_CLIENT_MCP_OVER_WS=1.',
+    'desktopRelay.blocker.workspaceIneligible':
+      'O espaço de trabalho desta conversa não pode usar este computador (espaço de trabalho não confiável ou ao vivo).',
+    'desktopRelay.blocker.workspaceResolving':
+      'Ainda não se sabe a qual espaço de trabalho esta conversa pertence.',
+    'desktopRelay.blocker.unsupportedPlatform':
+      'O relay de desktop funciona apenas em um desktop macOS. Use um Mac para se conectar a este computador.',
+    'desktopRelay.permissionHint':
+      'Permita o acesso à rede local para este site na solicitação do navegador ou nas configurações do site e tente novamente.',
+    'desktopRelay.error.denied': 'A solicitação foi recusada neste computador.',
+    'desktopRelay.error.unreachable':
+      'Não foi possível alcançar o relay de desktop neste computador.',
+  },
   'zh-TW': {
     'desktopRelay.title': '這臺電腦',
     'desktopRelay.trigger': '使用這臺電腦',

@@ -4,6 +4,7 @@ export const WEB_SHELL_LANGUAGES = [
   'zh-TW',
   'ru',
   'ar',
+  'pt-BR',
   'ja',
 ] as const;
 

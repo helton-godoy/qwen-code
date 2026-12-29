@@ -16,6 +16,15 @@ export const hourlyUsageMessages = {
     skipped: 'Skipped hour',
     partial: 'Partial history: only usage attributable to an hour is included.',
   },
+  'pt-BR': {
+    title: 'Uso horário',
+    rows: 'Detalhes horários',
+    hour: 'Hora',
+    current: 'Hora atual',
+    future: 'Futuro',
+    skipped: 'Hora pulada',
+    partial: 'Histórico parcial: apenas o uso atribuído a uma hora é incluído.',
+  },
   'zh-CN': {
     title: '每小时用量',
     rows: '小时明细',

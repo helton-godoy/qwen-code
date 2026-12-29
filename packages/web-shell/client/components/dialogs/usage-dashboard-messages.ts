@@ -50,6 +50,14 @@ export const usageDashboardMessages: Record<
     workspacesProgress: (completed, total) =>
       `Workspaces ${completed}/${total}`,
   },
+  'pt-BR': {
+    yesterday: 'Ontem',
+    date: 'Data',
+    previousDay: 'Dia anterior',
+    nextDay: 'Próximo dia',
+    history: 'Uso diário',
+    cache: 'Cache',
+  },
   'zh-CN': {
     yesterday: '昨日',
     date: '日期',
